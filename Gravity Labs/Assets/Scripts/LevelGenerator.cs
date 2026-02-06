@@ -11,17 +11,18 @@ public class LevelGenerator : MonoBehaviour
     private Vector3 PreviousPlayerPosition;
     private float PlayerOffset = 0;
 
-    private float TunnelLength = 7.9f;
+    private float TunnelLength = 8.0f;
     private float CurrentTunnelLength = -24;
 
-    private float AngleOffset = -1.0f;
+    private float AngleOffset = -8.0f;
     private float CurrentAngleOffset = 22.5f;
 
     private void AddTunnelSection(bool Prepare = false)
     {
         GameObject TunnelInstance = Instantiate(TunnelSectionPrefab, transform);
         TunnelInstance.transform.localPosition = new Vector3(0, 0, CurrentTunnelLength);
-        TunnelInstance.transform.localRotation *= Quaternion.Euler(0, CurrentAngleOffset, 0);
+        TunnelInstance.transform.localRotation = Quaternion.Euler(0, 0, CurrentAngleOffset);
+        TunnelInstance.transform.localScale = new Vector3(1, 1, 0.1f);
         TunnelSections.Add(TunnelInstance);
 
         CurrentTunnelLength += TunnelLength;
@@ -39,7 +40,7 @@ public class LevelGenerator : MonoBehaviour
     {
         TunnelSections = new List<GameObject>();
 
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < 1000; i++)
         {
             AddTunnelSection(true);
         }

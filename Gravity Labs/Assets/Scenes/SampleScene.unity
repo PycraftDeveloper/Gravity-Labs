@@ -585,7 +585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 002038ef5395a504ebc3d0de7e1b5c30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelGenerator
-  TunnelSectionPrefab: {fileID: 8686933069321711593, guid: d3d2101611e8aae4c9f2991075954d7f, type: 3}
+  TunnelSectionPrefab: {fileID: 919132149155446097, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
   Player: {fileID: 1477641600}
 --- !u!1 &832575517
 GameObject:
