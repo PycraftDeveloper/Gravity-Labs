@@ -20,11 +20,33 @@ public class Player : MonoBehaviour
     {
         float PlatformAngle = rb.position.z * 0.5f; // 4 degrees every unit
         Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f));
-        Vector3 Platform = PlatformRotation * new Vector3(0, -8, 0) * dir; // This is the direction of gravity to fall
-        Debug.DrawRay(rb.position, Platform);
+        Vector3 GravityDir = PlatformRotation * new Vector3(0, -8, 0) * dir;
+        GravityDir.Normalize();
+        Debug.DrawRay(rb.position, GravityDir);
 
-        Vector3 NewPosition = new Vector3(0.0f, 0.0f, rb.position.z + 50.0f * Time.fixedDeltaTime);
-        //rb.MovePosition(NewPosition);
+        float fallSpeed = 0.0f;// 16f;
+        float moveDist = fallSpeed * Time.fixedDeltaTime;
+
+        float skin = 0.05f; // small buffer to prevent touching
+
+        Vector3 newPos;
+
+        // Sweep test using the rigidbody’s collider shape
+        if (rb.SweepTest(GravityDir, out RaycastHit hit, moveDist + skin))
+        {
+            // Stop flush against the wall
+            float safeDist = Mathf.Max(hit.distance - skin, 0f);
+            newPos = rb.position + GravityDir * safeDist;
+        }
+        else
+        {
+            // No hit → move normally
+            newPos = rb.position + GravityDir * moveDist;
+        }
+
+        newPos.z += 5.0f * Time.fixedDeltaTime;
+
+        rb.MovePosition(newPos);
     }
 
     public void OnFlipGravity()
