@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Player : MonoBehaviour
 {
@@ -14,7 +13,7 @@ public class Player : MonoBehaviour
     private bool Grounded = false;
     private float PlayerRadius = 0.0f;
     private float PreviousPlayerRadius = 0.0f;
-    private float Gravity = 9.81f * 5;
+    private float Gravity = 9.81f * 10;
 
     private void Start()
     {
@@ -55,6 +54,13 @@ public class Player : MonoBehaviour
             {
                 Grounded = true;
             }
+        }
+
+        Debug.DrawRay(new Vector3(0, 0, rb.position.z), PlatformRotation * Vector3.one);
+        if (Physics.Raycast(new Vector3(0, 0, rb.position.z), PlatformRotation * Vector3.one, out RaycastHit hit))
+        {
+            float distance = hit.distance;
+            Debug.Log("Distance = " + distance);
         }
     }
 
