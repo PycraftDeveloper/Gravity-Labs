@@ -677,6 +677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 607c93f5d7005f540b10335f3c2d5a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  PipeRadius: 6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

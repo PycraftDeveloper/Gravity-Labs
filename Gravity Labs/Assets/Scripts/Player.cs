@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Runtime.CompilerServices;
+using UnityEngine;
 
 public class Player : MonoBehaviour
 {
@@ -7,50 +8,61 @@ public class Player : MonoBehaviour
     // +1 = one face, -1 = opposite face
     private float dir = 1.0f;
 
+    public float PipeRadius = 4.0f;
+
+    private float FallTime = 0;
+    private bool Grounded = false;
+    private float PlayerRadius = 0.0f;
+    private float PreviousPlayerRadius = 0.0f;
+    private float Gravity = 9.81f * 5;
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-    private void Update()
-    {
-    }
-
     private void FixedUpdate()
     {
-        float PlatformAngle = rb.position.z * 0.5f; // 4 degrees every unit
+        float NewDepth = rb.position.z + 50.0f * Time.fixedDeltaTime;
+
+        float PlatformAngle = NewDepth * 0.5f; // 4 degrees every unit
         Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f));
-        Vector3 GravityDir = PlatformRotation * new Vector3(0, -8, 0) * dir;
-        GravityDir.Normalize();
-        Debug.DrawRay(rb.position, GravityDir);
+        Debug.DrawLine(rb.position, rb.position + PlatformRotation * new Vector3(1, 1, 0) * 50, Color.white);
 
-        float fallSpeed = 0.0f;// 16f;
-        float moveDist = fallSpeed * Time.fixedDeltaTime;
-
-        float skin = 0.05f; // small buffer to prevent touching
-
-        Vector3 newPos;
-
-        // Sweep test using the rigidbody’s collider shape
-        if (rb.SweepTest(GravityDir, out RaycastHit hit, moveDist + skin))
+        if (!Grounded)
         {
-            // Stop flush against the wall
-            float safeDist = Mathf.Max(hit.distance - skin, 0f);
-            newPos = rb.position + GravityDir * safeDist;
+            FallTime += Time.fixedDeltaTime;
+        }
+
+        float OffsetRadius = 0.5f * (dir * Gravity) * Mathf.Pow(FallTime, 2);
+        PlayerRadius = PreviousPlayerRadius + OffsetRadius; // SUVAT for gravity displacement s = 0.5g(t ** 2)
+
+        Vector3 NewPosition = PlatformRotation * new Vector3(PlayerRadius, PlayerRadius, 0.0f);
+        NewPosition.z = NewDepth;
+
+        rb.MovePosition(NewPosition);
+
+        if (dir > 0) // stop falling when at target radius (will need to expand with rangletri math later.
+        {
+            if (PlayerRadius > PipeRadius)
+            {
+                Grounded = true;
+            }
         }
         else
         {
-            // No hit → move normally
-            newPos = rb.position + GravityDir * moveDist;
+            if (PlayerRadius < -PipeRadius)
+            {
+                Grounded = true;
+            }
         }
-
-        newPos.z += 5.0f * Time.fixedDeltaTime;
-
-        rb.MovePosition(newPos);
     }
 
     public void OnFlipGravity()
     {
         dir *= -1;
+        FallTime = 0;
+        Grounded = false;
+        PreviousPlayerRadius = PlayerRadius;
     }
 }
