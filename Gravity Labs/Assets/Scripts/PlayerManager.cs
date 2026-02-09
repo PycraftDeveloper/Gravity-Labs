@@ -11,7 +11,7 @@ public class PlayerManager : MonoBehaviour
     private bool Grounded = false;
     private float PlayerRadius = 0.0f;
     private float PreviousPlayerRadius = 0.0f;
-    private float Gravity = 9.81f * 1;
+    private float Gravity = 9.81f * 10;
 
     private void Start()
     {
@@ -23,8 +23,14 @@ public class PlayerManager : MonoBehaviour
         float NewDepth = rb.position.z + 50.0f * Time.fixedDeltaTime;
 
         float PlatformAngle = NewDepth * 0.5f; // 4 degrees every unit
-        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f));
-        Debug.DrawLine(rb.position, rb.position + PlatformRotation * new Vector3(1, 1, 0) * 50, Color.white);
+        float Offset = 0;
+        if (dir == -1)
+        {
+            Offset = 180.0f;
+        }
+
+        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset);
+        Debug.DrawLine(new Vector3(0, 0, rb.position.z), rb.position + PlatformRotation * Vector3.right * 50, Color.white);
 
         float HelicoidalRadius = 0;
         if (Physics.Raycast(new Vector3(0, 0, rb.position.z), PlatformRotation * Vector3.right, out RaycastHit hit))
@@ -32,7 +38,7 @@ public class PlayerManager : MonoBehaviour
             HelicoidalRadius = hit.distance;
         }
 
-        Vector3 end = PlatformRotation * Vector3.right * HelicoidalRadius * dir;
+        Vector3 end = PlatformRotation * Vector3.right * HelicoidalRadius;
         end.z = rb.position.z;
         Debug.DrawLine(new Vector3(0, 0, rb.position.z), end, Color.green);
 
@@ -40,27 +46,17 @@ public class PlayerManager : MonoBehaviour
         {
             FallTime += Time.fixedDeltaTime;
 
-            float OffsetRadius = 0.5f * (dir * Gravity) * Mathf.Pow(FallTime, 2);
+            float OffsetRadius = 0.5f * (Gravity) * Mathf.Pow(FallTime, 2);
             PlayerRadius = PreviousPlayerRadius + OffsetRadius; // SUVAT for gravity displacement s = 0.5g(t ** 2)
 
-            if (dir > 0) // stop falling when at target radius (will need to expand with rangletri math later.
+            if (PlayerRadius > HelicoidalRadius)
             {
-                if (PlayerRadius > HelicoidalRadius)
-                {
-                    Grounded = true;
-                }
-            }
-            else
-            {
-                if (PlayerRadius < -HelicoidalRadius)
-                {
-                    Grounded = true;
-                }
+                Grounded = true;
             }
         }
         else
         {
-            PlayerRadius = dir * HelicoidalRadius;
+            PlayerRadius = HelicoidalRadius;
         }
 
         Vector3 NewPosition = PlatformRotation * Vector3.right * PlayerRadius;
@@ -74,6 +70,6 @@ public class PlayerManager : MonoBehaviour
         dir *= -1;
         FallTime = 0;
         Grounded = false;
-        PreviousPlayerRadius = PlayerRadius;
+        PreviousPlayerRadius = -PlayerRadius;
     }
 }
