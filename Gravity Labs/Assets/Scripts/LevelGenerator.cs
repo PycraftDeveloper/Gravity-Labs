@@ -23,6 +23,29 @@ public class LevelGenerator : MonoBehaviour
         TunnelInstance.transform.localPosition = new Vector3(0, 0, CurrentTunnelLength);
         TunnelInstance.transform.localRotation = Quaternion.Euler(0, 0, CurrentAngleOffset);
         TunnelInstance.transform.localScale = new Vector3(1, 1, 2); // 16 units per 8 degrees
+
+        float red = Random.Range(0.0f, 1.0f);
+        float green = Random.Range(0.0f, 1.0f);
+        float blue = Random.Range(0.0f, 1.0f);
+        float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
+        red += ColorOffset;
+        green += ColorOffset;
+        blue += ColorOffset;
+
+        Color TunnelInstanceColor = new Color(red, green, blue);
+        var mpb = new MaterialPropertyBlock();
+        mpb.SetColor("_BaseColor", TunnelInstanceColor);
+
+        foreach (Transform child in TunnelInstance.transform)
+        {
+            Renderer TunnelChildRenderer = child.gameObject.GetComponent<Renderer>();
+            if (TunnelChildRenderer != null)
+            {
+                TunnelChildRenderer.SetPropertyBlock(mpb);
+                //TunnelChildRenderer.material.color = TunnelInstanceColor;
+            }
+        }
+
         TunnelSections.Add(TunnelInstance);
 
         CurrentTunnelLength += TunnelLength;
