@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class LevelGenerator : MonoBehaviour
 {
     public GameObject TunnelSectionPrefab;
+    public GameObject PowerUpTunnelSectionPrefab;
     private List<GameObject> TunnelSections;
 
     public Transform Player;
@@ -17,9 +18,20 @@ public class LevelGenerator : MonoBehaviour
     private float AngleOffset = -8.0f;
     private float CurrentAngleOffset = 22.5f;
 
+    private float PowerUpChance = 0.05f;
+
     private void AddTunnelSection(bool Prepare = false)
     {
-        GameObject TunnelInstance = Instantiate(TunnelSectionPrefab, transform);
+        GameObject TunnelInstance;
+        if (!Prepare && Random.Range(0.0f, 1.0f) <= PowerUpChance)
+        {
+            TunnelInstance = Instantiate(PowerUpTunnelSectionPrefab, transform);
+        }
+        else
+        {
+            TunnelInstance = Instantiate(TunnelSectionPrefab, transform);
+        }
+
         TunnelInstance.transform.localPosition = new Vector3(0, 0, CurrentTunnelLength);
         TunnelInstance.transform.localRotation = Quaternion.Euler(0, 0, CurrentAngleOffset);
         TunnelInstance.transform.localScale = new Vector3(1, 1, 2); // 16 units per 8 degrees
@@ -65,7 +77,7 @@ public class LevelGenerator : MonoBehaviour
 
         TunnelSections = new List<GameObject>();
 
-        for (int i = 0; i < 1000; i++)
+        for (int i = 0; i < 100; i++)
         {
             AddTunnelSection(true);
         }

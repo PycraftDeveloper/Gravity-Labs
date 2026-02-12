@@ -443,6 +443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelGenerator
   TunnelSectionPrefab: {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
+  PowerUpTunnelSectionPrefab: {fileID: 6834784844884169555, guid: 9d5938e04e19c1042bd51db390449952, type: 3}
   Player: {fileID: 1477641600}
 --- !u!1 &832575517
 GameObject:
@@ -677,6 +678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 607c93f5d7005f540b10335f3c2d5a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  MaxHorizontalOffset: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

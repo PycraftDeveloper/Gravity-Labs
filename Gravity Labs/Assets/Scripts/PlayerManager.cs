@@ -66,7 +66,7 @@ public class PlayerManager : MonoBehaviour
 
         rb.MovePosition(NewPosition);
 
-        print(HorizontalOffset);
+        //print(HorizontalOffset);
     }
 
     public void OnFlipGravity()
