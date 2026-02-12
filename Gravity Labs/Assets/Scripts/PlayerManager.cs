@@ -12,6 +12,8 @@ public class PlayerManager : MonoBehaviour
     private float PlayerRadius = 0.0f;
     private float PreviousPlayerRadius = 0.0f;
     private float Gravity = 9.81f * 10;
+    private float HorizontalOffset = 0.0f;
+    public float MaxHorizontalOffset = 10.0f;
 
     private void Start()
     {
@@ -29,7 +31,7 @@ public class PlayerManager : MonoBehaviour
             Offset = 180.0f;
         }
 
-        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset);
+        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset + HorizontalOffset);
         Debug.DrawLine(new Vector3(0, 0, rb.position.z), rb.position + PlatformRotation * Vector3.right * 50, Color.white);
 
         float HelicoidalRadius = 0;
@@ -63,6 +65,8 @@ public class PlayerManager : MonoBehaviour
         NewPosition.z = NewDepth;
 
         rb.MovePosition(NewPosition);
+
+        print(HorizontalOffset);
     }
 
     public void OnFlipGravity()
@@ -71,5 +75,17 @@ public class PlayerManager : MonoBehaviour
         FallTime = 0;
         Grounded = false;
         PreviousPlayerRadius = -PlayerRadius;
+    }
+
+    public void OnMoveLeft()
+    {
+        HorizontalOffset += -MaxHorizontalOffset;
+        HorizontalOffset = Mathf.Clamp(HorizontalOffset, -MaxHorizontalOffset, MaxHorizontalOffset);
+    }
+
+    public void OnMoveRight()
+    {
+        HorizontalOffset += MaxHorizontalOffset;
+        HorizontalOffset = Mathf.Clamp(HorizontalOffset, -MaxHorizontalOffset, MaxHorizontalOffset);
     }
 }
