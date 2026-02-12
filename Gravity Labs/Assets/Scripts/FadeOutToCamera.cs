@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class FadeOutToCamera : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
-    {
-    }
+    public float FadeOutDistance = 15.0f;
 
     // Update is called once per frame
     private void Update()
@@ -14,12 +11,12 @@ public class FadeOutToCamera : MonoBehaviour
         Vector3 ObjectPos = transform.position;
         float Distance = (CameraPos - ObjectPos).magnitude;
 
-        if (Distance < 15.0f)
+        if (Distance <= FadeOutDistance)
         {
             Color TunnelInstanceColor;
             var mpb = new MaterialPropertyBlock();
             TunnelInstanceColor = mpb.GetColor("_BaseColor");
-            TunnelInstanceColor.a = Distance / 15.0f;
+            TunnelInstanceColor.a = Distance / FadeOutDistance;
             mpb.SetColor("_BaseColor", TunnelInstanceColor);
 
             GetComponent<Renderer>().SetPropertyBlock(mpb);

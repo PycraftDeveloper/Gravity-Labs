@@ -1,14 +1,22 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 
 public class LevelGenerator : MonoBehaviour
 {
+    [Header("Generic Tunnel Segment")]
     public GameObject TunnelSectionPrefab;
+
+    [Header("PowerUp Tunnel Segment")]
     public GameObject PowerUpTunnelSectionPrefab;
+
+    [Range(0.0f, 1.0f)] public float PowerUpChance = 0.05f;
+
+    [Header("Misc")]
+    public Transform Player;
+
+    // Internal
     private List<GameObject> TunnelSections;
 
-    public Transform Player;
     private Vector3 PreviousPlayerPosition;
     private float PlayerOffset = 0;
 
@@ -17,8 +25,6 @@ public class LevelGenerator : MonoBehaviour
 
     private float AngleOffset = -8.0f;
     private float CurrentAngleOffset = 22.5f;
-
-    private float PowerUpChance = 0.05f;
 
     private void AddTunnelSection(bool Prepare = false)
     {

@@ -2,6 +2,12 @@
 
 public class PlayerManager : MonoBehaviour
 {
+    [Header("Movement")]
+    public float GravityMultiplier = 10.0f;
+
+    public float MaxHorizontalOffset = 10.0f; // degrees
+
+    // Internal
     private Rigidbody rb;
 
     // +1 = one face, -1 = opposite face
@@ -11,12 +17,12 @@ public class PlayerManager : MonoBehaviour
     private bool Grounded = false;
     private float PlayerRadius = 0.0f;
     private float PreviousPlayerRadius = 0.0f;
-    private float Gravity = 9.81f * 10;
+    private float Gravity;
     private float HorizontalOffset = 0.0f;
-    public float MaxHorizontalOffset = 10.0f;
 
     private void Start()
     {
+        Gravity = 9.81f * GravityMultiplier;
         rb = GetComponent<Rigidbody>();
     }
 
