@@ -20,6 +20,17 @@ public class PlayerManager : MonoBehaviour
     private float Gravity;
     private float HorizontalOffset = 0.0f;
 
+    private void Awake()
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        QualitySettings.vSyncCount = 0;     // Disable VSync on mobile
+        Application.targetFrameRate = 60;   // Lock to 60 FPS
+#else
+        Application.targetFrameRate = -1;   // Use platform default
+        QualitySettings.vSyncCount = 1;     // Enable VSync on PC
+#endif
+    }
+
     private void Start()
     {
         Gravity = 9.81f * GravityMultiplier;

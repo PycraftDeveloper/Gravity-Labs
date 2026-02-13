@@ -3,3 +3,6 @@ D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/R
 D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/RelWithDebInfo/6wx5c5o2/arm64-v8a/GameActivity/CMakeFiles/game.dir
 D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/RelWithDebInfo/6wx5c5o2/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
 D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/RelWithDebInfo/6wx5c5o2/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir
+D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/RelWithDebInfo/6wx5c5o2/arm64-v8a/FramePacing/CMakeFiles/swappywrapper.dir
+D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/RelWithDebInfo/6wx5c5o2/arm64-v8a/FramePacing/CMakeFiles/edit_cache.dir
+D:/University/Assignments/CSY2058 - Indie Games Development/Gravity Labs/.utmp/RelWithDebInfo/6wx5c5o2/arm64-v8a/FramePacing/CMakeFiles/rebuild_cache.dir
