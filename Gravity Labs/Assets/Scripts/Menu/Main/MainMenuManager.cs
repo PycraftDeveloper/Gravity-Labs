@@ -18,4 +18,9 @@ public class MainMenuManager : MonoBehaviour
     {
         SceneManager.LoadScene("Game");
     }
+
+    public void OnQuitButtonClick()
+    {
+        Application.Quit();
+    }
 }

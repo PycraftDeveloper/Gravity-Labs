@@ -5,11 +5,12 @@ TagManager:
   serializedVersion: 3
   tags:
   - TunnelWall
+  - Obstacle
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - PlayerIgnore
   - Water
   - UI
   - 

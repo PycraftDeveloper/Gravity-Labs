@@ -444,7 +444,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelGenerator
   TunnelSectionPrefab: {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
   PowerUpTunnelSectionPrefab: {fileID: 6834784844884169555, guid: 9d5938e04e19c1042bd51db390449952, type: 3}
-  PowerUpChance: 0.05
+  PowerUpChance: 0.01
+  MinZoneLength: 10
+  MaxZoneLength: 25
+  SpikeZoneRings:
+  - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: b32ad87741db7914d9b16cd64cf1a17c, type: 3}
+    - {fileID: 6834784844884169555, guid: faea357698dd0a346a2b1d4453b45ab6, type: 3}
+    - {fileID: 6834784844884169555, guid: 677174531b7714441be737b3d0a4a82f, type: 3}
+    Probability: 0.25
+  - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: 3d55d6003303d3e428111b2169dd12b6, type: 3}
+    Probability: 0.25
+  - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
+    Probability: 0.5
   Player: {fileID: 1477641600}
 --- !u!1001 &816584381
 PrefabInstance:
@@ -555,10 +569,10 @@ GameObject:
   - component: {fileID: 1477641599}
   - component: {fileID: 1477641598}
   - component: {fileID: 1477641597}
-  - component: {fileID: 1477641601}
   - component: {fileID: 1477641602}
   - component: {fileID: 1477641603}
-  m_Layer: 0
+  - component: {fileID: 1477641604}
+  m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -582,7 +596,7 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
@@ -658,33 +672,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &1477641601
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1477641596}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 0
-  m_CollisionDetection: 1
 --- !u!114 &1477641602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -729,6 +716,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   GravityMultiplier: 10
   MaxHorizontalOffset: 10
+--- !u!54 &1477641604
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477641596}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,8 +1,20 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable]
+public struct RingData
+{
+    public List<GameObject> RingPrefabs; // allows variance
+    [Range(0.0f, 1.0f)] public float Probability;
+}
+
 public class LevelGenerator : MonoBehaviour
 {
+    internal struct Constants
+    {
+        public static readonly string SPIKES = "spikes";
+    }
+
     [Header("Generic Tunnel Segment")]
     public GameObject TunnelSectionPrefab;
 
@@ -10,6 +22,18 @@ public class LevelGenerator : MonoBehaviour
     public GameObject PowerUpTunnelSectionPrefab;
 
     [Range(0.0f, 1.0f)] public float PowerUpChance = 0.05f;
+
+    [Header("Zones")]
+    public int MinZoneLength = 10;
+
+    public int MaxZoneLength = 25;
+    private int CurrentZoneLength = 0;
+    private string CurrentZone;
+
+    private List<string> Zones = new List<string>() { Constants.SPIKES };
+
+    [Header("Spikes Zone")]
+    public List<RingData> SpikeZoneRings; // Probs MUST total to 1
 
     [Header("Misc")]
     public Transform Player;
@@ -28,14 +52,47 @@ public class LevelGenerator : MonoBehaviour
 
     private void AddTunnelSection(bool Prepare = false)
     {
-        GameObject TunnelInstance;
+        GameObject TunnelInstance = null;
+
         if (!Prepare && Random.Range(0.0f, 1.0f) <= PowerUpChance)
         {
             TunnelInstance = Instantiate(PowerUpTunnelSectionPrefab, transform);
         }
         else
         {
-            TunnelInstance = Instantiate(TunnelSectionPrefab, transform);
+            if (Prepare)
+            {
+                TunnelInstance = Instantiate(TunnelSectionPrefab, transform);
+            }
+            else
+            {
+                if (CurrentZoneLength <= 0)
+                {
+                    CurrentZoneLength = Random.Range(MinZoneLength, MaxZoneLength);
+                    CurrentZone = Zones[Random.Range(0, Zones.Count)];
+                    print(CurrentZone);
+                }
+
+                if (CurrentZone == Constants.SPIKES)
+                {
+                    float Probability = Random.Range(0.0f, 1.0f);
+                    float CumulativeProbability = 0;
+                    foreach (RingData Zone in SpikeZoneRings)
+                    {
+                        if (CumulativeProbability + Zone.Probability > Probability)
+                        {
+                            TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
+                            break;
+                        }
+                        CumulativeProbability += Zone.Probability;
+                    }
+                }
+            }
+        }
+
+        if (TunnelInstance == null)
+        {
+            Debug.LogError("TunnelRing Generation Broken!");
         }
 
         TunnelInstance.transform.localPosition = new Vector3(0, 0, CurrentTunnelLength);

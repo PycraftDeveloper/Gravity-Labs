@@ -19,6 +19,7 @@ public class PlayerManager : MonoBehaviour
     private float PreviousPlayerRadius = 0.0f;
     private float Gravity;
     private float HorizontalOffset = 0.0f;
+    private bool Dead = false;
 
     private void Start()
     {
@@ -41,7 +42,8 @@ public class PlayerManager : MonoBehaviour
         Debug.DrawLine(new Vector3(0, 0, rb.position.z), rb.position + PlatformRotation * Vector3.right * 50, Color.white);
 
         float HelicoidalRadius = 0;
-        if (Physics.Raycast(new Vector3(0, 0, rb.position.z), PlatformRotation * Vector3.right, out RaycastHit hit))
+        int mask = ~LayerMask.GetMask("Ignore Raycast");
+        if (Physics.Raycast(new Vector3(0, 0, rb.position.z), PlatformRotation * Vector3.right, out RaycastHit hit, 100.0f, mask))
         {
             HelicoidalRadius = hit.distance;
         }
@@ -70,9 +72,20 @@ public class PlayerManager : MonoBehaviour
         Vector3 NewPosition = PlatformRotation * Vector3.right * PlayerRadius;
         NewPosition.z = NewDepth;
 
-        rb.MovePosition(NewPosition);
+        if (!Dead)
+        {
+            rb.MovePosition(NewPosition);
+        }
 
         //print(HorizontalOffset);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            Dead = true;
+        }
     }
 
     public void OnFlipGravity()
