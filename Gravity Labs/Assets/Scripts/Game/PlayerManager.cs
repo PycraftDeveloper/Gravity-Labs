@@ -21,6 +21,8 @@ public class PlayerManager : MonoBehaviour
     private float HorizontalOffset = 0.0f;
     private bool Dead = false;
 
+    public float PlayerObjectSize;
+
     private void Start()
     {
         Gravity = 9.81f * GravityMultiplier;
@@ -45,7 +47,7 @@ public class PlayerManager : MonoBehaviour
         int mask = ~LayerMask.GetMask("Ignore Raycast");
         if (Physics.Raycast(new Vector3(0, 0, rb.position.z), PlatformRotation * Vector3.right, out RaycastHit hit, 100.0f, mask))
         {
-            HelicoidalRadius = hit.distance;
+            HelicoidalRadius = hit.distance - PlayerObjectSize;
         }
 
         Vector3 end = PlatformRotation * Vector3.right * HelicoidalRadius;
