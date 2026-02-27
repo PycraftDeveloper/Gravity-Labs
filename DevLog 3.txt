@@ -1,0 +1,7 @@
+Adding Obstacles
+----------------
+
+Gravity Labs is an infinite runner style game. Therefore we need to add challenges to the game to make sure it is interesting to play.
+The game level is comprised of a series of individual helicoidal octagonal tunnel sections 
+
+target: 2.5k characters (-64)
