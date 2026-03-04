@@ -95,7 +95,7 @@
 			],
 			"sysroot" : 
 			{
-				"path" : "A:/Unity/6000.3.3f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+				"path" : "A:/Unity/6000.3.5f2/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
 			}
 		}
 	],
@@ -136,7 +136,7 @@
 		"language" : "CXX",
 		"sysroot" : 
 		{
-			"path" : "A:/Unity/6000.3.3f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+			"path" : "A:/Unity/6000.3.5f2/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
 		}
 	},
 	"name" : "game",
