@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: RegistryInstance
   m_EditorClassIdentifier: Assembly-CSharp::Registry
   MenuManagerInstance: {fileID: 0}
+  Language: PL

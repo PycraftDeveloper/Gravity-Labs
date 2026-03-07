@@ -4,6 +4,5 @@ using UnityEngine;
 public class Registry : ScriptableObject
 {
     public MenuManager MenuManagerInstance;
-    public char Language = Constants.LANGUAGE_ENGLISH;
-    public bool ChangeLanguage = false;
+    public string Language = Constants.LANGUAGE_ENGLISH;
 }

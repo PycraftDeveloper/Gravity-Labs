@@ -2,24 +2,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MainMenuManager : MonoBehaviour
+public class MainMenuManager : LocalizedTextApplier
 {
-    [Header("Setup")]
-    public Registry RegistryInstance;
-
     [Header("Menu Prefabs")]
     public GameObject SettingsMenuPrefab;
 
     [Header("Misc")]
     public Canvas MenuCanvas;
-
-    [Header("Translation")]
-    public TMP_Text GravityTitleText;
-
-    public TMP_Text LabsTitleText;
-
-    public TMP_Text CreditsTitleText;
-    public TMP_Text QuitTitleText;
 
     private void Awake()
     {
@@ -37,32 +26,6 @@ public class MainMenuManager : MonoBehaviour
         MenuCanvas.worldCamera = Camera.main;
     }
 
-    private void Update()
-    {
-        if (RegistryInstance.ChangeLanguage)
-        {
-            UpdateLanguage();
-        }
-    }
-
-    private void UpdateLanguage()
-    {
-        if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
-        {
-            GravityTitleText.text = "Settings";
-            LabsTitleText.text = "Language";
-            CreditsTitleText.text = "Settings";
-            QuitTitleText.text = "Language";
-        }
-        else if (RegistryInstance.Language == Constants.LANGUAGE_POLISH)
-        {
-            GravityTitleText.text = "Grawitacja";
-            LabsTitleText.text = "Laboratoria";
-            CreditsTitleText.text = "Kredyty";
-            QuitTitleText.text = "Zakończ";
-        }
-    }
-
     public void OnPlayButtonClick()
     {
         SceneManager.LoadScene("Game");
@@ -71,8 +34,6 @@ public class MainMenuManager : MonoBehaviour
     public void OnSettingsButtonClick()
     {
         GameObject NewMenuInstance = Instantiate(SettingsMenuPrefab);
-        //NewMenuInstance.transform.localScale = Vector3.one;
-        //NewMenuInstance.transform.SetParent(null);
     }
 
     public void OnQuitButtonClick()

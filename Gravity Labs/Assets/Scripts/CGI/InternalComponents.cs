@@ -1,12 +1,11 @@
+using System;
 using TMPro;
 using UnityEngine;
 
-public class LockedLabel : MonoBehaviour
+[Serializable]
+public struct TranslatedText
 {
-    [SerializeField] private TMP_Text text;
-
-    public void SetText(string value)
-    {
-        text.text = value;
-    }
+    public string EnglishText;
+    public string PolishText;
+    public TMP_Text TextObject;
 }
