@@ -438,7 +438,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d9cce30d03c1c843b694d126e710492, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   MainMenuPrefab: {fileID: 1144490115969548365, guid: c42dc473151d8c74e9205acc6770363e, type: 3}
+  SettingsMenuPrefab: {fileID: 9153516099102461221, guid: ba219b9571eef0244a6dcf455b07715e, type: 3}
   CurrentMenu: {fileID: 0}
 --- !u!4 &1913512349
 Transform:
