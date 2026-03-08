@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ustawienia
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 88583d8fa2abaf9489ac1a8e1be1b309, type: 2}
-  m_sharedMaterial: {fileID: 5102644604239781322, guid: 88583d8fa2abaf9489ac1a8e1be1b309, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
+  m_sharedMaterial: {fileID: 3446467123519047320, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -279,8 +279,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "J\u0119zyk"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 88583d8fa2abaf9489ac1a8e1be1b309, type: 2}
-  m_sharedMaterial: {fileID: 5102644604239781322, guid: 88583d8fa2abaf9489ac1a8e1be1b309, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
+  m_sharedMaterial: {fileID: 3446467123519047320, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -383,7 +383,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -95.17, y: -243.10004}
+  m_AnchoredPosition: {x: 94.28, y: -243.1}
   m_SizeDelta: {x: 132, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4325893834905724929
