@@ -9,12 +9,15 @@ public class SettingsMenuManager : LocalizedTextApplier
 
     public Vector3[] LanguageButtonPositions;
 
+    [Header("Photosensitivity Settings")]
+    public TMP_Text PhotosensitivitySelectorText;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
     private void Start()
     {
-        MenuCanvas.sortingOrder = 1; // Ensure the settings menu is rendered above the main menu
+        MenuCanvas.sortingOrder = 2; // Ensure the settings menu is rendered above the main menu
         MenuCanvas.worldCamera = Camera.main;
 
         if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
@@ -25,6 +28,33 @@ public class SettingsMenuManager : LocalizedTextApplier
         {
             SelectedLanguageButton.transform.localPosition = LanguageButtonPositions[1];
         }
+
+        if (RegistryInstance.PhotosensitivityMode)
+        {
+            PhotosensitivitySelectorText.transform.position = Vector3.one;
+        }
+        else
+        {
+            PhotosensitivitySelectorText.transform.position = Vector3.one;
+        }
+    }
+
+    private void Update()
+    {
+        base.Update();
+
+        Color SelectionColor = new Color(
+            Mathf.PerlinNoise1D(Time.time) * 2,
+            Mathf.PerlinNoise1D(Time.time + 100) * 2,
+            Mathf.PerlinNoise1D(Time.time + 200) * 2,
+            1.0f);
+
+        SelectedLanguageButton.color = SelectionColor;
+    }
+
+    public void OnBackButtonClicked()
+    {
+        Destroy(gameObject);
     }
 
     public void On_UK_LanguageButtonClicked()

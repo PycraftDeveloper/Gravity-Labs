@@ -5,4 +5,5 @@ public class Registry : ScriptableObject
 {
     public MenuManager MenuManagerInstance;
     public string Language = Constants.LANGUAGE_ENGLISH;
+    public bool PhotosensitivityMode = true;
 }
