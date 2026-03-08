@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ustawienia
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
-  m_sharedMaterial: {fileID: 3446467123519047320, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_sharedMaterial: {fileID: 4966918260019083238, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -279,8 +279,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "J\u0119zyk"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
-  m_sharedMaterial: {fileID: 3446467123519047320, guid: 438a6a7845724cc4d89c02898a2ffc44, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_sharedMaterial: {fileID: 4966918260019083238, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
