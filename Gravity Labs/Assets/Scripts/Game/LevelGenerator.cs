@@ -15,6 +15,9 @@ public class LevelGenerator : MonoBehaviour
         public static readonly string SPIKES = "spikes";
     }
 
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     [Header("Generic Tunnel Segment")]
     public GameObject TunnelSectionPrefab;
 
@@ -99,15 +102,36 @@ public class LevelGenerator : MonoBehaviour
         TunnelInstance.transform.localRotation = Quaternion.Euler(0, 0, CurrentAngleOffset);
         TunnelInstance.transform.localScale = new Vector3(1, 1, 2); // 16 units per 8 degrees
 
-        float red = Random.Range(0.0f, 1.0f);
-        float green = Random.Range(0.0f, 1.0f);
-        float blue = Random.Range(0.0f, 1.0f);
-        float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
-        red += ColorOffset;
-        green += ColorOffset;
-        blue += ColorOffset;
+        Color TunnelInstanceColor;
+        if (!RegistryInstance.PhotosensitivityMode)
+        {
+            float red = Random.Range(0.0f, 1.0f);
+            float green = Random.Range(0.0f, 1.0f);
+            float blue = Random.Range(0.0f, 1.0f);
+            float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
+            red += ColorOffset;
+            green += ColorOffset;
+            blue += ColorOffset;
 
-        Color TunnelInstanceColor = new Color(red, green, blue);
+            TunnelInstanceColor = new Color(red, green, blue);
+        }
+        else
+        {
+            float red = Mathf.PerlinNoise1D((CurrentTunnelLength) / 1000.0f);
+            float green = Mathf.PerlinNoise1D((CurrentTunnelLength + 1000) / 1000.0f);
+            float blue = Mathf.PerlinNoise1D((CurrentTunnelLength + 2000) / 1000.0f);
+            float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
+            red += ColorOffset;
+            green += ColorOffset;
+            blue += ColorOffset;
+
+            TunnelInstanceColor = new Color(
+                red,
+                green,
+                blue,
+                1.0f);
+        }
+
         var mpb = new MaterialPropertyBlock();
         mpb.SetColor("_BaseColor", TunnelInstanceColor);
 

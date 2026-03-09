@@ -7,6 +7,8 @@ public class MainMenuManager : LocalizedTextApplier
     [Header("Menu Prefabs")]
     public GameObject SettingsMenuPrefab;
 
+    public GameObject ShopMenuPrefab;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -34,6 +36,11 @@ public class MainMenuManager : LocalizedTextApplier
     public void OnSettingsButtonClick()
     {
         GameObject NewMenuInstance = Instantiate(SettingsMenuPrefab);
+    }
+
+    public void OnShopButtonClick()
+    {
+        GameObject NewMenuInstance = Instantiate(ShopMenuPrefab);
     }
 
     public void OnQuitButtonClick()

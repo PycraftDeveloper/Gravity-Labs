@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: RegistryInstance
   m_EditorClassIdentifier: Assembly-CSharp::Registry
   MenuManagerInstance: {fileID: 0}
-  Language: PL
-  PhotosensitivityMode: 1
+  Language: EN
+  PhotosensitivityMode: 0
+  Money: 0
+  MoneyEarned: 0
+  DidPayToRemoveAds: 0

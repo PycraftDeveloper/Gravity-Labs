@@ -63,6 +63,7 @@ MonoBehaviour:
     PolishText: "Zako\u0144cz"
     TextObject: {fileID: 5991159277793222050}
   SettingsMenuPrefab: {fileID: 9153516099102461221, guid: ba219b9571eef0244a6dcf455b07715e, type: 3}
+  ShopMenuPrefab: {fileID: 9153516099102461221, guid: 4650af661609ae14f80a5be8e51d182c, type: 3}
   MenuCanvas: {fileID: 8841588298873830582}
 --- !u!1 &1368266084830403566
 GameObject:
@@ -258,7 +259,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7747189604044669549}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1580837519587206210}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: OnShopButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2642806582918421310
 GameObject:
   m_ObjectHideFlags: 0
@@ -778,7 +791,7 @@ MonoBehaviour:
   m_text: Kredyty
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
-  m_sharedMaterial: {fileID: 4966918260019083238, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -994,7 +1007,7 @@ MonoBehaviour:
   m_text: Grawitacja
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
-  m_sharedMaterial: {fileID: 4966918260019083238, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1131,7 +1144,7 @@ MonoBehaviour:
   m_text: "Zako\u0144cz"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
-  m_sharedMaterial: {fileID: 4966918260019083238, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1405,7 +1418,7 @@ MonoBehaviour:
   m_text: Laboratoria
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
-  m_sharedMaterial: {fileID: 4966918260019083238, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

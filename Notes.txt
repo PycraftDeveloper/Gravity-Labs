@@ -5,3 +5,7 @@ Settings Icon: <a href="https://www.flaticon.com/free-icons/settings" title="set
 Shop Icon: <a href="https://www.flaticon.com/free-icons/shop" title="shop icons">Shop icons created by Freepik - Flaticon</a>
 Poland Flag: <a href="https://www.flaticon.com/free-icons/flags" title="flags icons">Flags icons created by Freepik - Flaticon</a>
 UK Flag: <a href="https://www.flaticon.com/free-icons/united-kingdom" title="united kingdom icons">United kingdom icons created by Freepik - Flaticon</a>
+Coin: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by NajmunNahar - Flaticon</a>
+Replay: <a href="https://www.flaticon.com/free-icons/ui" title="ui icons">Ui icons created by icon wind - Flaticon</a>
+Exit: <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by SumberRejeki - Flaticon</a>
+Revive: <a href="https://www.flaticon.com/free-icons/revive" title="revive icons">Revive icons created by Smashicons - Flaticon</a>

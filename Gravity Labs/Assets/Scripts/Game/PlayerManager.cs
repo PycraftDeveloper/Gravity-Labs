@@ -2,6 +2,12 @@
 
 public class PlayerManager : MonoBehaviour
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
+    [Header("GameOverScreen")]
+    public GameObject GameOverMenuPrefab;
+
     [Header("Movement")]
     public float GravityMultiplier = 10.0f;
 
@@ -87,6 +93,9 @@ public class PlayerManager : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             Dead = true;
+            RegistryInstance.MoneyEarned = (int)transform.position.z - 775;
+            RegistryInstance.Money += RegistryInstance.MoneyEarned;
+            Instantiate(GameOverMenuPrefab);
         }
     }
 

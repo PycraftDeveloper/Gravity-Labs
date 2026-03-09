@@ -10,7 +10,9 @@ public class SettingsMenuManager : LocalizedTextApplier
     public Vector3[] LanguageButtonPositions;
 
     [Header("Photosensitivity Settings")]
-    public TMP_Text PhotosensitivitySelectorText;
+    public TMP_Text PhotosensitivityOnText;
+
+    public TMP_Text PhotosensitivityOffText;
 
     [Header("Misc")]
     public Canvas MenuCanvas;
@@ -28,33 +30,40 @@ public class SettingsMenuManager : LocalizedTextApplier
         {
             SelectedLanguageButton.transform.localPosition = LanguageButtonPositions[1];
         }
-
-        if (RegistryInstance.PhotosensitivityMode)
-        {
-            PhotosensitivitySelectorText.transform.position = Vector3.one;
-        }
-        else
-        {
-            PhotosensitivitySelectorText.transform.position = Vector3.one;
-        }
     }
 
-    private void Update()
+    private new void Update()
     {
         base.Update();
 
         Color SelectionColor = new Color(
-            Mathf.PerlinNoise1D(Time.time) * 2,
-            Mathf.PerlinNoise1D(Time.time + 100) * 2,
-            Mathf.PerlinNoise1D(Time.time + 200) * 2,
+            Mathf.PerlinNoise1D((Time.time * 0.5f)) * 2,
+            Mathf.PerlinNoise1D((Time.time * 0.5f) + 100) * 2,
+            Mathf.PerlinNoise1D((Time.time * 0.5f) + 200) * 2,
             1.0f);
 
         SelectedLanguageButton.color = SelectionColor;
+
+        if (RegistryInstance.PhotosensitivityMode)
+        {
+            PhotosensitivityOnText.color = SelectionColor;
+            PhotosensitivityOffText.color = Color.black;
+        }
+        else
+        {
+            PhotosensitivityOffText.color = SelectionColor;
+            PhotosensitivityOnText.color = Color.black;
+        }
     }
 
     public void OnBackButtonClicked()
     {
         Destroy(gameObject);
+    }
+
+    public void OnPhotosensitivitySwapButtonClicked()
+    {
+        RegistryInstance.PhotosensitivityMode = !RegistryInstance.PhotosensitivityMode;
     }
 
     public void On_UK_LanguageButtonClicked()
