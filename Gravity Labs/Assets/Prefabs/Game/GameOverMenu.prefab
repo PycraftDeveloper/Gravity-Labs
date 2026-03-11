@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 13.48, y: -10.2439575}
+  m_AnchoredPosition: {x: -4.549999, y: -10.2439575}
   m_SizeDelta: {x: 330.71, y: 49.26}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7215229319588340549
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0
+  m_text: 863
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -735,7 +735,7 @@ MonoBehaviour:
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -844,7 +844,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -31.52, y: -10.2439575}
+  m_AnchoredPosition: {x: -49.55, y: -10.2439575}
   m_SizeDelta: {x: 70, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3283710943261482097
@@ -1316,3 +1316,4 @@ MonoBehaviour:
   MenuCanvas: {fileID: 5523697897916344163}
   MoneyText: {fileID: 1428453585360138558}
   MoneyIcon: {fileID: 9156258197998250369}
+  AdsPannelInstance: {fileID: 5063316410609969439, guid: 267f0acda878159418437019991bd7fe, type: 3}

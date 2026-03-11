@@ -13,11 +13,15 @@ public class GameOverMenu : LocalizedTextApplier
 
     public Image MoneyIcon;
 
+    [Header("Ads")]
+    public GameObject AdsPannelInstance;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         MenuCanvas.sortingOrder = 2; // Ensure the settings menu is rendered above the main menu
         MenuCanvas.worldCamera = Camera.main;
+        MenuCanvas.planeDistance = 1;
     }
 
     public void OnReviveButtonClicked()
@@ -30,6 +34,7 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
+            Instantiate(AdsPannelInstance);
         }
     }
 
@@ -42,6 +47,7 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
+            Instantiate(AdsPannelInstance);
         }
     }
 
@@ -54,6 +60,7 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
+            Instantiate(AdsPannelInstance);
         }
     }
 
