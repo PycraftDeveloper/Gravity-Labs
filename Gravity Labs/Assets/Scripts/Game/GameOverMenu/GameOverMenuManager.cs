@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -16,12 +17,37 @@ public class GameOverMenu : LocalizedTextApplier
     [Header("Ads")]
     public GameObject AdsPannelInstance;
 
+    [HideInInspector] public Camera AdCamera;
+    [HideInInspector] public Camera MainCamera;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         MenuCanvas.sortingOrder = 2; // Ensure the settings menu is rendered above the main menu
         MenuCanvas.worldCamera = Camera.main;
         MenuCanvas.planeDistance = 1;
+    }
+
+    private IEnumerator ReviveButtonCoroutine(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        Destroy(gameObject);
+        // Revive here
+    }
+
+    private IEnumerator BackButtonCoroutine(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        SceneManager.LoadScene("Menu");
+    }
+
+    private IEnumerator ReplayButtonCoroutine(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        SceneManager.LoadScene("Game");
     }
 
     public void OnReviveButtonClicked()
@@ -34,7 +60,11 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
-            Instantiate(AdsPannelInstance);
+            AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
+            AdManagerInstance.AdCamera = AdCamera;
+            AdManagerInstance.MainCamera = MainCamera;
+
+            StartCoroutine(ReviveButtonCoroutine(AdManagerInstance.VideoLength));
         }
     }
 
@@ -47,7 +77,11 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
-            Instantiate(AdsPannelInstance);
+            AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
+            AdManagerInstance.AdCamera = AdCamera;
+            AdManagerInstance.MainCamera = MainCamera;
+
+            StartCoroutine(BackButtonCoroutine(AdManagerInstance.VideoLength));
         }
     }
 
@@ -60,7 +94,11 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
-            Instantiate(AdsPannelInstance);
+            AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
+            AdManagerInstance.AdCamera = AdCamera;
+            AdManagerInstance.MainCamera = MainCamera;
+
+            StartCoroutine(ReplayButtonCoroutine(AdManagerInstance.VideoLength));
         }
     }
 
@@ -73,7 +111,6 @@ public class GameOverMenu : LocalizedTextApplier
         MoneyText.text = moneyString;
 
         float textWidth = MoneyText.GetPreferredValues(moneyString).x;
-        print(textWidth);
         float iconWidth = 45.0f;
 
         float totalWidth = iconWidth + textWidth;

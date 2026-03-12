@@ -13,6 +13,11 @@ public class PlayerManager : MonoBehaviour
 
     public float MaxHorizontalOffset = 10.0f; // degrees
 
+    [Header("Cameras")]
+    public Camera AdCamera;
+
+    public Camera MainCamera;
+
     // Internal
     private Rigidbody rb;
 
@@ -95,7 +100,9 @@ public class PlayerManager : MonoBehaviour
             Dead = true;
             RegistryInstance.MoneyEarned = (int)transform.position.z - 775;
             RegistryInstance.Money += RegistryInstance.MoneyEarned;
-            Instantiate(GameOverMenuPrefab);
+            GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
+            GameOverMenuInstance.AdCamera = AdCamera;
+            GameOverMenuInstance.MainCamera = MainCamera;
         }
     }
 
