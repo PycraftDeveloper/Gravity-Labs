@@ -449,7 +449,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e640d5d4d27be6c4988de1cd40386caf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdManager
-  VideoLength: 77
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
+  English_ADs:
+  - {fileID: 32900000, guid: 1a5034818a5cb4f44b0de7001095070a, type: 3}
+  - {fileID: 32900000, guid: cf948f4fadf7eae41826bcc88d354d2b, type: 3}
+  Polish_ADs:
+  - {fileID: 32900000, guid: 908847b1e21a8fc4aa5c3e011c55f094, type: 3}
+  - {fileID: 32900000, guid: a88dcff82e9581740b96ac0797765ae8, type: 3}
+  VideoPlayerInstance: {fileID: 4918146142117157050}
   MenuCanvas: {fileID: 2555025765336961329}
   AdCamera: {fileID: 0}
   MainCamera: {fileID: 0}

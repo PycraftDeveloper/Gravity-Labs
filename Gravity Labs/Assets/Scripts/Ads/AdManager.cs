@@ -1,12 +1,24 @@
 using UnityEngine;
+using UnityEngine.Video;
 
 public class AdManager : MonoBehaviour
 {
-    [Header("Video Properties")]
-    public float VideoLength = 77; // Seconds
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
+    [Header("Video Clips")]
+    public VideoClip[] English_ADs;
+
+    public VideoClip[] Polish_ADs;
+    private int AdIndex = 0;
+
+    [Header("Video Player")]
+    public VideoPlayer VideoPlayerInstance;
 
     [Header("Misc")]
     public Canvas MenuCanvas;
+
+    private float VideoLength = 77; // Seconds
 
     [HideInInspector] public Camera AdCamera;
     [HideInInspector] public Camera MainCamera;
@@ -22,6 +34,19 @@ public class AdManager : MonoBehaviour
         MainCamera.cullingMask = 0; // render nothing
         AdCamera.cullingMask = ~0; // render ad
         AdCamera.depth = 0; // render ad
+
+        AdIndex = Random.Range(0, 2);
+
+        if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+        {
+            VideoPlayerInstance.clip = English_ADs[AdIndex];
+        }
+        else
+        {
+            VideoPlayerInstance.clip = Polish_ADs[AdIndex];
+        }
+
+        VideoLength = (float)VideoPlayerInstance.clip.length;
     }
 
     // Update is called once per frame
@@ -37,6 +62,15 @@ public class AdManager : MonoBehaviour
     public void OnClicked()
     {
         print("Clicked!");
+
+        if (AdIndex == 0)
+        {
+            Application.OpenURL("https://jebbbo.itch.io/");
+        }
+        else
+        {
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.flattjadestudios.com.GourmetHeaven");
+        }
     }
 
     public void OnVideoFinished()

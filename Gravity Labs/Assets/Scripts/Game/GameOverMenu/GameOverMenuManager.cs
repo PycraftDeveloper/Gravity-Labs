@@ -28,24 +28,33 @@ public class GameOverMenu : LocalizedTextApplier
         MenuCanvas.planeDistance = 1;
     }
 
-    private IEnumerator ReviveButtonCoroutine(float delay)
+    private IEnumerator ReviveButtonCoroutine(AdManager AdManagerInstance)
     {
-        yield return new WaitForSeconds(delay);
+        yield return null;
+        yield return null;
+
+        yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
 
         Destroy(gameObject);
         // Revive here
     }
 
-    private IEnumerator BackButtonCoroutine(float delay)
+    private IEnumerator BackButtonCoroutine(AdManager AdManagerInstance)
     {
-        yield return new WaitForSeconds(delay);
+        yield return null;
+        yield return null;
+
+        yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
 
         SceneManager.LoadScene("Menu");
     }
 
-    private IEnumerator ReplayButtonCoroutine(float delay)
+    private IEnumerator ReplayButtonCoroutine(AdManager AdManagerInstance)
     {
-        yield return new WaitForSeconds(delay);
+        yield return null;
+        yield return null;
+
+        yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
 
         SceneManager.LoadScene("Game");
     }
@@ -64,7 +73,7 @@ public class GameOverMenu : LocalizedTextApplier
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
 
-            StartCoroutine(ReviveButtonCoroutine(AdManagerInstance.VideoLength));
+            StartCoroutine(ReviveButtonCoroutine(AdManagerInstance));
         }
     }
 
@@ -81,7 +90,7 @@ public class GameOverMenu : LocalizedTextApplier
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
 
-            StartCoroutine(BackButtonCoroutine(AdManagerInstance.VideoLength));
+            StartCoroutine(BackButtonCoroutine(AdManagerInstance));
         }
     }
 
@@ -98,7 +107,7 @@ public class GameOverMenu : LocalizedTextApplier
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
 
-            StartCoroutine(ReplayButtonCoroutine(AdManagerInstance.VideoLength));
+            StartCoroutine(ReplayButtonCoroutine(AdManagerInstance));
         }
     }
 
