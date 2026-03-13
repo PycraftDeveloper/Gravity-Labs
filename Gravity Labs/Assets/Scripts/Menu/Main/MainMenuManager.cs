@@ -45,6 +45,14 @@ public class MainMenuManager : LocalizedTextApplier
 
     public void OnQuitButtonClick()
     {
+        SavedDataManager SavedDataManagerInstance = new SavedDataManager();
+        SavedDataManagerInstance.Load();
+        SavedDataManagerInstance = null;
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }

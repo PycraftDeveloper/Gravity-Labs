@@ -9,4 +9,7 @@ public class Registry : ScriptableObject
     public int Money = 0;
     public int MoneyEarned = 0;
     public bool DidPayToRemoveAds = false;
+    public bool LoadedSave = false;
+    [Range(0.0f, 1.0f)] public float Music_Volume = 0.75f;
+    [Range(0.0f, 1.0f)] public float SFX_Volume = 0.75f;
 }

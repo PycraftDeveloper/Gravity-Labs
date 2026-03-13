@@ -117,9 +117,9 @@ public class LevelGenerator : MonoBehaviour
         }
         else
         {
-            float red = Mathf.PerlinNoise1D((CurrentTunnelLength) / 1000.0f);
-            float green = Mathf.PerlinNoise1D((CurrentTunnelLength + 1000) / 1000.0f);
-            float blue = Mathf.PerlinNoise1D((CurrentTunnelLength + 2000) / 1000.0f);
+            float red = Mathf.PerlinNoise1D((CurrentTunnelLength) / 500.0f);
+            float green = Mathf.PerlinNoise1D((CurrentTunnelLength + 1000) / 500.0f);
+            float blue = Mathf.PerlinNoise1D((CurrentTunnelLength + 2000) / 500.0f);
             float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
             red += ColorOffset;
             green += ColorOffset;

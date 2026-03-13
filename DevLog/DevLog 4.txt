@@ -1,0 +1,20 @@
+Designer Friendly Game Development
+----------------------------------
+
+When working on any project, it is always important to use it as an oppotunity to learn how to improve. As a games programmer learning how I can improve my programming is just as important as learning how I can improve how the rest of a team might interact with it. Lets take a closer look at this.
+
+In Gravity Labs, there are three major ways I am working on improving my programming work to be more designer friendly. Let's start with the weirdest:
+
+	Unity features an API (Application Programming Interface) called Text Mesh Pro. This is used to render text in our menus and heads-up-display for our game. In the inspector for this object we can find an array of useful tools we can use to customize the look of our text in game, the most important being the ability to enter the text you want to appear on-screen. I removed this functionality, as shown in the screenshot below:
+	
+	This seems strange, right? Well this will be very beneficial for designers, as Gravity Labs features the option to change the language for the game to be either English or Polish. Therefore as the programmer I need a way to swap between two strings for each text object, an English and a Polish version - the program isn't smart enough to translate between languages on it's own. I provide each menu with a 'menu manager' script which drives the custom programmed behaviour for that menu. In the inspector for these 'menu managers' is a much better interface for entering an English and Polish translation for each piece of text (with future expandability!) By removing the text input option for the Text Mesh Pro object I ensure they always use the centralized translation process, which also ensures every piece of text in the game has a translated version! You can see the new interface in the screenshot below:
+
+	For the second way I am making my game more user friendly, I am reworking a mechanic I call 'The Registry'. This mechanic was inspired by the Registry used by the Windows Operating System as a shared collection of settings and controls for the game's operation (known as context). In all previous iterations this was something the programmer only could control - requiring the modification of the script in order to change it's default configuration. This is demonstrated in this screenshot:
+
+	Instead now I use a scriptable object to have an instance of the Registry in the Unity Editor that the designers can also interact with to tweak the game's default configuration. Which you can see in action here:
+
+	Finally, as I'm sure you spotted in the interface for the Registry, it isn't just a collection of default values anymore. Instead now I have added buttons to the interface, which means you can change the settings for the game (through the Registry interface) whilst editing the game. This is very helpful for a designer because they can ensure for example that their design will work for both the English and Polish languages without needing to launch the game every time they wish to test. A demonstration of this mechanic is shown below:
+
+Gravity Labs is a solo project as part of an assignment at the University of Northampton, so I am assuming the role of designer and programmer for this game, but even I have seen the value these tools have in optimizing the workflow for developing this game. Thanks for reading!
+
+target: 2.5k characters (-64)

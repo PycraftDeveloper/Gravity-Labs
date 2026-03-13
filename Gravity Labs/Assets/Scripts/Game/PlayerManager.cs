@@ -18,7 +18,7 @@ public class PlayerManager : MonoBehaviour
 
     public Camera MainCamera;
 
-    // Internal
+    [Header("Misc")]
     private Rigidbody rb;
 
     // +1 = one face, -1 = opposite face
@@ -27,7 +27,8 @@ public class PlayerManager : MonoBehaviour
     private float FallTime = 0;
     private bool Grounded = false;
     private float PlayerRadius = 0.0f;
-    private float PreviousPlayerRadius = 0.0f;
+    private float PhysicsPlayerRadius = 0.0f;
+    private float PlayerRadiusLastFrame = 0.0f;
     private float Gravity;
     private float HorizontalOffset = 0.0f;
     private bool Dead = false;
@@ -70,7 +71,7 @@ public class PlayerManager : MonoBehaviour
             FallTime += Time.fixedDeltaTime;
 
             float OffsetRadius = 0.5f * (Gravity) * Mathf.Pow(FallTime, 2);
-            PlayerRadius = PreviousPlayerRadius + OffsetRadius; // SUVAT for gravity displacement s = 0.5g(t ** 2)
+            PlayerRadius = PhysicsPlayerRadius + OffsetRadius; // SUVAT for gravity displacement s = 0.5g(t ** 2)
 
             if (PlayerRadius > HelicoidalRadius)
             {
@@ -80,6 +81,15 @@ public class PlayerManager : MonoBehaviour
         else
         {
             PlayerRadius = HelicoidalRadius;
+        }
+
+        if (PlayerRadius == 0)
+        {
+            PlayerRadius = PlayerRadiusLastFrame;
+        }
+        else
+        {
+            PlayerRadiusLastFrame = PlayerRadius;
         }
 
         Vector3 NewPosition = PlatformRotation * Vector3.right * PlayerRadius;
@@ -111,7 +121,7 @@ public class PlayerManager : MonoBehaviour
         dir *= -1;
         FallTime = 0;
         Grounded = false;
-        PreviousPlayerRadius = -PlayerRadius;
+        PhysicsPlayerRadius = -PlayerRadius;
     }
 
     public void OnMoveLeft()

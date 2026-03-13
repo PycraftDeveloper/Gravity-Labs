@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class MenuManager : MonoBehaviour
 {
+    [Header("Setup")]
     public Registry RegistryInstance;
 
+    [Header("Main Menu Prefab")]
     public GameObject MainMenuPrefab;
 
     [HideInInspector] public GameObject CurrentMenu;
@@ -17,5 +19,13 @@ public class MenuManager : MonoBehaviour
     private void Start()
     {
         CurrentMenu = Instantiate(MainMenuPrefab);
+
+        if (!RegistryInstance.LoadedSave)
+        {
+            RegistryInstance.LoadedSave = true;
+            SavedDataManager SavedDataManagerInstance = new SavedDataManager();
+            SavedDataManagerInstance.Load();
+            SavedDataManagerInstance = null;
+        }
     }
 }
