@@ -13,6 +13,7 @@ public class LevelGenerator : MonoBehaviour
     internal struct Constants
     {
         public static readonly string SPIKES = "spikes";
+        public static readonly string BLOCKS = "blocks";
     }
 
     [Header("Setup")]
@@ -33,10 +34,16 @@ public class LevelGenerator : MonoBehaviour
     private int CurrentZoneLength = 0;
     private string CurrentZone;
 
-    private List<string> Zones = new List<string>() { Constants.SPIKES };
+    private List<string> Zones = new List<string>() { Constants.SPIKES, Constants.BLOCKS };
 
     [Header("Spikes Zone")]
     public List<RingData> SpikeZoneRings; // Probs MUST total to 1
+
+    [Header("Blocks Zone")]
+    public List<RingData> BlockZoneRings; // Probs MUST total to 1
+
+    [Header("Tutorial Zone")]
+    public List<GameObject> TutorialZoneRings; // Probs MUST total to 1
 
     [Header("Misc")]
     public Transform Player;
@@ -52,6 +59,7 @@ public class LevelGenerator : MonoBehaviour
 
     private float AngleOffset = -8.0f;
     private float CurrentAngleOffset = 22.5f;
+    private int TutorialIndex = 0;
 
     private void AddTunnelSection(bool Prepare = false)
     {
@@ -65,7 +73,8 @@ public class LevelGenerator : MonoBehaviour
         {
             if (Prepare)
             {
-                TunnelInstance = Instantiate(TunnelSectionPrefab, transform);
+                TunnelInstance = Instantiate(TutorialZoneRings[TutorialIndex], transform);
+                TutorialIndex++;
             }
             else
             {
@@ -81,6 +90,20 @@ public class LevelGenerator : MonoBehaviour
                     float Probability = Random.Range(0.0f, 1.0f);
                     float CumulativeProbability = 0;
                     foreach (RingData Zone in SpikeZoneRings)
+                    {
+                        if (CumulativeProbability + Zone.Probability > Probability)
+                        {
+                            TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
+                            break;
+                        }
+                        CumulativeProbability += Zone.Probability;
+                    }
+                }
+                else if (CurrentZone == Constants.BLOCKS)
+                {
+                    float Probability = Random.Range(0.0f, 1.0f);
+                    float CumulativeProbability = 0;
+                    foreach (RingData Zone in BlockZoneRings)
                     {
                         if (CumulativeProbability + Zone.Probability > Probability)
                         {
@@ -152,8 +175,11 @@ public class LevelGenerator : MonoBehaviour
 
         if (!Prepare)
         {
-            Destroy(TunnelSections[0]);
-            TunnelSections.RemoveAt(0);
+            if (TunnelSections.Count > 100)
+            {
+                Destroy(TunnelSections[0]);
+                TunnelSections.RemoveAt(0);
+            }
         }
     }
 
@@ -166,7 +192,14 @@ public class LevelGenerator : MonoBehaviour
 
         for (int i = 0; i < 100; i++)
         {
-            AddTunnelSection(true);
+            if (TutorialIndex < TutorialZoneRings.Count)
+            {
+                AddTunnelSection(true);
+            }
+            else
+            {
+                AddTunnelSection(false);
+            }
         }
     }
 
