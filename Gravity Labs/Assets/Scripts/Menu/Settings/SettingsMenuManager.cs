@@ -14,6 +14,16 @@ public class SettingsMenuManager : LocalizedTextApplier
 
     public TMP_Text PhotosensitivityOffText;
 
+    [Header("Music Volume")]
+    public TMP_Text Music_PercentageText;
+
+    public Slider Music_Slider;
+
+    [Header("SFX Volume")]
+    public TMP_Text SFX_PercentageText;
+
+    public Slider SFX_Slider;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -30,6 +40,9 @@ public class SettingsMenuManager : LocalizedTextApplier
         {
             SelectedLanguageButton.transform.localPosition = LanguageButtonPositions[1];
         }
+
+        Music_Slider.value = RegistryInstance.Music_Volume;
+        SFX_Slider.value = RegistryInstance.SFX_Volume;
     }
 
     private new void Update()
@@ -54,6 +67,12 @@ public class SettingsMenuManager : LocalizedTextApplier
             PhotosensitivityOffText.color = SelectionColor;
             PhotosensitivityOnText.color = Color.black;
         }
+
+        RegistryInstance.Music_Volume = Music_Slider.value;
+        Music_PercentageText.text = ((int)(RegistryInstance.Music_Volume * 100)).ToString() + " %";
+
+        RegistryInstance.SFX_Volume = SFX_Slider.value;
+        SFX_PercentageText.text = ((int)(RegistryInstance.SFX_Volume * 100)).ToString() + " %";
     }
 
     public void OnBackButtonClicked()

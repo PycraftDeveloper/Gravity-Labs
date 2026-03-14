@@ -19,5 +19,5 @@ MonoBehaviour:
   MoneyEarned: 143
   DidPayToRemoveAds: 0
   LoadedSave: 1
-  Music_Volume: 0.75
-  SFX_Volume: 0.75
+  Music_Volume: 0
+  SFX_Volume: 0

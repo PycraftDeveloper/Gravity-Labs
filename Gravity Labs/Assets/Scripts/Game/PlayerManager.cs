@@ -108,7 +108,7 @@ public class PlayerManager : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             Dead = true;
-            RegistryInstance.MoneyEarned = (int)transform.position.z - 775;
+            RegistryInstance.MoneyEarned = (int)transform.position.z - 640; // start making money as soon as tutorial finishes!
             RegistryInstance.Money += RegistryInstance.MoneyEarned;
             GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
             GameOverMenuInstance.AdCamera = AdCamera;

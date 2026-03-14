@@ -9,3 +9,7 @@ Coin: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin
 Replay: <a href="https://www.flaticon.com/free-icons/ui" title="ui icons">Ui icons created by icon wind - Flaticon</a>
 Exit: <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by SumberRejeki - Flaticon</a>
 Revive: <a href="https://www.flaticon.com/free-icons/revive" title="revive icons">Revive icons created by Smashicons - Flaticon</a>
+Small Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by kliwir art - Flaticon</a>
+Medium Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by kliwir art - Flaticon</a>
+Large Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by justicon - Flaticon</a>
+Epic Money: <a href="https://www.flaticon.com/free-icons/coins" title="coins icons">Coins icons created by Freepik - Flaticon</a>
