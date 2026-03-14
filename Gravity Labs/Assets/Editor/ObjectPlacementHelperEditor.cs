@@ -1,18 +1,23 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(ObjectPlacementCompanion))]
-public class MyScript2Editor : Editor
+[CustomEditor(typeof(PlacementCompanion))]
+public class PlacementUtility : Editor
 {
     public override void OnInspectorGUI()
     {
         DrawDefaultInspector();
 
-        ObjectPlacementCompanion comp = (ObjectPlacementCompanion)target;
+        PlacementCompanion comp = (PlacementCompanion)target;
 
         if (GUILayout.Button("Position"))
         {
-            comp.DoSomething();
+            comp.ToggleDrawGuide();
+        }
+
+        if (comp.Placeable && GUILayout.Button("Place"))
+        {
+            comp.Place();
         }
     }
 }
