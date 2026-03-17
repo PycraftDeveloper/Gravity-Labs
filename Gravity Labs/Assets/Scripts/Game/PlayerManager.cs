@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -17,6 +18,9 @@ public class PlayerManager : MonoBehaviour
     public Camera AdCamera;
 
     public Camera MainCamera;
+
+    [Header("Death Effect")]
+    public Renderer BallDissolve;
 
     [Header("Misc")]
     private Rigidbody rb;
@@ -39,6 +43,10 @@ public class PlayerManager : MonoBehaviour
     {
         Gravity = 9.81f * GravityMultiplier;
         rb = GetComponent<Rigidbody>();
+
+        var mpb = new MaterialPropertyBlock();
+        mpb.SetFloat("_RunTimer", 0.94f);
+        BallDissolve.SetPropertyBlock(mpb);
     }
 
     private void FixedUpdate()
@@ -108,12 +116,32 @@ public class PlayerManager : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             Dead = true;
-            RegistryInstance.MoneyEarned = (int)transform.position.z - 640; // start making money as soon as tutorial finishes!
-            RegistryInstance.Money += RegistryInstance.MoneyEarned;
-            GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
-            GameOverMenuInstance.AdCamera = AdCamera;
-            GameOverMenuInstance.MainCamera = MainCamera;
+            StartCoroutine(DeathEffect());
         }
+    }
+
+    private IEnumerator DeathEffect()
+    {
+        float Timer = 0.94f;
+        var mpb = new MaterialPropertyBlock();
+        mpb.SetFloat("_RunTimer", Timer);
+        BallDissolve.SetPropertyBlock(mpb);
+
+        while (Timer > -0.74f)
+        {
+            Timer -= Time.deltaTime * 7;
+
+            mpb.SetFloat("_RunTimer", Timer);
+            BallDissolve.SetPropertyBlock(mpb);
+
+            yield return null;
+        }
+
+        RegistryInstance.MoneyEarned = (int)transform.position.z - 640; // start making money as soon as tutorial finishes!
+        RegistryInstance.Money += RegistryInstance.MoneyEarned;
+        GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
+        GameOverMenuInstance.AdCamera = AdCamera;
+        GameOverMenuInstance.MainCamera = MainCamera;
     }
 
     public void OnFlipGravity()

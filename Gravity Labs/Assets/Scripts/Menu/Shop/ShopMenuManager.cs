@@ -6,6 +6,9 @@ public class ShopMenuManager : LocalizedTextApplier
     [Header("Monaaaaaaaaaaay")]
     public TMP_Text Money;
 
+    [Header("Remove ADs Prompt")]
+    public GameObject RemoveAds;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -21,11 +24,23 @@ public class ShopMenuManager : LocalizedTextApplier
     {
         base.Update();
 
-        Money.text = RegistryInstance.Money.ToString();
+        Money.text = RegistryInstance.Money.ToString("N0");
+
+        RemoveAds.SetActive(!RegistryInstance.DidPayToRemoveAds);
     }
 
     public void OnBackButtonClicked()
     {
         Destroy(gameObject);
+    }
+
+    public void AddMoney(int MoneyAmountToAdd)
+    {
+        RegistryInstance.Money += MoneyAmountToAdd;
+    }
+
+    public void PayToRemoveAds()
+    {
+        RegistryInstance.DidPayToRemoveAds = true;
     }
 }
