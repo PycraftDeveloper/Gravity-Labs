@@ -26,9 +26,4 @@ public class DisplayPanelManager : MonoBehaviour
             PanelRenderer.SetPropertyBlock(mpb);
         }
     }
-
-    // Update is called once per frame
-    private void Update()
-    {
-    }
 }

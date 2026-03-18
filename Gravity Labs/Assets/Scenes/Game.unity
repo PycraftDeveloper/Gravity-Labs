@@ -146,7 +146,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -703,10 +703,28 @@ MonoBehaviour:
     - {fileID: 6834784844884169555, guid: bf59525356619a74fa926f2dc2f09729, type: 3}
     - {fileID: 6834784844884169555, guid: 6d0f600a8ab051b498638a2cb986823d, type: 3}
     - {fileID: 6834784844884169555, guid: 5d12c8e8d59f64243921a5e05188b6f3, type: 3}
-    Probability: 0.5
+    Probability: 0.33
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
-    Probability: 0.5
+    Probability: 0.34
+  - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: f618265a526628f41b16b6d416173e8a, type: 3}
+    - {fileID: 6834784844884169555, guid: e3e9ac5b95b900b4aa3ee83f6f8db267, type: 3}
+    - {fileID: 6834784844884169555, guid: dd470b867bceeba4b8d86eccdeb20cd7, type: 3}
+    - {fileID: 6834784844884169555, guid: 9dd2fc330c3d6bd48a7f7f2c9fd989be, type: 3}
+    - {fileID: 6834784844884169555, guid: 716705b76bbe207438b97136f259e5fc, type: 3}
+    - {fileID: 6834784844884169555, guid: 89ed34bedab7fd54797003aaed4b40e9, type: 3}
+    - {fileID: 6834784844884169555, guid: 2ac61912ba67e834780a1536fc7069bc, type: 3}
+    - {fileID: 6834784844884169555, guid: 35fdcacfd14e41448a59cab748177440, type: 3}
+    - {fileID: 6834784844884169555, guid: dcd4b301bb6c7834ba321724243685b2, type: 3}
+    - {fileID: 6834784844884169555, guid: 7fe00bf83ee99cc4c9a18603db80459d, type: 3}
+    - {fileID: 6834784844884169555, guid: 78c792fd19e82f44da492d8b9ef2acd9, type: 3}
+    - {fileID: 6834784844884169555, guid: 46beeb19bd76cd140adfbecd2a424e0a, type: 3}
+    - {fileID: 6834784844884169555, guid: 2a4548ef15b74284690e13fb836ce7cc, type: 3}
+    - {fileID: 6834784844884169555, guid: b4f530233156e604b8654665743225d7, type: 3}
+    - {fileID: 6834784844884169555, guid: 80659c1e6d0a1e64bb23d90c09f0b793, type: 3}
+    - {fileID: 6834784844884169555, guid: adde542e2a9538b4790d5cff5b42f185, type: 3}
+    Probability: 0.33
   BlockZoneRings:
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 285cc05ac7007f440a3db4dd8c9fbf60, type: 3}

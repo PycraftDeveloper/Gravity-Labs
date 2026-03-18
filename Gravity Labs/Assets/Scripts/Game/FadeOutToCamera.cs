@@ -1,25 +1,38 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class FadeOutToCamera : MonoBehaviour
 {
-    public float FadeOutDistance = 15.0f;
+    public List<Renderer> Renderers;
+
+    public float FadeOutDistance = 20.0f;
 
     // Update is called once per frame
     private void Update()
     {
-        Vector3 CameraPos = Camera.main.transform.position;
-        Vector3 ObjectPos = transform.position;
-        float Distance = (CameraPos - ObjectPos).magnitude;
+        float CameraPos = Camera.main.transform.position.z;
+        float ObjectPos = transform.position.z;
+        float Distance = CameraPos - ObjectPos;
 
         if (Distance <= FadeOutDistance)
         {
             Color TunnelInstanceColor;
-            var mpb = new MaterialPropertyBlock();
-            TunnelInstanceColor = mpb.GetColor("_BaseColor");
-            TunnelInstanceColor.a = Distance / FadeOutDistance;
-            mpb.SetColor("_BaseColor", TunnelInstanceColor);
 
-            GetComponent<Renderer>().SetPropertyBlock(mpb);
+            for (int i = 0; i < Renderers.Count; i++)
+            {
+                MaterialPropertyBlock block = new MaterialPropertyBlock();
+                Renderers[i].GetPropertyBlock(block);
+                TunnelInstanceColor = block.GetColor("_BaseColor");
+
+                float t = Mathf.Clamp01(Distance / FadeOutDistance);
+                TunnelInstanceColor.a = Mathf.SmoothStep(1.0f, 0.0f, t);
+                TunnelInstanceColor = Color.black;
+
+                block.SetColor("_BaseColor", TunnelInstanceColor);
+                Renderers[i].SetPropertyBlock(block);
+            }
         }
     }
 }

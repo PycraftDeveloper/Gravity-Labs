@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 484865809874290238}
+  - component: {fileID: 382778538642399995}
   m_Layer: 0
   m_Name: TunnelRingPowerUp
   m_TagString: Untagged
@@ -33,6 +34,21 @@ Transform:
   - {fileID: 2395026651149492474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &382778538642399995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6834784844884169555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d574376506ba1f442801b383885483b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeOutToCamera
+  Renderers:
+  - {fileID: 3085515804239957462}
+  FadeOutDistance: 15
 --- !u!1 &7246704275792116276
 GameObject:
   m_ObjectHideFlags: 0
@@ -46,7 +62,6 @@ GameObject:
   - component: {fileID: 3085515804239957462}
   - component: {fileID: 9149253347172218788}
   - component: {fileID: 677809641453492023}
-  - component: {fileID: 1499455283034428779}
   m_Layer: 0
   m_Name: PowerUpPlane
   m_TagString: Untagged
@@ -160,18 +175,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33c6267df8854024c8b6189d5bc50b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
---- !u!114 &1499455283034428779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7246704275792116276}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d574376506ba1f442801b383885483b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FadeOutToCamera
 --- !u!1001 &2336042004267513802
 PrefabInstance:
   m_ObjectHideFlags: 0

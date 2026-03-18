@@ -61,7 +61,6 @@ public class PlayerManager : MonoBehaviour
         }
 
         Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset + HorizontalOffset);
-        Debug.DrawLine(new Vector3(0, 0, rb.position.z), rb.position + PlatformRotation * Vector3.right * 50, Color.white);
 
         float HelicoidalRadius = 0;
         int mask = ~LayerMask.GetMask("Ignore Raycast");
@@ -72,7 +71,6 @@ public class PlayerManager : MonoBehaviour
 
         Vector3 end = PlatformRotation * Vector3.right * HelicoidalRadius;
         end.z = rb.position.z;
-        Debug.DrawLine(new Vector3(0, 0, rb.position.z), end, Color.green);
 
         if (!Grounded)
         {

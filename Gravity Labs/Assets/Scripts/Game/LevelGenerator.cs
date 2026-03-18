@@ -155,14 +155,14 @@ public class LevelGenerator : MonoBehaviour
                 1.0f);
         }
 
-        var mpb = new MaterialPropertyBlock();
-        mpb.SetColor("_BaseColor", TunnelInstanceColor);
-
         foreach (Transform child in TunnelInstance.transform)
         {
             Renderer TunnelChildRenderer = child.gameObject.GetComponent<Renderer>();
             if (TunnelChildRenderer != null)
             {
+                var mpb = new MaterialPropertyBlock();
+                TunnelChildRenderer.GetPropertyBlock(mpb);
+                mpb.SetColor("_BaseColor", TunnelInstanceColor);
                 TunnelChildRenderer.SetPropertyBlock(mpb);
                 //TunnelChildRenderer.material.color = TunnelInstanceColor;
             }
