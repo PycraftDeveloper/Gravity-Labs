@@ -118,7 +118,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 83a1b44f8da3e394a967d258bbc4dfcb, type: 2}
+  - {fileID: 2100000, guid: c5ee18eeea7c4e349b01da0e0cd51c9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -281,6 +281,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 484865809874290238}
     m_Modifications:
+    - target: {fileID: 3320582606715601577, guid: cfab0d391d9dca147a3811309e29545d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa9c04a027875754b87236e58b7d728d, type: 2}
     - target: {fileID: 3771616267228147945, guid: cfab0d391d9dca147a3811309e29545d, type: 3}
       propertyPath: m_Name
       value: Spike

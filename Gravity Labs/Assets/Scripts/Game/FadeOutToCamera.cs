@@ -14,7 +14,7 @@ public class FadeOutToCamera : MonoBehaviour
     {
         float CameraPos = Camera.main.transform.position.z;
         float ObjectPos = transform.position.z;
-        float Distance = CameraPos - ObjectPos;
+        float Distance = ObjectPos - CameraPos;
 
         if (Distance <= FadeOutDistance)
         {
@@ -27,8 +27,7 @@ public class FadeOutToCamera : MonoBehaviour
                 TunnelInstanceColor = block.GetColor("_BaseColor");
 
                 float t = Mathf.Clamp01(Distance / FadeOutDistance);
-                TunnelInstanceColor.a = Mathf.SmoothStep(1.0f, 0.0f, t);
-                TunnelInstanceColor = Color.black;
+                TunnelInstanceColor.a = Mathf.SmoothStep(1.0f, 0.0f, 1 - t);
 
                 block.SetColor("_BaseColor", TunnelInstanceColor);
                 Renderers[i].SetPropertyBlock(block);
