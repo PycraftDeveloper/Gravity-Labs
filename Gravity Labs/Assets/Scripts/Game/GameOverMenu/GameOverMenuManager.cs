@@ -12,7 +12,10 @@ public class GameOverMenu : LocalizedTextApplier
     [Header("Results")]
     public TMP_Text MoneyText;
 
+    public TMP_Text MoneyAddedText;
+
     public Image MoneyIcon;
+    public Image MoneyAddedIcon;
 
     [Header("Ads")]
     public GameObject AdsPannelInstance;
@@ -116,7 +119,8 @@ public class GameOverMenu : LocalizedTextApplier
     {
         base.Update();
 
-        string moneyString = RegistryInstance.MoneyEarned.ToString();
+        // Money
+        string moneyString = RegistryInstance.Money.ToString("N0");
         MoneyText.text = moneyString;
 
         float textWidth = MoneyText.GetPreferredValues(moneyString).x;
@@ -141,6 +145,35 @@ public class GameOverMenu : LocalizedTextApplier
             x,
             MoneyText.transform.localPosition.y,
             MoneyText.transform.localPosition.z
+        );
+
+        // Money Added -------------------------------------------------------
+
+        moneyString = "+ " + RegistryInstance.MoneyEarned.ToString("N0");
+        MoneyAddedText.text = moneyString;
+
+        textWidth = MoneyText.GetPreferredValues(moneyString).x;
+        iconWidth = 21.0f;
+
+        totalWidth = iconWidth + textWidth;
+        halfTotal = totalWidth * 0.5f;
+
+        x = -halfTotal + 50;
+
+        // Icon (left)
+        MoneyAddedIcon.transform.localPosition = new Vector3(
+            x,
+            MoneyAddedIcon.transform.localPosition.y,
+            MoneyAddedIcon.transform.localPosition.z
+        );
+
+        x += iconWidth; // Move right by the width of the icon
+
+        // Text (right)
+        MoneyAddedText.transform.localPosition = new Vector3(
+            x,
+            MoneyAddedText.transform.localPosition.y,
+            MoneyAddedText.transform.localPosition.z
         );
     }
 }

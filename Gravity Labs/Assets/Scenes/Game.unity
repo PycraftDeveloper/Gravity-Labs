@@ -703,10 +703,10 @@ MonoBehaviour:
     - {fileID: 6834784844884169555, guid: bf59525356619a74fa926f2dc2f09729, type: 3}
     - {fileID: 6834784844884169555, guid: 6d0f600a8ab051b498638a2cb986823d, type: 3}
     - {fileID: 6834784844884169555, guid: 5d12c8e8d59f64243921a5e05188b6f3, type: 3}
-    Probability: 0.33
+    Probability: 0.25
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
-    Probability: 0.34
+    Probability: 0.5
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: f618265a526628f41b16b6d416173e8a, type: 3}
     - {fileID: 6834784844884169555, guid: e3e9ac5b95b900b4aa3ee83f6f8db267, type: 3}
@@ -724,7 +724,7 @@ MonoBehaviour:
     - {fileID: 6834784844884169555, guid: b4f530233156e604b8654665743225d7, type: 3}
     - {fileID: 6834784844884169555, guid: 80659c1e6d0a1e64bb23d90c09f0b793, type: 3}
     - {fileID: 6834784844884169555, guid: adde542e2a9538b4790d5cff5b42f185, type: 3}
-    Probability: 0.33
+    Probability: 0.25
   BlockZoneRings:
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 285cc05ac7007f440a3db4dd8c9fbf60, type: 3}
