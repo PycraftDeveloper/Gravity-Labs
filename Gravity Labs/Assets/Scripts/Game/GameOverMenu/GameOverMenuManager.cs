@@ -17,6 +17,8 @@ public class GameOverMenu : LocalizedTextApplier
     public Image MoneyIcon;
     public Image MoneyAddedIcon;
 
+    public float HorizontalOffset = 0;
+
     [Header("Ads")]
     public GameObject AdsPannelInstance;
 
@@ -129,7 +131,7 @@ public class GameOverMenu : LocalizedTextApplier
         float totalWidth = iconWidth + textWidth;
         float halfTotal = totalWidth * 0.5f;
 
-        float x = -halfTotal;
+        float x = -halfTotal + HorizontalOffset;
 
         // Icon (left)
         MoneyIcon.transform.localPosition = new Vector3(
@@ -158,7 +160,7 @@ public class GameOverMenu : LocalizedTextApplier
         totalWidth = iconWidth + textWidth;
         halfTotal = totalWidth * 0.5f;
 
-        x = -halfTotal + 50;
+        x = -halfTotal + 50 + HorizontalOffset;
 
         // Icon (left)
         MoneyAddedIcon.transform.localPosition = new Vector3(
