@@ -240,7 +240,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 440910861}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6324325, y: -0.31627387, z: -0.6324325, w: -0.31627387}
+  m_LocalRotation: {x: 0.6229298, y: 0.33460203, z: -0.6229298, w: 0.33460203}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -260,7 +260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
   StarsMaterialVariant: {fileID: 2100000, guid: 4fcacbc30acad514bb5ecaa1eafe743c, type: 2}
-  DateTimeOffset: 135.42964
+  DateTimeOffset: 120.16268
 --- !u!1 &743270843
 GameObject:
   m_ObjectHideFlags: 0
@@ -488,6 +488,10 @@ PrefabInstance:
     - target: {fileID: 9153516099102461221, guid: 81bc0d3100fe2ce49ae602200a6529ba, type: 3}
       propertyPath: m_Name
       value: GameOverMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153516099102461221, guid: 81bc0d3100fe2ce49ae602200a6529ba, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
