@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.IO;
+using System.Collections.Generic;
 
 [System.Serializable]
 public class GameData
@@ -10,6 +11,8 @@ public class GameData
     public bool DidPayToRemoveAds;
     public float Music_Volume;
     public float SFX_Volume;
+    public int HighScore;
+    public List<LeaderboardElement> CachedLeaderboardData;
 }
 
 public class SavedDataManager
@@ -49,6 +52,8 @@ public class SavedDataManager
             RegistryInstance.DidPayToRemoveAds = LoadedData.DidPayToRemoveAds;
             RegistryInstance.Music_Volume = LoadedData.Music_Volume;
             RegistryInstance.SFX_Volume = LoadedData.SFX_Volume;
+            RegistryInstance.HighScore = LoadedData.HighScore;
+            RegistryInstance.CachedLeaderboardData = LoadedData.CachedLeaderboardData;
         }
     }
 
@@ -65,6 +70,8 @@ public class SavedDataManager
         SavedData.DidPayToRemoveAds = RegistryInstance.DidPayToRemoveAds;
         SavedData.Music_Volume = RegistryInstance.Music_Volume;
         SavedData.SFX_Volume = RegistryInstance.SFX_Volume;
+        SavedData.HighScore = RegistryInstance.HighScore;
+        SavedData.CachedLeaderboardData = RegistryInstance.CachedLeaderboardData;
 
         string SerialisedGameData = JsonUtility.ToJson(SavedData, true);
 

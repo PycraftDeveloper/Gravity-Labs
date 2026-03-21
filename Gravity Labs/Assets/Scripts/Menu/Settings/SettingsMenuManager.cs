@@ -49,10 +49,19 @@ public class SettingsMenuManager : LocalizedTextApplier
     {
         base.Update();
 
+        float red = Mathf.PerlinNoise1D((Time.time * 0.75f));
+        float green = Mathf.PerlinNoise1D((Time.time * 0.75f) + 100);
+        float blue = Mathf.PerlinNoise1D((Time.time * 0.75f) + 200);
+
+        float ColorOffset = Mathf.Min(red, green, blue) * 0.5f;
+        red -= ColorOffset;
+        green -= ColorOffset;
+        blue -= ColorOffset;
+
         Color SelectionColor = new Color(
-            Mathf.PerlinNoise1D((Time.time * 0.5f)) * 2,
-            Mathf.PerlinNoise1D((Time.time * 0.5f) + 100) * 2,
-            Mathf.PerlinNoise1D((Time.time * 0.5f) + 200) * 2,
+            red,
+            green,
+            blue,
             1.0f);
 
         SelectedLanguageButton.color = SelectionColor;

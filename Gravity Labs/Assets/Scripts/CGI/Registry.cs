@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Registry", menuName = "Scriptable Objects/Registry")]
@@ -12,4 +13,7 @@ public class Registry : ScriptableObject
     public bool LoadedSave = false;
     [Range(0.0f, 1.0f)] public float Music_Volume = 0.75f;
     [Range(0.0f, 1.0f)] public float SFX_Volume = 0.75f;
+    public int HighScore = 0;
+    public List<LeaderboardElement> CachedLeaderboardData;
+    public string PlayerName = null;
 }

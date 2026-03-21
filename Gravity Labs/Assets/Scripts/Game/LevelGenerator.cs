@@ -125,35 +125,32 @@ public class LevelGenerator : MonoBehaviour
         TunnelInstance.transform.localRotation = Quaternion.Euler(0, 0, CurrentAngleOffset);
         TunnelInstance.transform.localScale = new Vector3(1, 1, 2); // 16 units per 8 degrees
 
-        Color TunnelInstanceColor;
+        float red, green, blue;
         if (!RegistryInstance.PhotosensitivityMode)
         {
-            float red = Random.Range(0.0f, 1.0f);
-            float green = Random.Range(0.0f, 1.0f);
-            float blue = Random.Range(0.0f, 1.0f);
-            float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
-            red += ColorOffset;
-            green += ColorOffset;
-            blue += ColorOffset;
-
-            TunnelInstanceColor = new Color(red, green, blue);
+            red = Random.Range(0.0f, 1.0f);
+            green = Random.Range(0.0f, 1.0f);
+            blue = Random.Range(0.0f, 1.0f);
         }
         else
         {
-            float red = Mathf.PerlinNoise1D((CurrentTunnelLength) / 500.0f);
-            float green = Mathf.PerlinNoise1D((CurrentTunnelLength + 1000) / 500.0f);
-            float blue = Mathf.PerlinNoise1D((CurrentTunnelLength + 2000) / 500.0f);
-            float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
-            red += ColorOffset;
-            green += ColorOffset;
-            blue += ColorOffset;
+            red = Mathf.PerlinNoise1D((CurrentTunnelLength) / 500.0f);
+            green = Mathf.PerlinNoise1D((CurrentTunnelLength + 1000) / 500.0f);
+            blue = Mathf.PerlinNoise1D((CurrentTunnelLength + 2000) / 500.0f);
+        }
 
-            TunnelInstanceColor = new Color(
+        float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
+        red += ColorOffset;
+        green += ColorOffset;
+        blue += ColorOffset;
+
+        Color TunnelInstanceColor = new Color(
                 red,
                 green,
                 blue,
                 1.0f);
-        }
+
+        TunnelInstanceColor = new Color(red, green, blue);
 
         foreach (Transform child in TunnelInstance.transform)
         {

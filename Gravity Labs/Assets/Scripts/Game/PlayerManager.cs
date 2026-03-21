@@ -137,6 +137,7 @@ public class PlayerManager : MonoBehaviour
 
         RegistryInstance.MoneyEarned = (int)transform.position.z - 640; // start making money as soon as tutorial finishes!
         RegistryInstance.Money += RegistryInstance.MoneyEarned;
+        RegistryInstance.HighScore = Mathf.Max((int)transform.position.z - 320, RegistryInstance.HighScore);
         GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
         GameOverMenuInstance.AdCamera = AdCamera;
         GameOverMenuInstance.MainCamera = MainCamera;
