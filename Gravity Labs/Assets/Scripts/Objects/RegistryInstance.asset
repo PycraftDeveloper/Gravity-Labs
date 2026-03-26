@@ -21,54 +21,9 @@ MonoBehaviour:
   LoadedSave: 1
   Music_Volume: 0
   SFX_Volume: 0
-  HighScore: 67
+  HighScore: 71
   CachedLeaderboardData:
   - Rank: 0
-    Score: 67
-    Name: Allyanne
-  - Rank: 0
-    Score: 1520
-    Name: Alice
-  - Rank: 1
-    Score: 1490
-    Name: Bob
-  - Rank: 2
-    Score: 1475
-    Name: Charlie
-  - Rank: 3
-    Score: 1400
-    Name: Diana
-  - Rank: 4
-    Score: 1380
-    Name: Ethan
-  - Rank: 5
-    Score: 1350
-    Name: Fiona
-  - Rank: 6
-    Score: 1325
-    Name: George
-  - Rank: 7
-    Score: 1300
-    Name: Hannah
-  - Rank: 8
-    Score: 1280
-    Name: Ivan
-  - Rank: 9
-    Score: 1250
-    Name: Julia
-  - Rank: 10
-    Score: 1200
-    Name: Kevin
-  - Rank: 11
-    Score: 1180
-    Name: Luna
-  - Rank: 12
-    Score: 1150
-    Name: Mason
-  - Rank: 13
-    Score: 1100
-    Name: Nora
-  - Rank: 14
-    Score: 1080
-    Name: Oscar
-  PlayerName: Allyanne
+    Score: 71
+    Name: Allyanne1
+  PlayerName: Allyanne1

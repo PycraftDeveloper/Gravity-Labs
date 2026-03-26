@@ -46,7 +46,8 @@ public class MainMenuManager : LocalizedTextApplier
     public void OnQuitButtonClick()
     {
         SavedDataManager SavedDataManagerInstance = new SavedDataManager();
-        SavedDataManagerInstance.Load();
+        SavedDataManagerInstance.RegistryInstance = RegistryInstance;
+        SavedDataManagerInstance.Save();
         SavedDataManagerInstance = null;
 
 #if UNITY_EDITOR

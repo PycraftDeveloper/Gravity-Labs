@@ -4,6 +4,7 @@ using TMPro;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Leaderboards;
+using UnityEditor.Build;
 using UnityEngine;
 
 public class LeaderboardManager : MonoBehaviour
@@ -20,9 +21,22 @@ public class LeaderboardManager : MonoBehaviour
     public TMP_InputField UserNameEntryText;
 
     public TMP_Text PlayerFeedbackText;
+    public TextAsset TextFileOfNaughtyWords;
 
     public string EnglishSuccess;
     public string PolishSuccess;
+
+    public string EnglishFail_BadLanguage;
+    public string PolishFail_BadLanguage;
+
+    public string EnglishFail_Unavailable;
+    public string PolishFail_Unavailable;
+
+    public string EnglishFail_Offline;
+    public string PolishFail_Offline;
+
+    public string EnglishFail_SameName;
+    public string PolishFail_SameName;
 
     [Header("Player Leaderboard")]
     private TMP_Text CurrentPlayerNameText;
@@ -31,6 +45,8 @@ public class LeaderboardManager : MonoBehaviour
     private TMP_Text CurrentPlayerScoreText;
 
     private List<GameObject> LeaderboardList = new List<GameObject>();
+
+    private bool FreshLeaderboardData = false;
 
     private async Task InitServices()
     {
@@ -99,6 +115,8 @@ public class LeaderboardManager : MonoBehaviour
         }
 
         RegistryInstance.CachedLeaderboardData.Sort((a, b) => a.Rank.CompareTo(b.Rank));
+
+        FreshLeaderboardData = true;
     }
 
     private void DisplayLeaderboard()
@@ -262,7 +280,77 @@ public class LeaderboardManager : MonoBehaviour
 
     public async void OnSubmitButtonClicked()
     {
+        if (UserNameEntryText.text == RegistryInstance.PlayerName)
+        {
+            if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+            {
+                PlayerFeedbackText.text = EnglishFail_SameName;
+            }
+            else
+            {
+                PlayerFeedbackText.text = PolishFail_SameName;
+            }
+
+            return;
+        }
+
+        if (!FreshLeaderboardData)
+        {
+            if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+            {
+                PlayerFeedbackText.text = EnglishFail_Offline;
+            }
+            else
+            {
+                PlayerFeedbackText.text = PolishFail_Offline;
+            }
+
+            return;
+        }
+
+        string LowercaseUserName = UserNameEntryText.text.ToLower();
+
+        string[] LinesInNaughtyWords = TextFileOfNaughtyWords.text.Split('\n');
+
+        foreach (string line in LinesInNaughtyWords)
+        {
+            if (LowercaseUserName.Contains(line))
+            {
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    PlayerFeedbackText.text = EnglishFail_BadLanguage;
+                }
+                else
+                {
+                    PlayerFeedbackText.text = PolishFail_BadLanguage;
+                }
+
+                return;
+            }
+        }
+
+        foreach (LeaderboardElement element in RegistryInstance.CachedLeaderboardData)
+        {
+            if (element.Name.ToLower() == LowercaseUserName)
+            {
+                if (!FreshLeaderboardData)
+                {
+                    if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                    {
+                        PlayerFeedbackText.text = EnglishFail_Unavailable;
+                    }
+                    else
+                    {
+                        PlayerFeedbackText.text = PolishFail_Unavailable;
+                    }
+
+                    return;
+                }
+            }
+        }
+
         RegistryInstance.PlayerName = UserNameEntryText.text;
+        RegistryInstance.HighScore += 1;
 
         await SubmitScore();
 
@@ -270,7 +358,7 @@ public class LeaderboardManager : MonoBehaviour
 
         DisplayLeaderboard();
 
-        PlayerFeedbackText.text = "Done!\n(Your name will update when you change your high-score.)";
+        PlayerFeedbackText.text = "Done!";
     }
 }
 

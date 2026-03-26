@@ -1704,7 +1704,7 @@ MonoBehaviour:
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
-  m_textAlignment: 514
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -3762,5 +3762,17 @@ MonoBehaviour:
   LeaderboardRowPrefab: {fileID: 7176535252890154536, guid: af4123e5c05588744b53fd7b8416a66c, type: 3}
   UserNameEntryText: {fileID: 4953557588320559829}
   PlayerFeedbackText: {fileID: 8176987227303543999}
-  EnglishSuccess: Done!\n(Your name will update when you change your high-score.)
-  PolishSuccess: "Gotowe!\\n(Twoje imi\u0119 zostanie zaktualizowane po pobiciu rekordu.)"
+  TextFileOfNaughtyWords: {fileID: 4900000, guid: 7c3ff01b57e01df469faacbf465a27ab, type: 3}
+  EnglishSuccess: Done
+  PolishSuccess: Gotowe!
+  EnglishFail_BadLanguage: Failed - Please enter something nicer!
+  PolishFail_BadLanguage: "Nie uda\u0142o si\u0119 \u2013 wpisz co\u015B \u0142adniejszego!"
+  EnglishFail_Unavailable: Failed - This username is already taken!
+  PolishFail_Unavailable: "Nie uda\u0142o si\u0119 \u2013 ta nazwa u\u017Cytkownika
+    jest ju\u017C zaj\u0119ta!"
+  EnglishFail_Offline: Failed - You need to be online to change your username!
+  PolishFail_Offline: "Nie uda\u0142o si\u0119 \u2013 aby zmieni\u0107 nazw\u0119
+    u\u017Cytkownika, musisz by\u0107 pod\u0142\u0105czony do Internetu!"
+  EnglishFail_SameName: Failed - This is already your username!
+  PolishFail_SameName: "Nie uda\u0142o si\u0119 \u2013 taka nazwa u\u017Cytkownika
+    ju\u017C istnieje!"

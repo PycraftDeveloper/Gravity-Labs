@@ -24,6 +24,7 @@ public class MenuManager : MonoBehaviour
         {
             RegistryInstance.LoadedSave = true;
             SavedDataManager SavedDataManagerInstance = new SavedDataManager();
+            SavedDataManagerInstance.RegistryInstance = RegistryInstance;
             SavedDataManagerInstance.Load();
             SavedDataManagerInstance = null;
         }
