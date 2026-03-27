@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: RegistryInstance
   m_EditorClassIdentifier: Assembly-CSharp::Registry
   MenuManagerInstance: {fileID: 0}
-  Language: PL
-  PhotosensitivityMode: 1
-  Money: 0
-  MoneyEarned: 0
+  Language: EN
+  PhotosensitivityMode: 0
+  Money: 2213
+  MoneyEarned: 84
   DidPayToRemoveAds: 0
   LoadedSave: 1
   Music_Volume: 0.75
   SFX_Volume: 0.75
-  HighScore: 0
-  CachedLeaderboardData: []
-  PlayerName: 
+  HighScore: 1276
+  CachedLeaderboardData:
+  - Rank: 0
+    Score: 1276
+    Name: CurrentPlayer123
+  PlayerName: CurrentPlayer123
