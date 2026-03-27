@@ -134,6 +134,8 @@ public class LeaderboardManager : MonoBehaviour
         RegistryInstance.CachedLeaderboardData.Sort((a, b) => a.Rank.CompareTo(b.Rank));
 
         FreshLeaderboardData = true;
+
+        DisplayLeaderboard();
     }
 
     private void DisplayLeaderboard()
@@ -241,6 +243,7 @@ public class LeaderboardManager : MonoBehaviour
     private async void Start()
     {
         PlayerFeedbackText.text = " ";
+        DisplayLeaderboard();
 
         if (UnityServices.State != ServicesInitializationState.Initialized)
         {
@@ -256,8 +259,6 @@ public class LeaderboardManager : MonoBehaviour
         await SubmitScore();
 
         await UpdateScores();
-
-        DisplayLeaderboard();
 
         UserNameEntryText.text = RegistryInstance.PlayerName;
     }
