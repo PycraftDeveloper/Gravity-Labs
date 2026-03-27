@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 20.855, y: -50.45}
+  m_AnchoredPosition: {x: 9.619999, y: -50.45}
   m_SizeDelta: {x: 330.71, y: 49.26}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &1628514154699790129
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: + 143
+  m_text: + 1,031
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -644,7 +644,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -12.764999, y: -10.2439575}
+  m_AnchoredPosition: {x: -15.785, y: -10.2439575}
   m_SizeDelta: {x: 330.71, y: 49.26}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7215229319588340549
@@ -675,7 +675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 5,111
+  m_text: 6,142
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -2670,7 +2670,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -57.765, y: -10.2439575}
+  m_AnchoredPosition: {x: -60.785, y: -10.2439575}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3283710943261482097
@@ -3619,7 +3619,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -0.14500046, y: -48.8}
+  m_AnchoredPosition: {x: -11.380001, y: -48.8}
   m_SizeDelta: {x: 37.5, y: 37.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9081510200810235667
@@ -3776,3 +3776,5 @@ MonoBehaviour:
   EnglishFail_SameName: Failed - This is already your username!
   PolishFail_SameName: "Nie uda\u0142o si\u0119 \u2013 taka nazwa u\u017Cytkownika
     ju\u017C istnieje!"
+  EnglishFail_NoNameSet: Please pick a username!
+  PolishFail_NoNameSet: "Wybierz nazw\u0119 u\u017Cytkownika!"

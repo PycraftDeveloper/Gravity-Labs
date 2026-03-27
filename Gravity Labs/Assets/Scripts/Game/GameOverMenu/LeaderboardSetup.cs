@@ -38,6 +38,9 @@ public class LeaderboardManager : MonoBehaviour
     public string EnglishFail_SameName;
     public string PolishFail_SameName;
 
+    public string EnglishFail_NoNameSet;
+    public string PolishFail_NoNameSet;
+
     [Header("Player Leaderboard")]
     private TMP_Text CurrentPlayerNameText;
 
@@ -75,6 +78,20 @@ public class LeaderboardManager : MonoBehaviour
 
     private async Task SubmitScore()
     {
+        if (string.IsNullOrEmpty(RegistryInstance.PlayerName))
+        {
+            if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+            {
+                PlayerFeedbackText.text = EnglishFail_NoNameSet;
+            }
+            else
+            {
+                PlayerFeedbackText.text = PolishFail_NoNameSet;
+            }
+
+            return;
+        }
+
         var metadata = new Dictionary<string, object>()
         {
             { "name", RegistryInstance.PlayerName }

@@ -14,16 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Registry
   MenuManagerInstance: {fileID: 0}
   Language: EN
-  PhotosensitivityMode: 0
-  Money: 5111
-  MoneyEarned: 143
+  PhotosensitivityMode: 1
+  Money: 0
+  MoneyEarned: 0
   DidPayToRemoveAds: 0
   LoadedSave: 1
-  Music_Volume: 0
-  SFX_Volume: 0
-  HighScore: 71
-  CachedLeaderboardData:
-  - Rank: 0
-    Score: 71
-    Name: Allyanne1
-  PlayerName: Allyanne1
+  Music_Volume: 0.75
+  SFX_Volume: 0.75
+  HighScore: 0
+  CachedLeaderboardData: []
+  PlayerName: 

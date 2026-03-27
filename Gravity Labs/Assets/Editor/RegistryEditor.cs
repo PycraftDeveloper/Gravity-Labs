@@ -1,9 +1,15 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using static UnityEngine.LowLevelPhysics2D.PhysicsLayers;
 
 [CustomEditor(typeof(Registry))]
 public class RegistryEditor : Editor
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
@@ -43,6 +49,22 @@ public class RegistryEditor : Editor
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Current:", registry.Language);
+
+        if (GUILayout.Button("Reset"))
+        {
+            Debug.Log("Resetting to defaults!");
+            RegistryInstance.Language = Constants.LANGUAGE_ENGLISH;
+            RegistryInstance.PhotosensitivityMode = true;
+            RegistryInstance.Money = 0;
+            RegistryInstance.MoneyEarned = 0; ;
+            RegistryInstance.DidPayToRemoveAds = false;
+            RegistryInstance.LoadedSave = false;
+            RegistryInstance.Music_Volume = 0.75f;
+            RegistryInstance.SFX_Volume = 0.75f;
+            RegistryInstance.HighScore = 0;
+            RegistryInstance.CachedLeaderboardData = new List<LeaderboardElement>();
+            RegistryInstance.PlayerName = null;
+        }
 
         serializedObject.ApplyModifiedProperties();
     }
