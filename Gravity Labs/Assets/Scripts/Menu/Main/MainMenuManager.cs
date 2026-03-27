@@ -1,6 +1,7 @@
-﻿using TMPro;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class MainMenuManager : LocalizedTextApplier
 {
@@ -8,6 +9,15 @@ public class MainMenuManager : LocalizedTextApplier
     public GameObject SettingsMenuPrefab;
 
     public GameObject ShopMenuPrefab;
+
+    [Header("Background Tracks")]
+    public Transform TrackOne;
+
+    public Transform TrackTwo;
+    public Transform TrackThree;
+
+    public List<Sprite> Buildings;
+    public List<int> BuildingsHeightOffset;
 
     [Header("Misc")]
     public Canvas MenuCanvas;
@@ -26,6 +36,20 @@ public class MainMenuManager : LocalizedTextApplier
     private void Start()
     {
         MenuCanvas.worldCamera = Camera.main;
+
+        for (int i = 0; i < 1; i++)
+        {
+            GameObject Building = new GameObject("Building", typeof(RectTransform));
+            Image BuildingImage = Building.AddComponent<Image>();
+            int BuildingIndex = Random.Range(0, Buildings.Count);
+            BuildingImage.sprite = Buildings[BuildingIndex];
+            BuildingImage.SetNativeSize();
+            Building.transform.SetParent(TrackOne, false);
+            Building.transform.localScale = Vector3.one * 13;
+            Building.transform.localPosition = new Vector3(0, BuildingsHeightOffset[BuildingIndex], 0);
+            //Building.transform.localRotation = Quaternion.identity;
+            Debug.Log(BuildingIndex);
+        }
     }
 
     public void OnPlayButtonClick()
