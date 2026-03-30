@@ -3,6 +3,41 @@ using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using UnityEngine.UI;
 
+public class BuildingImage
+{
+    public Transform trans;
+    public Image image;
+    public float xPerFrame;
+    public float xOffset;
+
+    public BuildingImage(Transform transform, Image img, float xPerFrame, float xOffset)
+    {
+        this.trans = transform;
+        this.image = img;
+        this.xPerFrame = xPerFrame;
+        this.xOffset = xOffset;
+    }
+
+    public void CustomUpdate()
+    {
+        image.rectTransform.position += new Vector3(xPerFrame * Time.deltaTime, 0, 0);
+
+        Vector3 screenPos = RectTransformUtility.WorldToScreenPoint(
+            Camera.main,
+            image.rectTransform.position
+        );
+
+        if (screenPos.x > Screen.width + image.rectTransform.rect.width)
+        {
+            image.rectTransform.position = new Vector3(
+                -130 + (-Random.Range(0, 100)),
+                image.rectTransform.position.y,
+                image.rectTransform.position.z
+            );
+        }
+    }
+}
+
 public class MainMenuManager : LocalizedTextApplier
 {
     [Header("Menu Prefabs")]
@@ -18,6 +53,7 @@ public class MainMenuManager : LocalizedTextApplier
     public List<Sprite> Buildings;
     public List<int> BuildingsHeightOffset;
     public float MaxSpacing = 50f;
+    private List<BuildingImage> buildingImages = new List<BuildingImage>();
 
     [Header("Misc")]
     public Canvas MenuCanvas;
@@ -37,24 +73,19 @@ public class MainMenuManager : LocalizedTextApplier
 
     private void Start()
     {
-        foreach (Transform child in TrackOne)
+        if (!Application.isPlaying)
         {
-            Destroy(child.gameObject);
-        }
-
-        foreach (Transform child in TrackTwo)
-        {
-            Destroy(child.gameObject);
+            return;
         }
 
         MenuCanvas.worldCamera = Camera.main;
 
-        for (int track = 0; track < 2; track++)
+        for (int track_index = 0; track_index < 2; track_index++)
         {
             float x_offset = -960;
-            float prevWidth = 0;
+            float PreviousWidth = 0;
+            bool FirstRun = true;
 
-            int i = 0;
             while (x_offset < 960)
             {
                 GameObject go = new GameObject("Building", typeof(RectTransform));
@@ -64,7 +95,7 @@ public class MainMenuManager : LocalizedTextApplier
                 img.sprite = Buildings[idx];
                 img.SetNativeSize();
 
-                if (track == 0)
+                if (track_index == 0)
                 {
                     go.transform.SetParent(TrackOne, false);
                     img.color = new Color(1, 1, 1, 1.0f);
@@ -75,76 +106,38 @@ public class MainMenuManager : LocalizedTextApplier
                     img.color = new Color(1, 1, 1, 0.66f);
                 }
 
-                // Scale the size directly
-                img.rectTransform.sizeDelta *= 13;
+                img.rectTransform.localScale = Vector3.one * 13f;
 
-                // Force UI update so width is correct
-                LayoutRebuilder.ForceRebuildLayoutImmediate(img.rectTransform);
+                float width = img.rectTransform.rect.width * img.rectTransform.localScale.x;
+                float height = img.rectTransform.rect.height * img.rectTransform.localScale.y;
 
-                float width = img.rectTransform.sizeDelta.x;
+                img.rectTransform.pivot = new Vector2(0.5f, 0.5f);
 
-                // Apply half-width spacing
-                if (i == 0)
+                if (FirstRun)
                 {
-                    // First image: place directly
-                    img.rectTransform.localPosition = new Vector3(
-                        x_offset,
-                        BuildingsHeightOffset[idx],
-                        0
-                    );
-                }
-                else
-                {
-                    // Move by half previous + half current
-                    x_offset += (prevWidth / 2f) + (width / 2f);
-
-                    img.rectTransform.localPosition = new Vector3(
-                        x_offset,
-                        BuildingsHeightOffset[idx],
-                        0
-                    );
+                    FirstRun = false;
+                    x_offset -= width / 2f;
                 }
 
-                prevWidth = width + Random.Range(0, MaxSpacing);
-                i++;
+                img.rectTransform.localPosition = new Vector3(
+                    x_offset,
+                    -540 + (height / 2),
+                    0
+                );
+
+                x_offset += (width / 2.0f) + (PreviousWidth / 2.0f) + Random.Range(MaxSpacing / 2.0f, MaxSpacing);
+                PreviousWidth = width;
+
+                buildingImages.Add(new BuildingImage(img.transform, img, track_index == 0 ? 2f : 1.7f, x_offset));
             }
         }
     }
 
     public void Update()
     {
-        // Scroll the tracks
-        TrackOne.localPosition += new Vector3(50.0f * Time.deltaTime, 0, 0);
-        TrackTwo.localPosition += new Vector3(40.0f * Time.deltaTime, 0, 0);
-
-        LoopTrack(TrackOne);
-        LoopTrack(TrackTwo);
-    }
-
-    private void LoopTrack(Transform track)
-    {
-        const float halfScreen = 960f;   // since x=0 is center
-        const float buffer = 150f;        // small safety margin
-
-        foreach (Transform child in track)
+        for (int i = buildingImages.Count - 1; i >= 0; i--)
         {
-            RectTransform rt = (RectTransform)child;
-            float width = rt.rect.width;
-
-            // Effective on-screen X
-            float effectiveX = track.localPosition.x + rt.localPosition.x;
-
-            // Moving right → wrap from right to left
-            if (effectiveX > halfScreen + buffer)
-            {
-                rt.localPosition -= new Vector3((halfScreen * 2f) + width, 0, 0);
-            }
-
-            // Moving left → wrap from left to right
-            if (effectiveX < -(halfScreen + width * 0.5f + buffer))
-            {
-                rt.localPosition += new Vector3((halfScreen * 2f) + width, 0, 0);
-            }
+            buildingImages[i].CustomUpdate();
         }
     }
 
