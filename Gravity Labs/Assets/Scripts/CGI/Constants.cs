@@ -2,4 +2,13 @@ public static class Constants
 {
     public const string LANGUAGE_ENGLISH = "EN";
     public const string LANGUAGE_POLISH = "PL";
+
+    public const int POWER_UP_NONE = 0;
+    public const int POWER_UP_CAMERA_SHAKE = 1;
+    public const int POWER_UP_SHIELD = 2;
+
+    public static readonly int[] POWER_UP_LIST = {
+        POWER_UP_CAMERA_SHAKE,
+        POWER_UP_SHIELD,
+    };
 }

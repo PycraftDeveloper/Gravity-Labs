@@ -6,6 +6,7 @@ TagManager:
   tags:
   - TunnelWall
   - Obstacle
+  - PowerUp
   layers:
   - Default
   - TransparentFX

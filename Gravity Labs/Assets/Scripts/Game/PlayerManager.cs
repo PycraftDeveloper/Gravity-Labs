@@ -22,6 +22,26 @@ public class PlayerManager : MonoBehaviour
     [Header("Death Effect")]
     public Renderer BallDissolve;
 
+    [Header("Player Signage")]
+    public PlayerSignage PlayerSignageInstance;
+
+    [Header("Power Ups")]
+    private int CurrentPowerUp = Constants.POWER_UP_NONE;
+
+    [Header("Power Up Effects")]
+    [Header("Power Up - Camera Shake")]
+    public float MinCameraShakeDuration = 0;
+
+    public float MaxCameraShakeDuration = 0;
+    public float MinCameraShakeMagnitude = 0;
+    public float MaxCameraShakeMagnitude = 0;
+
+    [Header("Power Up - Shield")]
+    public Material ShieldMaterial;
+
+    public int ShieldHealth = 0;
+    public int MaxShieldHealth = 0;
+
     [Header("Misc")]
     private Rigidbody rb;
 
@@ -45,8 +65,10 @@ public class PlayerManager : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         var mpb = new MaterialPropertyBlock();
-        mpb.SetFloat("_RunTimer", 0.94f);
+        mpb.SetFloat("_RunTimer", 1.6f);
         BallDissolve.SetPropertyBlock(mpb);
+
+        ShieldMaterial.color = new Color(0, 146 / 255, 1, 0); // Hide
     }
 
     private void FixedUpdate()
@@ -82,6 +104,7 @@ public class PlayerManager : MonoBehaviour
             if (PlayerRadius > HelicoidalRadius)
             {
                 Grounded = true;
+                PlayerRadius = HelicoidalRadius;
             }
         }
         else
@@ -109,18 +132,104 @@ public class PlayerManager : MonoBehaviour
         //print(HorizontalOffset);
     }
 
+    private void UpdateShieldColor()
+    {
+        ShieldMaterial.color = new Color(
+            0, 146 / 255,
+            1, 0.66f * Mathf.Lerp(0.5f, 1.0f, ShieldHealth / MaxShieldHealth));
+    }
+
+    private IEnumerator ShieldFlash()
+    {
+        Color ShieldColor = new Color(0, 146 / 255, 1, 0.66f * Mathf.Lerp(0.5f, 1.0f, ShieldHealth / MaxShieldHealth));
+        Color WhiteColor = new Color(1, 1, 1, 1);
+        float Duration = 0;
+        while (Duration < 0.1f)
+        {
+            Duration += Time.deltaTime;
+            ShieldMaterial.color = Color.Lerp(ShieldColor, WhiteColor, Duration / 0.1f);
+            yield return null;
+        }
+
+        while (Duration > 0)
+        {
+            Duration -= Time.deltaTime;
+            ShieldMaterial.color = Color.Lerp(ShieldColor, WhiteColor, Duration / 0.1f);
+            yield return null;
+        }
+
+        ShieldMaterial.color = ShieldColor;
+
+        if (ShieldHealth == 0)
+        {
+            ShieldMaterial.color = new Color(0, 146 / 255, 1, 0); // Hide
+        }
+
+        MaxShieldHealth = ShieldHealth;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            Dead = true;
-            StartCoroutine(DeathEffect());
+            if (ShieldHealth > 0)
+            {
+                ShieldHealth--;
+                UpdateShieldColor();
+
+                StartCoroutine(ShieldFlash());
+                return;
+            }
+
+            //Dead = true;
+            //StartCoroutine(DeathEffect());
+            //Handheld.Vibrate();
         }
+
+        if (collision.gameObject.CompareTag("PowerUp"))
+        {
+            CurrentPowerUp = Constants.POWER_UP_LIST[Random.Range(0, Constants.POWER_UP_LIST.Length)];
+
+            if (CurrentPowerUp == Constants.POWER_UP_CAMERA_SHAKE)
+            {
+                float Magnitude = Random.Range(MinCameraShakeMagnitude, MaxCameraShakeMagnitude);
+                if (RegistryInstance.PhotosensitivityMode)
+                {
+                    Magnitude *= 0.3333f;
+                }
+
+                float Duration = Random.Range(MinCameraShakeDuration, MaxCameraShakeDuration);
+                StartCoroutine(CameraShake(Duration * Magnitude, Magnitude));
+            }
+            else if (CurrentPowerUp == Constants.POWER_UP_SHIELD)
+            {
+                MaxShieldHealth += 3;
+                ShieldHealth += 3;
+                UpdateShieldColor();
+            }
+        }
+    }
+
+    private IEnumerator CameraShake(float Duration, float ShakeStrength)
+    {
+        float Timer = Duration;
+        Vector3 OriginalPosition;
+
+        while (Timer > 0)
+        {
+            Timer -= Time.deltaTime;
+            OriginalPosition = MainCamera.transform.position;
+            MainCamera.transform.position = OriginalPosition + Random.insideUnitSphere * ShakeStrength;
+            yield return null;
+        }
+
+        OriginalPosition = MainCamera.transform.position;
+        MainCamera.transform.position = OriginalPosition;
     }
 
     private IEnumerator DeathEffect()
     {
-        float Timer = 0.94f;
+        float Timer = 1.6f;
         var mpb = new MaterialPropertyBlock();
         mpb.SetFloat("_RunTimer", Timer);
         BallDissolve.SetPropertyBlock(mpb);
