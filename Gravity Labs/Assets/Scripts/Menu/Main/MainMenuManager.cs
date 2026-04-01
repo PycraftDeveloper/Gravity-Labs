@@ -55,6 +55,9 @@ public class MainMenuManager : LocalizedTextApplier
     public float MaxSpacing = 50f;
     private List<BuildingImage> buildingImages = new List<BuildingImage>();
 
+    [Header("Notice")]
+    public GameObject Notice;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -131,14 +134,26 @@ public class MainMenuManager : LocalizedTextApplier
                 buildingImages.Add(new BuildingImage(img.transform, img, track_index == 0 ? 2f : 1.7f, x_offset));
             }
         }
+
+        if (RegistryInstance.NoticeShownToUsers)
+        {
+            Notice.SetActive(false);
+        }
     }
 
-    public void Update()
+    protected override void Update()
     {
+        base.Update();
         for (int i = buildingImages.Count - 1; i >= 0; i--)
         {
             buildingImages[i].CustomUpdate();
         }
+    }
+
+    public void OnDismissNoticeButtonClicked()
+    {
+        Notice.SetActive(false);
+        RegistryInstance.NoticeShownToUsers = true;
     }
 
     public void OnPlayButtonClick()

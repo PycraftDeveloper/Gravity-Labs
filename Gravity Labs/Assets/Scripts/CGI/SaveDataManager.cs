@@ -13,6 +13,7 @@ public class GameData
     public float SFX_Volume;
     public int HighScore;
     public List<LeaderboardElement> CachedLeaderboardData;
+    public bool NoticeShownToUsers;
 }
 
 public class SavedDataManager
@@ -54,6 +55,7 @@ public class SavedDataManager
             RegistryInstance.SFX_Volume = LoadedData.SFX_Volume;
             RegistryInstance.HighScore = LoadedData.HighScore;
             RegistryInstance.CachedLeaderboardData = LoadedData.CachedLeaderboardData;
+            RegistryInstance.NoticeShownToUsers = LoadedData.NoticeShownToUsers;
         }
     }
 
@@ -72,6 +74,7 @@ public class SavedDataManager
         SavedData.SFX_Volume = RegistryInstance.SFX_Volume;
         SavedData.HighScore = RegistryInstance.HighScore;
         SavedData.CachedLeaderboardData = RegistryInstance.CachedLeaderboardData;
+        SavedData.NoticeShownToUsers = RegistryInstance.NoticeShownToUsers;
 
         string SerialisedGameData = JsonUtility.ToJson(SavedData, true);
 

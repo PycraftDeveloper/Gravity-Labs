@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
@@ -14,6 +15,9 @@ public class PlayerManager : MonoBehaviour
 
     public float MaxHorizontalOffset = 10.0f; // degrees
 
+    public float MinSpeed = 30.0f;
+    public float MaxSpeed = 60.0f;
+
     [Header("Cameras")]
     public Camera AdCamera;
 
@@ -22,25 +26,31 @@ public class PlayerManager : MonoBehaviour
     [Header("Death Effect")]
     public Renderer BallDissolve;
 
-    [Header("Player Signage")]
-    public PlayerSignage PlayerSignageInstance;
-
     [Header("Power Ups")]
     private int CurrentPowerUp = Constants.POWER_UP_NONE;
 
     [Header("Power Up Effects")]
-    [Header("Power Up - Camera Shake")]
-    public float MinCameraShakeDuration = 0;
+    public float MinEffectDuration = 5;
 
-    public float MaxCameraShakeDuration = 0;
-    public float MinCameraShakeMagnitude = 0;
-    public float MaxCameraShakeMagnitude = 0;
+    public float MaxEffectDuration = 20;
+
+    [Header("Power Up - Camera Shake")]
+    public float MinCameraShakeMagnitude = 0.25f;
+
+    public float MaxCameraShakeMagnitude = 0.5f;
 
     [Header("Power Up - Shield")]
     public Material ShieldMaterial;
 
-    public int ShieldHealth = 0;
-    public int MaxShieldHealth = 0;
+    [HideInInspector] public int ShieldHealth = 0;
+    [HideInInspector] public int MaxShieldHealth = 0;
+
+    [Header("Power Up - Speed Change")]
+    public float MinSpeedIncreaseModifier = 0.5f;
+
+    public float MaxSpeedIncreaseModifier = 1.5f;
+    private float PowerUpSpeedModifier = 1.0f;
+    private Coroutine SpeedCoroutine;
 
     [Header("Misc")]
     private Rigidbody rb;
@@ -55,7 +65,7 @@ public class PlayerManager : MonoBehaviour
     private float PlayerRadiusLastFrame = 0.0f;
     private float Gravity;
     private float HorizontalOffset = 0.0f;
-    public bool Dead = false;
+    [HideInInspector] public bool Dead = false;
 
     public float PlayerObjectSize;
 
@@ -75,7 +85,7 @@ public class PlayerManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float NewDepth = rb.position.z + 50.0f * Time.fixedDeltaTime;
+        float NewDepth = rb.position.z + Mathf.Lerp(MinSpeed, MaxSpeed, rb.position.z / 600.0f) * PowerUpSpeedModifier * Time.fixedDeltaTime;
 
         float PlatformAngle = NewDepth * 0.5f; // 4 degrees every unit
         float Offset = 0;
@@ -176,6 +186,8 @@ public class PlayerManager : MonoBehaviour
         {
             if (ShieldHealth > 0)
             {
+                Destroy(collision.gameObject);
+
                 ShieldHealth--;
                 UpdateShieldColor();
 
@@ -183,11 +195,9 @@ public class PlayerManager : MonoBehaviour
                 return;
             }
 
-            collision.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
-
-            //Dead = true;
-            //StartCoroutine(DeathEffect());
-            //Handheld.Vibrate();
+            Dead = true;
+            StartCoroutine(DeathEffect());
+            Handheld.Vibrate();
         }
 
         if (collision.gameObject.CompareTag("PowerUp"))
@@ -202,7 +212,7 @@ public class PlayerManager : MonoBehaviour
                     Magnitude *= 0.3333f;
                 }
 
-                float Duration = Random.Range(MinCameraShakeDuration, MaxCameraShakeDuration);
+                float Duration = Random.Range(MinEffectDuration, MaxEffectDuration);
                 StartCoroutine(CameraShake(Duration * Magnitude, Magnitude));
             }
             else if (CurrentPowerUp == Constants.POWER_UP_SHIELD)
@@ -211,7 +221,31 @@ public class PlayerManager : MonoBehaviour
                 ShieldHealth += 3;
                 UpdateShieldColor();
             }
+            else if (CurrentPowerUp == Constants.POWER_UP_SPEED_CHANGE)
+            {
+                if (SpeedCoroutine != null)
+                {
+                    StopCoroutine(SpeedCoroutine);
+                }
+
+                SpeedCoroutine = StartCoroutine(ChangeSpeed(
+                    Random.Range(MinEffectDuration, MaxEffectDuration),
+                    Random.Range(MinSpeedIncreaseModifier, MaxSpeedIncreaseModifier)));
+            }
         }
+    }
+
+    private IEnumerator ChangeSpeed(float Duration, float SpeedUpMultiplier)
+    {
+        float Timer = Duration;
+
+        while (Timer > 0)
+        {
+            PowerUpSpeedModifier = SpeedUpMultiplier;
+            yield return null;
+        }
+
+        PowerUpSpeedModifier = 1.0f;
     }
 
     private IEnumerator CameraShake(float Duration, float ShakeStrength)

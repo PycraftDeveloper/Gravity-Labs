@@ -22,6 +22,11 @@ public class FadeOutToCamera : MonoBehaviour
 
             for (int i = 0; i < Renderers.Count; i++)
             {
+                if (Renderers[i] == null)
+                {
+                    continue;
+                }
+
                 MaterialPropertyBlock block = new MaterialPropertyBlock();
                 Renderers[i].GetPropertyBlock(block);
                 TunnelInstanceColor = block.GetColor("_BaseColor");

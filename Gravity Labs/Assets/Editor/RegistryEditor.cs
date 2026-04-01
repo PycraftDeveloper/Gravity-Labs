@@ -64,6 +64,8 @@ public class RegistryEditor : Editor
             RegistryInstance.HighScore = 0;
             RegistryInstance.CachedLeaderboardData = new List<LeaderboardElement>();
             RegistryInstance.PlayerName = null;
+            RegistryInstance.PlayerManagerInstance = null;
+            RegistryInstance.NoticeShownToUsers = false;
         }
 
         serializedObject.ApplyModifiedProperties();

@@ -17,4 +17,5 @@ public class Registry : ScriptableObject
     public List<LeaderboardElement> CachedLeaderboardData;
     public string PlayerName = null;
     [HideInInspector] public PlayerManager PlayerManagerInstance = null;
+    public bool NoticeShownToUsers = false;
 }

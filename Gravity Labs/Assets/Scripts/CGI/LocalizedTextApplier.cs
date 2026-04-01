@@ -9,7 +9,7 @@ public class LocalizedTextApplier : MonoBehaviour
     [Header("Translation")]
     public TranslatedText[] TranslatedTextInstances;
 
-    protected void Update()
+    protected virtual void Update()
     {
         Apply();
     }

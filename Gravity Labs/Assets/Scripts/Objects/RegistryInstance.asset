@@ -27,3 +27,4 @@ MonoBehaviour:
     Score: 1276
     Name: CurrentPlayer123
   PlayerName: CurrentPlayer123
+  PlayerManagerInstance: {fileID: 0}
