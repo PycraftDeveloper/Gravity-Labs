@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Registry", menuName = "Scriptable Objects/Registry")]
 public class Registry : ScriptableObject
 {
-    public MenuManager MenuManagerInstance;
+    [HideInInspector] public MenuManager MenuManagerInstance;
     public string Language = Constants.LANGUAGE_ENGLISH;
     public bool PhotosensitivityMode = true;
     public int Money = 0;
@@ -16,4 +16,5 @@ public class Registry : ScriptableObject
     public int HighScore = 0;
     public List<LeaderboardElement> CachedLeaderboardData;
     public string PlayerName = null;
+    [HideInInspector] public PlayerManager PlayerManagerInstance = null;
 }

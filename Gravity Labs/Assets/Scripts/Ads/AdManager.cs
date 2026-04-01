@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Video;
 
@@ -5,6 +6,11 @@ public class AdManager : MonoBehaviour
 {
     [Header("Setup")]
     public Registry RegistryInstance;
+
+    [Header("Skip Function")]
+    public bool IsSkippable = true;
+
+    public GameObject SkipButton;
 
     [Header("Video Clips")]
     public VideoClip[] English_ADs;
@@ -47,6 +53,22 @@ public class AdManager : MonoBehaviour
         }
 
         VideoLength = (float)VideoPlayerInstance.clip.length;
+
+        if (!IsSkippable)
+        {
+            StartCoroutine(WaitToShowSkipButton());
+        }
+    }
+
+    private IEnumerator WaitToShowSkipButton()
+    {
+        yield return new WaitForSeconds(3.0f);
+        SkipButton.SetActive(true);
+    }
+
+    public void OnSkipButtonClicked()
+    {
+        OnVideoFinished();
     }
 
     // Update is called once per frame
@@ -61,8 +83,6 @@ public class AdManager : MonoBehaviour
 
     public void OnClicked()
     {
-        print("Clicked!");
-
         if (AdIndex == 0)
         {
             Application.OpenURL("https://jebbbo.itch.io/");

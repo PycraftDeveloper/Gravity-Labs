@@ -55,12 +55,14 @@ public class PlayerManager : MonoBehaviour
     private float PlayerRadiusLastFrame = 0.0f;
     private float Gravity;
     private float HorizontalOffset = 0.0f;
-    private bool Dead = false;
+    public bool Dead = false;
 
     public float PlayerObjectSize;
 
     private void Start()
     {
+        RegistryInstance.PlayerManagerInstance = this;
+
         Gravity = 9.81f * GravityMultiplier;
         rb = GetComponent<Rigidbody>();
 
@@ -132,7 +134,7 @@ public class PlayerManager : MonoBehaviour
         //print(HorizontalOffset);
     }
 
-    private void UpdateShieldColor()
+    public void UpdateShieldColor()
     {
         ShieldMaterial.color = new Color(
             0, 146 / 255,
@@ -180,6 +182,8 @@ public class PlayerManager : MonoBehaviour
                 StartCoroutine(ShieldFlash());
                 return;
             }
+
+            collision.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
 
             //Dead = true;
             //StartCoroutine(DeathEffect());

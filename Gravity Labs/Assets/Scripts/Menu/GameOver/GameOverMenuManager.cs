@@ -41,7 +41,12 @@ public class GameOverMenu : LocalizedTextApplier
         yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
 
         Destroy(gameObject);
+
         // Revive here
+        RegistryInstance.PlayerManagerInstance.Dead = false;
+        RegistryInstance.PlayerManagerInstance.MaxShieldHealth += 3;
+        RegistryInstance.PlayerManagerInstance.ShieldHealth += 3;
+        RegistryInstance.PlayerManagerInstance.UpdateShieldColor();
     }
 
     private IEnumerator BackButtonCoroutine(AdManager AdManagerInstance)
@@ -69,7 +74,12 @@ public class GameOverMenu : LocalizedTextApplier
         if (RegistryInstance.DidPayToRemoveAds)
         {
             Destroy(gameObject);
+
             // More revival logic here...
+            RegistryInstance.PlayerManagerInstance.Dead = false;
+            RegistryInstance.PlayerManagerInstance.MaxShieldHealth += 3;
+            RegistryInstance.PlayerManagerInstance.ShieldHealth += 3;
+            RegistryInstance.PlayerManagerInstance.UpdateShieldColor();
         }
         else
         {
@@ -77,6 +87,7 @@ public class GameOverMenu : LocalizedTextApplier
             AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
+            AdManagerInstance.IsSkippable = false;
 
             StartCoroutine(ReviveButtonCoroutine(AdManagerInstance));
         }

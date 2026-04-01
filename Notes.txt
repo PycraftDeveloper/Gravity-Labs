@@ -13,3 +13,4 @@ Small Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icon
 Medium Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by kliwir art - Flaticon</a>
 Large Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by justicon - Flaticon</a>
 Epic Money: <a href="https://www.flaticon.com/free-icons/coins" title="coins icons">Coins icons created by Freepik - Flaticon</a>
+Ad Close Icon: <a href="https://www.flaticon.com/free-icons/cross" title="cross icons">Cross icons created by Ilham Fitrotul Hayat - Flaticon</a>

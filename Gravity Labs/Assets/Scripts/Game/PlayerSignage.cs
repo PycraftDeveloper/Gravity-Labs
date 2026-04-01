@@ -8,6 +8,7 @@ public class PlayerSignage : MonoBehaviour
 
     private void Update()
     {
-        transform.position = new Vector3(0, 0, PlayerTransform.position.z + Offset.z);
+        Vector3 CameraPos = Camera.main.transform.position;
+        transform.position = new Vector3(CameraPos.x, CameraPos.y, PlayerTransform.position.z + Offset.z);
     }
 }
