@@ -1,0 +1,22 @@
+Art
+---
+
+The development of any game is a multi-disciplinary endeavour. From programming to art, design and music production the list is almost as long as there are different disciplines. However, as a solo developer working on the game Gravity Labs - I cannot possibly hope to be strong in every single one of these disciplines, and my weakest by far is Art. When developing any game it is important to consider the skills of the team (or myself in this situation), and develop a game that matches the teams strengths and weaknesses.
+
+So, whilst art is my weakest area, I can plan my game around hiding this as much as possible. So, consider this a look into the tactical use of art in the game.
+
+Let's begin with where the player begins on the main menu. Here the player is greeted by a large glowing portal in the upper middle of the screen, and below a city scrolling by with a slight parallax effect. One of the main challenges here is achieving a parallax effect combined with the horizontal scroll mechanic. To address this, the cityscape was broken up into individual smaller images which were developed simply from a series of rectangle and square shapes. These are then spawned initially along the bottom of the screen, then on the edges to achieve that scrolling effect. From there, additional layers where added to this effect with slightly different scrolling speeds to achieve a parallax effect. This effect can be seen in the GIF below:
+
+Whilst less of an emphasis has been put on the storyline for the game, the game is about a futuristic fantasy world where a monopolistic company has developed teleportation technology by locally changing gravity. As a Testificate for this morally-questionable company you must do test runs of the system to earn money.
+
+This was the primary inspiration for the design of the main menu. Further to this however, the default unity sky was used in the background to show the time of day changing, and shader-graph was used to develop a star and cloud texture to add more details.
+
+Fun fact: The rounded rectangles seen throughout the menu designs here are images produced using my custom engine called PMMA. It's absolutely overkill for this but I am unaware of a native solution to generate custom shapes easily through Unity.
+
+Moving into the game scene it's self, the game level features a very simplistic design with bold colours being used to represent safe areas, and a matte black being used to represent any obstacles that are of danger to the player - as seen in this GIF:
+
+From this there are custom textures used subtly for the shield power up. There are no additional textures used in the game scene at this time, however there are plans to get the shop working with more complex modelling and textures from third parties soon, and even the introduction of train particle effects the player can buy through the shop. Likely this will be revisited in a later devlog exploring the shop mechanics.
+
+Thanks for reading!
+
+target: 2.5k characters (-64)
