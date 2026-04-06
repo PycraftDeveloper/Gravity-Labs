@@ -2,20 +2,17 @@
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using Unity.VisualScripting;
 
 public class BuildingImage
 {
-    public Transform trans;
     public Image image;
     public float xPerFrame;
-    public float xOffset;
 
-    public BuildingImage(Transform transform, Image img, float xPerFrame, float xOffset)
+    public BuildingImage(Image img, float xPerFrame)
     {
-        this.trans = transform;
         this.image = img;
         this.xPerFrame = xPerFrame;
-        this.xOffset = xOffset;
     }
 
     public void CustomUpdate()
@@ -29,11 +26,9 @@ public class BuildingImage
 
         if (screenPos.x > Screen.width + image.rectTransform.rect.width)
         {
-            image.rectTransform.position = new Vector3(
-                -130 + (-Random.Range(0, 100)),
-                image.rectTransform.position.y,
-                image.rectTransform.position.z
-            );
+            var pos = image.rectTransform.anchoredPosition;
+            pos.x += xPerFrame * Time.deltaTime;
+            image.rectTransform.anchoredPosition = pos;
         }
     }
 }
@@ -44,6 +39,7 @@ public class MainMenuManager : LocalizedTextApplier
     public GameObject SettingsMenuPrefab;
 
     public GameObject ShopMenuPrefab;
+    public GameObject CreditsMenuPrefab;
 
     [Header("Background Tracks")]
     public Transform TrackOne;
@@ -51,12 +47,14 @@ public class MainMenuManager : LocalizedTextApplier
     public Transform TrackTwo;
 
     public List<Sprite> Buildings;
-    public List<int> BuildingsHeightOffset;
     public float MaxSpacing = 50f;
     private List<BuildingImage> buildingImages = new List<BuildingImage>();
 
     [Header("Notice")]
     public GameObject Notice;
+
+    [Header("Easter Egg")]
+    public GameObject ButtonIcon;
 
     [Header("Misc")]
     public Canvas MenuCanvas;
@@ -101,15 +99,15 @@ public class MainMenuManager : LocalizedTextApplier
                 if (track_index == 0)
                 {
                     go.transform.SetParent(TrackOne, false);
-                    img.color = new Color(1, 1, 1, 1.0f);
+                    img.color = new Color(1, 1, 1, 1);
                 }
                 else
                 {
                     go.transform.SetParent(TrackTwo, false);
-                    img.color = new Color(1, 1, 1, 0.66f);
+                    img.color = new Color(1, 1, 1, 0.75f);
                 }
 
-                img.rectTransform.localScale = Vector3.one * 13f;
+                img.rectTransform.localScale = Vector3.one * 3.0f;
 
                 float width = img.rectTransform.rect.width * img.rectTransform.localScale.x;
                 float height = img.rectTransform.rect.height * img.rectTransform.localScale.y;
@@ -131,7 +129,7 @@ public class MainMenuManager : LocalizedTextApplier
                 x_offset += (width / 2.0f) + (PreviousWidth / 2.0f) + Random.Range(MaxSpacing / 2.0f, MaxSpacing);
                 PreviousWidth = width;
 
-                buildingImages.Add(new BuildingImage(img.transform, img, track_index == 0 ? 2f : 1.7f, x_offset));
+                buildingImages.Add(new BuildingImage(img, track_index == 0 ? 2f : 1.5f));
             }
         }
 
@@ -148,6 +146,8 @@ public class MainMenuManager : LocalizedTextApplier
         {
             buildingImages[i].CustomUpdate();
         }
+
+        ButtonIcon.transform.Rotate(0f, 0f, 1.0f * Time.deltaTime);
     }
 
     public void OnDismissNoticeButtonClicked()
@@ -169,6 +169,11 @@ public class MainMenuManager : LocalizedTextApplier
     public void OnShopButtonClick()
     {
         GameObject NewMenuInstance = Instantiate(ShopMenuPrefab);
+    }
+
+    public void OnCreditsButtonClick()
+    {
+        GameObject NewMenuInstance = Instantiate(CreditsMenuPrefab);
     }
 
     public void OnQuitButtonClick()

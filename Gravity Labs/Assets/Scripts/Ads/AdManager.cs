@@ -54,10 +54,12 @@ public class AdManager : MonoBehaviour
 
         VideoLength = (float)VideoPlayerInstance.clip.length;
 
-        if (!IsSkippable)
+        if (IsSkippable)
         {
             StartCoroutine(WaitToShowSkipButton());
         }
+
+        SkipButton.SetActive(false);
     }
 
     private IEnumerator WaitToShowSkipButton()

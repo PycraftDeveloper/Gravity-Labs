@@ -20,7 +20,7 @@ public class GameOverMenu : LocalizedTextApplier
     public float HorizontalOffset = 0;
 
     [Header("Ads")]
-    public GameObject AdsPannelInstance;
+    public GameObject AdsPanelInstance;
 
     [HideInInspector] public Camera AdCamera;
     [HideInInspector] public Camera MainCamera;
@@ -43,10 +43,7 @@ public class GameOverMenu : LocalizedTextApplier
         Destroy(gameObject);
 
         // Revive here
-        RegistryInstance.PlayerManagerInstance.Dead = false;
-        RegistryInstance.PlayerManagerInstance.MaxShieldHealth += 3;
-        RegistryInstance.PlayerManagerInstance.ShieldHealth += 3;
-        RegistryInstance.PlayerManagerInstance.UpdateShieldColor();
+        RegistryInstance.PlayerManagerInstance.Respawn();
     }
 
     private IEnumerator BackButtonCoroutine(AdManager AdManagerInstance)
@@ -76,15 +73,12 @@ public class GameOverMenu : LocalizedTextApplier
             Destroy(gameObject);
 
             // More revival logic here...
-            RegistryInstance.PlayerManagerInstance.Dead = false;
-            RegistryInstance.PlayerManagerInstance.MaxShieldHealth += 3;
-            RegistryInstance.PlayerManagerInstance.ShieldHealth += 3;
-            RegistryInstance.PlayerManagerInstance.UpdateShieldColor();
+            RegistryInstance.PlayerManagerInstance.Respawn();
         }
         else
         {
             // Show AD
-            AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
+            AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
             AdManagerInstance.IsSkippable = false;
@@ -102,7 +96,7 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
-            AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
+            AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
 
@@ -119,7 +113,7 @@ public class GameOverMenu : LocalizedTextApplier
         else
         {
             // Show AD
-            AdManager AdManagerInstance = Instantiate(AdsPannelInstance).GetComponent<AdManager>();
+            AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
 

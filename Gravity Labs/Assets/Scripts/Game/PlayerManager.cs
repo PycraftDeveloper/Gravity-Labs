@@ -180,6 +180,20 @@ public class PlayerManager : MonoBehaviour
         MaxShieldHealth = ShieldHealth;
     }
 
+    public void Respawn()
+    {
+        float Timer = 1.6f;
+        var mpb = new MaterialPropertyBlock();
+        mpb.SetFloat("_RunTimer", Timer);
+        BallDissolve.SetPropertyBlock(mpb);
+
+        Dead = false;
+        MaxShieldHealth += 3;
+        ShieldHealth += 3;
+
+        UpdateShieldColor();
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Obstacle"))
@@ -217,8 +231,8 @@ public class PlayerManager : MonoBehaviour
             }
             else if (CurrentPowerUp == Constants.POWER_UP_SHIELD)
             {
-                MaxShieldHealth += 3;
-                ShieldHealth += 3;
+                MaxShieldHealth = Mathf.Min(3, MaxShieldHealth + 3);
+                ShieldHealth = Mathf.Min(3, ShieldHealth + 3);
                 UpdateShieldColor();
             }
             else if (CurrentPowerUp == Constants.POWER_UP_SPEED_CHANGE)
@@ -282,7 +296,7 @@ public class PlayerManager : MonoBehaviour
             yield return null;
         }
 
-        RegistryInstance.MoneyEarned = (int)transform.position.z - 640; // start making money as soon as tutorial finishes!
+        RegistryInstance.MoneyEarned = Mathf.Max(0, (int)transform.position.z - 640); // start making money as soon as tutorial finishes!
         RegistryInstance.Money += RegistryInstance.MoneyEarned;
         RegistryInstance.HighScore = Mathf.Max((int)transform.position.z - 320, RegistryInstance.HighScore);
         GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();

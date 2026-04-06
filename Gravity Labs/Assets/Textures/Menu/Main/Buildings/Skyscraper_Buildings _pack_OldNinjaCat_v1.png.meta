@@ -1,0 +1,1349 @@
+fileFormatVersion: 2
+guid: 8e57f841a8238474c91f866cc3700a28
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_37
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 851
+        width: 60
+        height: 258
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77ef97f393cacb946a228e397db325ae
+      internalID: -180376213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_38
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 579
+        width: 60
+        height: 258
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f1ad8a66c266df478c0ca241d1b4766
+      internalID: 545041037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_39
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 851
+        width: 52
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 306ca99996fa8ea4983c43a154107e5d
+      internalID: 1136126774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_40
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 851
+        width: 69
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43035fca5c19df40a5cad821aa16035
+      internalID: 301981849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_41
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 851
+        width: 50
+        height: 161
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37581b338b65b2f4d8ae3c7c05c991db
+      internalID: 1338028038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_42
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 851
+        width: 51
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b3190edbcda304fb2458126a51cea2
+      internalID: 793603395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_43
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 851
+        width: 39
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20126c9f74db25d4ba639328e9d528db
+      internalID: -763004684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_44
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 851
+        width: 30
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8adf1926b8d60b4884a447183874563
+      internalID: -1887360636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_45
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 851
+        width: 39
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eb256eb7d95004429f33af05ff2b3aa
+      internalID: 46546160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_46
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 851
+        width: 34
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e778ca0ff33045945869b1b94bcc6e76
+      internalID: -183264460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_47
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 851
+        width: 46
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4052dcb7d28193448b1458d6dfaf790c
+      internalID: -316554460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_48
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 851
+        width: 36
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 689ec19210f4ab8438f40796afb6d0e9
+      internalID: -76426630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_49
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 851
+        width: 51
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f33ce8d2109cd774287795b88ac4279d
+      internalID: 1998650432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_50
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 851
+        width: 51
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4ed92f758ab93b45bc9e7e354626fd8
+      internalID: 1760769939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_51
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 851
+        width: 43
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62adce26dc400964fbb2f6952079cfd7
+      internalID: 812902042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_52
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 851
+        width: 44
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f5d4aeb4449c2d4b9b727abcd040b4c
+      internalID: 1488713493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_53
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 851
+        width: 36
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c67139afb30e248b14543acebfa76a
+      internalID: -1069737927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_54
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 851
+        width: 40
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 568cab27d49b94a4eb0f239f10a2852e
+      internalID: 1139576411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_55
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 851
+        width: 49
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9838902de241904aa60e7dc3e21eb0b
+      internalID: 1447089087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_56
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 851
+        width: 94
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ed39fb81e3a7c047afc08d7eb76695b
+      internalID: 734220549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_57
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 851
+        width: 61
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e555294a141fcf543a35cba74bf5e045
+      internalID: -222986196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_58
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 851
+        width: 108
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd4837fe3b261de40a7774411903a7b7
+      internalID: 137464198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_59
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 579
+        width: 52
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c49ad59216a95c341bc590ac6f02d795
+      internalID: 446445950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_60
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 579
+        width: 69
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5b7397527b5e4d4dbc76d43b2a1cab6
+      internalID: 1872705915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_64
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 579
+        width: 50
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3af1220e749966468e7dcfff588e3ce
+      internalID: 820531341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_65
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 579
+        width: 54
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3199c1f3612d62447b5bb7147aee246f
+      internalID: 788629429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_66
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 579
+        width: 39
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f222d46bffce514bace3743788f6223
+      internalID: -33624046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_67
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 579
+        width: 30
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a8466ee681b1c4cb25cefd67ce1a63
+      internalID: -1649716524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_68
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 579
+        width: 40
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f543f2fcf0b44b04fb82a7704a45bc70
+      internalID: 1755460563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_69
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 579
+        width: 34
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d52690fb403da35419f76fc76b903996
+      internalID: 1365340638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_70
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 579
+        width: 46
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a03d3e539c6b6489e033cf17b8233f
+      internalID: -1260834921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_71
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 579
+        width: 36
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04b2913a32c79e24193f611d0a4a6ce6
+      internalID: 1800268478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_72
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 579
+        width: 51
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a235a6f80bce948ad9fad0e0a859d6
+      internalID: -1180294855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_73
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 579
+        width: 52
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b657a26a8f8e3c4b9f72fb0632b3862
+      internalID: -469189655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_74
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 579
+        width: 43
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aedfd70f44b19ef4baf006bd7e532ba0
+      internalID: 1368824422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_75
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 579
+        width: 45
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 612e88aa8b1d1e348b5fde80c4f4321b
+      internalID: -1327591022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_77
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 579
+        width: 36
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 172c4b4c44256864682ce92a4bb4896e
+      internalID: -662657549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_78
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 579
+        width: 49
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be85814b6a1e9f84eb8a84948d1725cd
+      internalID: 2069254359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_79
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 579
+        width: 94
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9c6e9ccff6a5e14cba9c994917e0868
+      internalID: 1083101651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_80
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 579
+        width: 61
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98588e38224e1994ba7862547510de86
+      internalID: -263760361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_81
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 579
+        width: 108
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadde89b98a09fd4ba7ce5d20059de72
+      internalID: 514029620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_115
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 392
+        width: 620
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 413497679f6736245aa934de6741f230
+      internalID: -479865670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_116
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 392
+        width: 522
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d1467b8622a7c74183886979b4ae76e
+      internalID: 145384031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_147
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 263
+        width: 600
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13c876bb8f67b6047a5c58012ebc3597
+      internalID: 2050064588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_148
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 263
+        width: 546
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30f9778dca68c9e4ab6d767317f4515f
+      internalID: 353845184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skyscraper_Buildings _pack_OldNinjaCat_v1_0
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 578
+        width: 40
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4344bc2a92c6ca4a81b33e437e43129
+      internalID: 1417714489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 739d2872a589f4a4ca4c43fafc9a6b13
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_0: 1417714489
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_1: -1517697896
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_10: 108934010
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_100: 417810459
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_101: -1911596403
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_102: 1731584680
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_103: 1481573248
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_104: 1286963848
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_105: -475143379
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_106: 502467910
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_107: 176345313
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_108: -1551461891
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_109: -139610407
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_11: -842088323
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_110: 1676391060
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_111: 117695487
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_112: 358015944
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_113: 1016665301
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_114: -1476832202
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_115: -479865670
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_116: 145384031
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_117: 1875641362
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_118: -733002884
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_119: 233091983
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_12: -615290268
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_120: -1203030102
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_121: 1215106179
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_122: 856801491
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_123: 1398768391
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_124: 1529629830
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_125: 47345755
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_126: 2055068188
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_127: -333579188
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_128: 1820583749
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_129: 2051575190
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_13: -1903577572
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_130: -27826539
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_131: 1012245425
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_132: -1536387120
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_133: 162251322
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_134: -2082195991
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_135: 1649780976
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_136: -722280366
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_137: -888947632
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_138: -65154126
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_139: -285923595
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_14: 1560664146
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_140: 667338587
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_141: -1547508029
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_142: 995084854
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_143: -1150535455
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_144: 1804016919
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_145: 1733927431
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_146: -1394751968
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_147: 2050064588
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_148: 353845184
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_149: -1648399413
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_15: -623123097
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_150: -339648104
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_151: 327902299
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_152: -1676028930
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_153: -1866519326
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_154: -1345692997
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_155: 967574191
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_156: -725972172
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_157: 1930657182
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_158: -563906369
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_159: -1852920485
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_16: -421147376
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_160: 954253552
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_161: -1655751143
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_162: -457573182
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_163: -1152893990
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_164: 52341381
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_165: -1860196426
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_166: -1521073390
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_167: 1298001504
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_168: 1651889192
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_169: 1219722210
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_17: -1957788349
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_170: -472914843
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_171: -101138516
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_172: -801113996
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_173: -1670129757
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_174: 1362394997
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_175: 520169303
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_176: 1390633154
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_177: 1108051814
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_178: -410025237
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_18: 122070444
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_19: -105482507
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_2: 803161917
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_20: -724539742
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_21: 769747535
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_22: -2044183079
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_23: 64324121
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_24: -1101935807
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_25: 359646129
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_26: -1827731523
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_27: 168695250
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_28: 1141983078
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_29: 1879280908
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_3: 587474
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_30: 246403543
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_31: 1043951384
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_32: 1058969966
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_33: 1968661203
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_34: 1128222782
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_35: -1192423772
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_36: -233411628
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_37: -180376213
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_38: 545041037
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_39: 1136126774
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_4: 2137776407
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_40: 301981849
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_41: 1338028038
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_42: 793603395
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_43: -763004684
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_44: -1887360636
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_45: 46546160
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_46: -183264460
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_47: -316554460
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_48: -76426630
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_49: 1998650432
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_5: -1871703021
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_50: 1760769939
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_51: 812902042
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_52: 1488713493
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_53: -1069737927
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_54: 1139576411
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_55: 1447089087
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_56: 734220549
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_57: -222986196
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_58: 137464198
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_59: 446445950
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_6: -649142902
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_60: 1872705915
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_61: -269205357
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_62: 1485158134
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_63: 1742105081
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_64: 820531341
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_65: 788629429
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_66: -33624046
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_67: -1649716524
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_68: 1755460563
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_69: 1365340638
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_7: 1252667604
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_70: -1260834921
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_71: 1800268478
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_72: -1180294855
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_73: -469189655
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_74: 1368824422
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_75: -1327591022
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_76: -67588131
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_77: -662657549
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_78: 2069254359
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_79: 1083101651
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_8: 1342687858
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_80: -263760361
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_81: 514029620
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_82: 1594111531
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_83: 411822739
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_84: 1358400401
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_85: 1866465368
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_86: 322025549
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_87: 2114923145
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_88: -1284776374
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_89: 53478371
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_9: 77777588
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_90: -1484247184
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_91: 1116059048
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_92: -59290050
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_93: 174250969
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_94: 997654430
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_95: -1316883234
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_96: -634175475
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_97: -983125422
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_98: -529148573
+      Skyscraper_Buildings _pack_OldNinjaCat_v1_99: 1996390364
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

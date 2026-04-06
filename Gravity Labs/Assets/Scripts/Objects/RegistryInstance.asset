@@ -28,3 +28,4 @@ MonoBehaviour:
     Name: CurrentPlayer123
   PlayerName: CurrentPlayer123
   PlayerManagerInstance: {fileID: 0}
+  NoticeShownToUsers: 1
