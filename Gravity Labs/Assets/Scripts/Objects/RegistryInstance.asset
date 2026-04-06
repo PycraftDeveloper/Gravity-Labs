@@ -15,7 +15,7 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 0
-  Money: 2213
+  Money: 37213
   MoneyEarned: 84
   DidPayToRemoveAds: 0
   LoadedSave: 1
