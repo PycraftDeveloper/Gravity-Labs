@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
@@ -211,7 +210,7 @@ public class PlayerManager : MonoBehaviour
 
             Dead = true;
             StartCoroutine(DeathEffect());
-            Handheld.Vibrate();
+            //Handheld.Vibrate();
         }
 
         if (collision.gameObject.CompareTag("PowerUp"))
