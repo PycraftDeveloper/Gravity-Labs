@@ -587,8 +587,10 @@ MonoBehaviour:
   SkipButton: {fileID: 1355017602098530777}
   English_ADs:
   - {fileID: 32900000, guid: 1a5034818a5cb4f44b0de7001095070a, type: 3}
+  - {fileID: 32900000, guid: a6b2afdde669b1c429f2eb54d64397ce, type: 3}
   Polish_ADs:
   - {fileID: 32900000, guid: 908847b1e21a8fc4aa5c3e011c55f094, type: 3}
+  - {fileID: 32900000, guid: 7cd3cb3f1c35f774da3ab3b0f731657f, type: 3}
   VideoPlayerInstance: {fileID: 4918146142117157050}
   MenuCanvas: {fileID: 2555025765336961329}
   AdCamera: {fileID: 0}
