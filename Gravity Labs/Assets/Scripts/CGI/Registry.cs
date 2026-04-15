@@ -18,4 +18,6 @@ public class Registry : ScriptableObject
     public string PlayerName = null;
     [HideInInspector] public PlayerManager PlayerManagerInstance = null;
     public bool NoticeShownToUsers = false;
+    [HideInInspector] public float MaxDistance = 0;
+    [HideInInspector] public string ObstacleMode = Constants.NO_OVERRIDE;
 }

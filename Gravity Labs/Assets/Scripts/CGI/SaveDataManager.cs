@@ -14,6 +14,7 @@ public class GameData
     public int HighScore;
     public List<LeaderboardElement> CachedLeaderboardData;
     public bool NoticeShownToUsers;
+    public float MaxDistance;
 }
 
 public class SavedDataManager
@@ -56,6 +57,7 @@ public class SavedDataManager
             RegistryInstance.HighScore = LoadedData.HighScore;
             RegistryInstance.CachedLeaderboardData = LoadedData.CachedLeaderboardData;
             RegistryInstance.NoticeShownToUsers = LoadedData.NoticeShownToUsers;
+            RegistryInstance.MaxDistance = LoadedData.MaxDistance;
         }
     }
 
@@ -75,6 +77,7 @@ public class SavedDataManager
         SavedData.HighScore = RegistryInstance.HighScore;
         SavedData.CachedLeaderboardData = RegistryInstance.CachedLeaderboardData;
         SavedData.NoticeShownToUsers = RegistryInstance.NoticeShownToUsers;
+        SavedData.MaxDistance = RegistryInstance.MaxDistance;
 
         string SerialisedGameData = JsonUtility.ToJson(SavedData, true);
 

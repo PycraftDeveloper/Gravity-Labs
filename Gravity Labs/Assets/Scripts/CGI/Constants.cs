@@ -13,4 +13,9 @@ public static class Constants
         POWER_UP_SHIELD,
         POWER_UP_SPEED_CHANGE,
     };
+
+    public static readonly string OBSTACLE_SPIKES = "spikes";
+    public static readonly string OBSTACLE_BLOCKS = "blocks";
+
+    public static readonly string NO_OVERRIDE = "No Override";
 }

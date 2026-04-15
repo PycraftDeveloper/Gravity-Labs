@@ -210,7 +210,11 @@ public class PlayerManager : MonoBehaviour
 
             Dead = true;
             StartCoroutine(DeathEffect());
-            //Handheld.Vibrate();
+            RegistryInstance.MaxDistance = Mathf.Max(RegistryInstance.MaxDistance, rb.position.z);
+
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            Handheld.Vibrate();
+#endif
         }
 
         if (collision.gameObject.CompareTag("PowerUp"))

@@ -10,6 +10,16 @@ public class RegistryEditor : Editor
     [Header("Setup")]
     public Registry RegistryInstance;
 
+    public static void DrawUILine(Color color, int thickness = 2, int padding = 10)
+
+    {
+        Rect r = EditorGUILayout.GetControlRect(GUILayout.Height(padding + thickness));
+
+        r.height = thickness;
+
+        EditorGUI.DrawRect(r, color);
+    }
+
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
@@ -28,6 +38,8 @@ public class RegistryEditor : Editor
 
         // Draw custom language buttons
         var registry = (Registry)target;
+
+        DrawUILine(Color.black);
 
         EditorGUILayout.LabelField("Language", EditorStyles.boldLabel);
 
@@ -50,7 +62,42 @@ public class RegistryEditor : Editor
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Current:", registry.Language);
 
-        if (GUILayout.Button("Reset"))
+        DrawUILine(Color.black);
+
+        EditorGUILayout.LabelField("Obstacle Override", EditorStyles.boldLabel);
+
+        EditorGUILayout.BeginHorizontal();
+
+        if (GUILayout.Button("Spikes"))
+        {
+            registry.ObstacleMode = Constants.OBSTACLE_SPIKES;
+            EditorUtility.SetDirty(registry);
+        }
+
+        if (GUILayout.Button("Blocks"))
+        {
+            registry.ObstacleMode = Constants.OBSTACLE_BLOCKS;
+            EditorUtility.SetDirty(registry);
+        }
+
+        EditorGUILayout.EndHorizontal();
+
+        if (GUILayout.Button("Default"))
+        {
+            registry.ObstacleMode = Constants.NO_OVERRIDE;
+            EditorUtility.SetDirty(registry);
+        }
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Current:", registry.ObstacleMode);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.Space();
+        EditorGUILayout.Space();
+        DrawUILine(Color.black);
+        GUIStyle style = new GUIStyle(GUI.skin.button);
+        style.normal.textColor = Color.red;
+        if (GUILayout.Button("Reset", style))
         {
             Debug.Log("Resetting to defaults!");
             RegistryInstance.Language = Constants.LANGUAGE_ENGLISH;
@@ -66,6 +113,7 @@ public class RegistryEditor : Editor
             RegistryInstance.PlayerName = null;
             RegistryInstance.PlayerManagerInstance = null;
             RegistryInstance.NoticeShownToUsers = false;
+            RegistryInstance.MaxDistance = 0;
         }
 
         serializedObject.ApplyModifiedProperties();

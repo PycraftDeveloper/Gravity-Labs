@@ -5,17 +5,12 @@ using System.Collections.Generic;
 public struct RingData
 {
     public List<GameObject> RingPrefabs; // allows variance
-    [Range(0.0f, 1.0f)] public float Probability;
+    [Range(0.0f, 1.0f)] public float MinProbability;
+    [Range(0.0f, 1.0f)] public float MaxProbability;
 }
 
 public class LevelGenerator : MonoBehaviour
 {
-    internal struct Constants
-    {
-        public static readonly string SPIKES = "spikes";
-        public static readonly string BLOCKS = "blocks";
-    }
-
     [Header("Setup")]
     public Registry RegistryInstance;
 
@@ -34,7 +29,7 @@ public class LevelGenerator : MonoBehaviour
     private int CurrentZoneLength = 0;
     private string CurrentZone;
 
-    private List<string> Zones = new List<string>() { Constants.SPIKES, Constants.BLOCKS };
+    private List<string> Zones = new List<string>() { Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS };
 
     [Header("Spikes Zone")]
     public List<RingData> SpikeZoneRings; // Probs MUST total to 1
@@ -82,35 +77,45 @@ public class LevelGenerator : MonoBehaviour
                 {
                     CurrentZoneLength = Random.Range(MinZoneLength, MaxZoneLength);
                     CurrentZone = Zones[Random.Range(0, Zones.Count)];
-                    print(CurrentZone);
                 }
 
-                if (CurrentZone == Constants.SPIKES)
+                if (RegistryInstance.ObstacleMode != Constants.NO_OVERRIDE)
+                {
+                    CurrentZone = RegistryInstance.ObstacleMode;
+                }
+
+                print(CurrentZone);
+
+                float Difficulty = Mathf.Clamp(1.0f - (RegistryInstance.MaxDistance + 1000) / (Player.position.z), 0.0f, 1.0f);
+
+                if (CurrentZone == Constants.OBSTACLE_SPIKES)
                 {
                     float Probability = Random.Range(0.0f, 1.0f);
                     float CumulativeProbability = 0;
                     foreach (RingData Zone in SpikeZoneRings)
                     {
-                        if (CumulativeProbability + Zone.Probability > Probability)
+                        float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
+                        if (CumulativeProbability + ZoneProbability > Probability)
                         {
                             TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
                             break;
                         }
-                        CumulativeProbability += Zone.Probability;
+                        CumulativeProbability += ZoneProbability;
                     }
                 }
-                else if (CurrentZone == Constants.BLOCKS)
+                else if (CurrentZone == Constants.OBSTACLE_BLOCKS)
                 {
                     float Probability = Random.Range(0.0f, 1.0f);
                     float CumulativeProbability = 0;
                     foreach (RingData Zone in BlockZoneRings)
                     {
-                        if (CumulativeProbability + Zone.Probability > Probability)
+                        float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
+                        if (CumulativeProbability + ZoneProbability > Probability)
                         {
                             TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
                             break;
                         }
-                        CumulativeProbability += Zone.Probability;
+                        CumulativeProbability += ZoneProbability;
                     }
                 }
             }
