@@ -180,7 +180,7 @@ public class LevelGenerator : MonoBehaviour
         foreach (Transform child in TunnelInstance.transform)
         {
             Renderer TunnelChildRenderer = child.gameObject.GetComponent<Renderer>();
-            if (TunnelChildRenderer != null)
+            if (TunnelChildRenderer != null && child.tag != "Obstacle")
             {
                 var mpb = new MaterialPropertyBlock();
                 TunnelChildRenderer.GetPropertyBlock(mpb);

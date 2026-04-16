@@ -78,7 +78,6 @@ public class EasyClocks : MonoBehaviour
     private void Start()
     {
         string SpawnableMask = Dec2Bin();
-        print(SpawnableMask);
         float Angle = 22.28f;
         for (int i = 0; i < 8; i++)
         {

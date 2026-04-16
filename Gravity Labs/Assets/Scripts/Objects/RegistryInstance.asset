@@ -15,8 +15,8 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 70307
-  MoneyEarned: 1304
+  Money: 82676
+  MoneyEarned: 4123
   DidPayToRemoveAds: 0
   LoadedSave: 1
   Music_Volume: 0.75
@@ -30,4 +30,4 @@ MonoBehaviour:
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 1
   MaxDistance: 8904.274
-  ObstacleMode: No Override
+  ObstacleMode: clocks

@@ -1286,12 +1286,16 @@ MonoBehaviour:
   ClockZoneRings:
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 1618d7bf347e0b7449727a32e4d47ed7, type: 3}
-    MinProbability: 0.1
+    MinProbability: 0.2
     MaxProbability: 0.3
   - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: b443d72b76a74654e89ef41b82752883, type: 3}
+    MinProbability: 0.1
+    MaxProbability: 0.2
+  - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
-    MinProbability: 0.9
-    MaxProbability: 0.7
+    MinProbability: 0.7
+    MaxProbability: 0.5
   TutorialZoneRings:
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}

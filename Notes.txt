@@ -17,3 +17,4 @@ Ad Close Icon: <a href="https://www.flaticon.com/free-icons/cross" title="cross 
 
 Cogs 1: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
 Cogs 2: https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05
+Clock Hands: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7
