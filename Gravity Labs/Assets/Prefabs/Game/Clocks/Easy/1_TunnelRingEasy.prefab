@@ -48,40 +48,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EasyClocks
   CogModels:
   - Model: {fileID: 919132149155446097, guid: 3068bbaf693906f4eaca1d5ac5871641, type: 3}
-    Scale: 2.2
+    LocalScale: 0
     LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 919132149155446097, guid: cf4c7ab7e9adda54e8fbfe0f20cbcd42, type: 3}
-    Scale: 578.6
+    LocalScale: 0
     LocalPosition: {x: 4.33, y: -0.1, z: -0.4}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 919132149155446097, guid: 457485a4f51a1e748943d6b2804ddd14, type: 3}
-    Scale: 702.6
+    LocalScale: 0
     LocalPosition: {x: -4.42, y: -0.18, z: -2.45}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 919132149155446097, guid: 2e3ef098fe1d20d41ae86d75b54ebc96, type: 3}
-    Scale: 853
+    LocalScale: 0
     LocalPosition: {x: 1.7, y: 0, z: 2.73}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 919132149155446097, guid: 798b12a7436c3984ca65cc212dc33820, type: 3}
-    Scale: 986.4
+    LocalScale: 0
     LocalPosition: {x: -6.28, y: -0.07, z: 2.65}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 919132149155446097, guid: 686f5c7dd0308194daeda9387a1fc796, type: 3}
-    Scale: 791.5
+    LocalScale: 0
     LocalPosition: {x: 1.22, y: 0, z: -3.18}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 0}
-    Scale: 0
+    LocalScale: 0
     LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 0}
-    Scale: 0
+    LocalScale: 0
     LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 0}
-    Scale: 0
+    LocalScale: 0
     LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 0}
-    Scale: 0
+    LocalScale: 0
     LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   - Model: {fileID: 0}
-    Scale: 0
+    LocalScale: 0
     LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0, w: 0}
   Parents:
   - {fileID: 1771855460185587133}
+  ObjectMaterial: {fileID: 0}
 --- !u!1 &8864975090021695644
 GameObject:
   m_ObjectHideFlags: 0
@@ -106,7 +118,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8864975090021695644}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.65370464, y: 0, z: 0, w: 0.7567498}
+  m_LocalRotation: {x: -0.5943397, y: 0.31509992, z: -0.2721923, w: 0.6880289}
   m_LocalPosition: {x: 8.38, y: 3.42, z: 3.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
