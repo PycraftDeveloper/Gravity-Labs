@@ -213,7 +213,7 @@ public class PlayerManager : MonoBehaviour
             RegistryInstance.MaxDistance = Mathf.Max(RegistryInstance.MaxDistance, rb.position.z);
 
 #if PLATFORM_ANDROID && !UNITY_EDITOR
-            Handheld.Vibrate();
+                    Handheld.Vibrate();
 #endif
         }
 

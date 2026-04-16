@@ -29,13 +29,16 @@ public class LevelGenerator : MonoBehaviour
     private int CurrentZoneLength = 0;
     private string CurrentZone;
 
-    private List<string> Zones = new List<string>() { Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS };
+    private List<string> Zones = new List<string>() { Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS, Constants.OBSTACLE_CLOCKS };
 
     [Header("Spikes Zone")]
     public List<RingData> SpikeZoneRings; // Probs MUST total to 1
 
     [Header("Blocks Zone")]
     public List<RingData> BlockZoneRings; // Probs MUST total to 1
+
+    [Header("Clock Zone")]
+    public List<RingData> ClockZoneRings; // Probs MUST total to 1
 
     [Header("Tutorial Zone")]
     public List<GameObject> TutorialZoneRings; // Probs MUST total to 1
@@ -84,6 +87,8 @@ public class LevelGenerator : MonoBehaviour
                     CurrentZone = RegistryInstance.ObstacleMode;
                 }
 
+                CurrentZoneLength--;
+
                 print(CurrentZone);
 
                 float Difficulty = Mathf.Clamp(1.0f - (RegistryInstance.MaxDistance + 1000) / (Player.position.z), 0.0f, 1.0f);
@@ -108,6 +113,21 @@ public class LevelGenerator : MonoBehaviour
                     float Probability = Random.Range(0.0f, 1.0f);
                     float CumulativeProbability = 0;
                     foreach (RingData Zone in BlockZoneRings)
+                    {
+                        float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
+                        if (CumulativeProbability + ZoneProbability > Probability)
+                        {
+                            TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
+                            break;
+                        }
+                        CumulativeProbability += ZoneProbability;
+                    }
+                }
+                else if (CurrentZone == Constants.OBSTACLE_CLOCKS)
+                {
+                    float Probability = Random.Range(0.0f, 1.0f);
+                    float CumulativeProbability = 0;
+                    foreach (RingData Zone in ClockZoneRings)
                     {
                         float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
                         if (CumulativeProbability + ZoneProbability > Probability)

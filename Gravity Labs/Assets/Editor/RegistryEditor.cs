@@ -78,6 +78,12 @@ public class RegistryEditor : Editor
             EditorUtility.SetDirty(registry);
         }
 
+        if (GUILayout.Button("Clock"))
+        {
+            registry.ObstacleMode = Constants.OBSTACLE_CLOCKS;
+            EditorUtility.SetDirty(registry);
+        }
+
         EditorGUILayout.EndHorizontal();
 
         if (GUILayout.Button("Default"))

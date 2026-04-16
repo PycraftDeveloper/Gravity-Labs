@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Registry
   MenuManagerInstance: {fileID: 0}
   Language: EN
-  PhotosensitivityMode: 0
-  Money: 37459
-  MoneyEarned: 123
+  PhotosensitivityMode: 1
+  Money: 70307
+  MoneyEarned: 1304
   DidPayToRemoveAds: 0
   LoadedSave: 1
   Music_Volume: 0.75
   SFX_Volume: 0.75
-  HighScore: 1276
+  HighScore: 8584
   CachedLeaderboardData:
   - Rank: 0
-    Score: 1276
+    Score: 8584
     Name: CurrentPlayer123
   PlayerName: CurrentPlayer123
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 1
-  MaxDistance: 763.51184
-  ObstacleMode: spikes
+  MaxDistance: 8904.274
+  ObstacleMode: No Override

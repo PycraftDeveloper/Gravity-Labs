@@ -16,6 +16,7 @@ public static class Constants
 
     public static readonly string OBSTACLE_SPIKES = "spikes";
     public static readonly string OBSTACLE_BLOCKS = "blocks";
+    public static readonly string OBSTACLE_CLOCKS = "clocks";
 
     public static readonly string NO_OVERRIDE = "No Override";
 }

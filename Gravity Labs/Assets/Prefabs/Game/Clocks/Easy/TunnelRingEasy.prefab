@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6834784844884169555
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 484865809874290238}
+  - component: {fileID: 7730582964462300156}
+  m_Layer: 0
+  m_Name: TunnelRingEasy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &484865809874290238
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6834784844884169555}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2873842667530014753}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7730582964462300156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6834784844884169555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee15125fc2d9cb049aa56d3cd8b4c513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EasyClocks
+  CogModels:
+  - Model: {fileID: 919132149155446097, guid: 3068bbaf693906f4eaca1d5ac5871641, type: 3}
+    LocalScale: 2.2
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: cf4c7ab7e9adda54e8fbfe0f20cbcd42, type: 3}
+    LocalScale: 9.7
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 457485a4f51a1e748943d6b2804ddd14, type: 3}
+    LocalScale: 9
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 2e3ef098fe1d20d41ae86d75b54ebc96, type: 3}
+    LocalScale: 7.91
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 798b12a7436c3984ca65cc212dc33820, type: 3}
+    LocalScale: 9
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 686f5c7dd0308194daeda9387a1fc796, type: 3}
+    LocalScale: 9.17
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 49cc27719fc7d174d8877947f6e4b6cf, type: 3}
+    LocalScale: 1.71
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 5f9dccfc1b870f84ba9ab704060c4c92, type: 3}
+    LocalScale: 1.82
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 7961214c16498374b8633d00e79efeaa, type: 3}
+    LocalScale: 2.05
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 453a1a583e6eb5b43813e6dfaab9514d, type: 3}
+    LocalScale: 2.56
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  - Model: {fileID: 919132149155446097, guid: 960e377df1c7b5e47b910f8641997db4, type: 3}
+    LocalScale: 2.32
+    LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  ObjectMaterial: {fileID: 2100000, guid: fd32d55070f151a4d81ca3eca5538157, type: 2}
+--- !u!1001 &2336042004267513802
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 484865809874290238}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_Name
+      value: TunnelRing
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_TagString
+      value: TunnelWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 3451118302482216456, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+--- !u!4 &2873842667530014753 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ec07d23faf1db4745851e31724aaa368, type: 3}
+  m_PrefabInstance: {fileID: 2336042004267513802}
+  m_PrefabAsset: {fileID: 0}
