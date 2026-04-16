@@ -14,3 +14,6 @@ Medium Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin ico
 Large Money: <a href="https://www.flaticon.com/free-icons/coin" title="coin icons">Coin icons created by justicon - Flaticon</a>
 Epic Money: <a href="https://www.flaticon.com/free-icons/coins" title="coins icons">Coins icons created by Freepik - Flaticon</a>
 Ad Close Icon: <a href="https://www.flaticon.com/free-icons/cross" title="cross icons">Cross icons created by Ilham Fitrotul Hayat - Flaticon</a>
+
+Cogs 1: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
+Cogs 2: https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05
