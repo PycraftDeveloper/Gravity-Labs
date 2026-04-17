@@ -193,7 +193,7 @@ MonoBehaviour:
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
-  m_textAlignment: 514
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -1027,6 +1027,15 @@ MonoBehaviour:
     - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
     MinProbability: 0.7
     MaxProbability: 0.5
+  SawZoneRings:
+  - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: d66bca3435d1c064d999a0e77f144556, type: 3}
+    MinProbability: 0.1
+    MaxProbability: 0.3
+  - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
+    MinProbability: 0.9
+    MaxProbability: 0.7
   TutorialZoneRings:
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}

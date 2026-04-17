@@ -29,7 +29,9 @@ public class LevelGenerator : MonoBehaviour
     private int CurrentZoneLength = 0;
     private string CurrentZone;
 
-    private List<string> Zones = new List<string>() { Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS, Constants.OBSTACLE_CLOCKS };
+    private List<string> Zones = new List<string>() { 
+        Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS,
+        Constants.OBSTACLE_CLOCKS, Constants.OBSTACLE_SAWS };
 
     [Header("Spikes Zone")]
     public List<RingData> SpikeZoneRings; // Probs MUST total to 1
@@ -39,6 +41,9 @@ public class LevelGenerator : MonoBehaviour
 
     [Header("Clock Zone")]
     public List<RingData> ClockZoneRings; // Probs MUST total to 1
+
+    [Header("Saw Zone")]
+    public List<RingData> SawZoneRings;
 
     [Header("Tutorial Zone")]
     public List<GameObject> TutorialZoneRings; // Probs MUST total to 1
@@ -128,6 +133,21 @@ public class LevelGenerator : MonoBehaviour
                     float Probability = Random.Range(0.0f, 1.0f);
                     float CumulativeProbability = 0;
                     foreach (RingData Zone in ClockZoneRings)
+                    {
+                        float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
+                        if (CumulativeProbability + ZoneProbability > Probability)
+                        {
+                            TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
+                            break;
+                        }
+                        CumulativeProbability += ZoneProbability;
+                    }
+                }
+                else if (CurrentZone == Constants.OBSTACLE_SAWS)
+                {
+                    float Probability = Random.Range(0.0f, 1.0f);
+                    float CumulativeProbability = 0;
+                    foreach (RingData Zone in SawZoneRings)
                     {
                         float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
                         if (CumulativeProbability + ZoneProbability > Probability)

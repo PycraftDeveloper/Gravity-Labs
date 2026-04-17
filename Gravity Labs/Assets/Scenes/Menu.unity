@@ -240,7 +240,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 440910861}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5945788, y: -0.38272196, z: -0.5945788, w: -0.38272196}
+  m_LocalRotation: {x: 0.7031405, y: -0.07478956, z: -0.7031405, w: -0.07478956}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -260,7 +260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
   StarsMaterialVariant: {fileID: 2100000, guid: 4fcacbc30acad514bb5ecaa1eafe743c, type: 2}
-  DateTimeOffset: 45.312294
+  DateTimeOffset: 108.07657
 --- !u!1 &743270843
 GameObject:
   m_ObjectHideFlags: 0
