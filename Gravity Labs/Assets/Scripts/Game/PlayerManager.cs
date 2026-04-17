@@ -51,6 +51,13 @@ public class PlayerManager : MonoBehaviour
     private float PowerUpSpeedModifier = 1.0f;
     private Coroutine SpeedCoroutine;
 
+    [Header("Power Up - Change Face")]
+    private float FaceAngleDelta = 0;
+
+    [Header("Jump Limiter")]
+    [HideInInspector] public int AvailableJumps = 10;
+    private float GroundedTimer = 0;
+
     [Header("Misc")]
     private Rigidbody rb;
 
@@ -70,6 +77,8 @@ public class PlayerManager : MonoBehaviour
 
     private void Start()
     {
+        AvailableJumps = 10;
+
         RegistryInstance.PlayerManagerInstance = this;
 
         Gravity = 9.81f * GravityMultiplier;
@@ -93,7 +102,7 @@ public class PlayerManager : MonoBehaviour
             Offset = 180.0f;
         }
 
-        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset + HorizontalOffset);
+        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset + HorizontalOffset + FaceAngleDelta);
 
         float HelicoidalRadius = 0;
         int mask = ~LayerMask.GetMask("Ignore Raycast");
@@ -116,11 +125,18 @@ public class PlayerManager : MonoBehaviour
             {
                 Grounded = true;
                 PlayerRadius = HelicoidalRadius;
+                AvailableJumps++;
             }
         }
         else
         {
             PlayerRadius = HelicoidalRadius;
+            GroundedTimer += Time.deltaTime;
+            if (GroundedTimer > 0.1f)
+            {
+                AvailableJumps = Mathf.Clamp(++AvailableJumps, 0, 10);
+                GroundedTimer = 0;
+            }
         }
 
         if (PlayerRadius == 0)
@@ -249,6 +265,16 @@ public class PlayerManager : MonoBehaviour
                     Random.Range(MinEffectDuration, MaxEffectDuration),
                     Random.Range(MinSpeedIncreaseModifier, MaxSpeedIncreaseModifier)));
             }
+            else if (CurrentPowerUp == Constants.POWER_UP_FACE_CHANGE)
+            {
+                if (Random.Range(0, 2) == 0)
+                {
+                    FaceAngleDelta += 360.0f / 8.0f;
+                } else
+                {
+                    FaceAngleDelta -= 360.0f / 8.0f;
+                }
+            }
         }
     }
 
@@ -309,10 +335,15 @@ public class PlayerManager : MonoBehaviour
 
     public void OnFlipGravity()
     {
-        dir *= -1;
-        FallTime = 0;
-        Grounded = false;
-        PhysicsPlayerRadius = -PlayerRadius;
+        if (AvailableJumps > 0)
+        {
+            AvailableJumps--;
+            dir *= -1;
+            FallTime = 0;
+            Grounded = false;
+            PhysicsPlayerRadius = -PlayerRadius;
+        }
+
     }
 
     public void OnMoveLeft()

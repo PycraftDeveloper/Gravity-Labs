@@ -15,8 +15,8 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 82676
-  MoneyEarned: 4123
+  Money: 102553
+  MoneyEarned: 5270
   DidPayToRemoveAds: 0
   LoadedSave: 1
   Music_Volume: 0.75
@@ -26,8 +26,11 @@ MonoBehaviour:
   - Rank: 0
     Score: 8584
     Name: CurrentPlayer123
+  - Rank: 1
+    Score: 8584
+    Name: CurrentPlayer123
   PlayerName: CurrentPlayer123
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 1
   MaxDistance: 8904.274
-  ObstacleMode: clocks
+  ObstacleMode: No Override
