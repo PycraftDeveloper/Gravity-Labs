@@ -1033,9 +1033,14 @@ MonoBehaviour:
     MinProbability: 0.1
     MaxProbability: 0.3
   - RingPrefabs:
+    - {fileID: 6834784844884169555, guid: 3ae2a06cf3466af41871335191816d0c, type: 3}
+    - {fileID: 6834784844884169555, guid: f8ca3de4102b47b428e6a452714021cd, type: 3}
+    MinProbability: 0.1
+    MaxProbability: 0.3
+  - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
-    MinProbability: 0.9
-    MaxProbability: 0.7
+    MinProbability: 0.8
+    MaxProbability: 0.4
   TutorialZoneRings:
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}

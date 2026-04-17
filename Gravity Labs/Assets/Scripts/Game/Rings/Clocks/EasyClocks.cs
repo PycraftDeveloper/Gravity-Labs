@@ -19,6 +19,30 @@ public class EasyClocks : MonoBehaviour
 
     public void SpawnCogs()
     {
+        foreach (Transform parent in Parents) {
+            if (parent != null)
+            {
+                DestroyImmediate(parent.gameObject);
+            }
+        }
+        Parents.Clear();
+
+        string SpawnableMask = Dec2Bin();
+        float Angle = 22.28f;
+        for (int i = 0; i < 8; i++)
+        {
+            if (SpawnableMask[i] == '1')
+            {
+                GameObject Parent = new GameObject("Parent");
+                Parent.transform.parent = this.transform;
+                Parent.transform.localPosition = new Vector3(Mathf.Cos(Angle * Mathf.Deg2Rad) * DistanceToEdges, Mathf.Sin(Angle * Mathf.Deg2Rad) * DistanceToEdges, 3.699773f);
+                Parent.transform.localRotation = Quaternion.Euler(-1.861f, 84.261f, -88.066f);
+                Parent.transform.localScale = Vector3.one;
+                Parents.Add(Parent.transform);
+            }
+            Angle += 360.0f / 8.0f;
+        }
+
         foreach (Transform parent in Parents)
         {
             if (parent != null)
@@ -53,6 +77,11 @@ public class EasyClocks : MonoBehaviour
                 }
             }
         }
+
+        for (int i = 0; i < Parents.Count; i++)
+        {
+            ParentRotationMultiplier.Add(Random.Range(25.0f, 175.0f));
+        }
     }
 
     private string Dec2Bin()
@@ -77,28 +106,7 @@ public class EasyClocks : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        string SpawnableMask = Dec2Bin();
-        float Angle = 22.28f;
-        for (int i = 0; i < 8; i++)
-        {
-            if (SpawnableMask[i] == '1')
-            {
-                GameObject Parent = new GameObject("Parent");
-                Parent.transform.parent = this.transform;
-                Parent.transform.localPosition = new Vector3(Mathf.Cos(Angle * Mathf.Deg2Rad) * DistanceToEdges, Mathf.Sin(Angle * Mathf.Deg2Rad) * DistanceToEdges, 3.699773f);
-                Parent.transform.localRotation = Quaternion.Euler(-1.861f, 84.261f, -88.066f);
-                Parent.transform.localScale = Vector3.one;
-                Parents.Add(Parent.transform);
-            }
-            Angle += 360.0f / 8.0f;
-        }
-
         SpawnCogs();
-
-        for (int i = 0; i < Parents.Count; i++)
-        {
-            ParentRotationMultiplier.Add(Random.Range(25.0f, 175.0f));
-        }
     }
 
     // Update is called once per frame
