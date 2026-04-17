@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: ecfb07d71109a1d48b71d4677e100016, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _RECEIVE_SHADOWS_OFF
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -61,10 +62,10 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _RandomTileColorsMax: 1
-    - _ReceiveShadows: 1
-    - _RoughnessMax: 0.7
-    - _RoughnessMin: 0.4
-    - _Specular: 0.02
+    - _ReceiveShadows: 0
+    - _RoughnessMax: -15.35
+    - _RoughnessMin: -33.47
+    - _Specular: -5.63
     - _SpecularHighlights: 1
     - _TextureTileOverall: 1
     - _TileOverall: 200
@@ -77,3 +78,4 @@ Material:
     - _ColorOverall: {r: 0.2, g: 0.2, b: 0.2, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
