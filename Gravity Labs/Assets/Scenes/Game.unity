@@ -1884,6 +1884,18 @@ MonoBehaviour:
     Value: {fileID: 8597731318025692521, guid: ae6bdf3417a5d6047a559654858dac31, type: 3}
   - Key: trail four
     Value: {fileID: 8475491197590333196, guid: dc0d32e4741335241afdd5ebfb8bf32a, type: 3}
+  - Key: trail five
+    Value: {fileID: 5818205763518135594, guid: 395d5ec7f996d364f94e11cfb40736d3, type: 3}
+  - Key: trail six
+    Value: {fileID: 2653153344604433488, guid: f6bbcfa7e746d0340bd78dd22f35b3b3, type: 3}
+  - Key: trail seven
+    Value: {fileID: 1864572845640764174, guid: a64a37f3dcfb87f44a8c6236b5d49b20, type: 3}
+  - Key: trail eight
+    Value: {fileID: 2393817908272368249, guid: 26169785b8e30c944a512729256a05cd, type: 3}
+  - Key: trail nine
+    Value: {fileID: 8099074118825668027, guid: a92ebdf897fa283428c50a41fe4411a5, type: 3}
+  - Key: trail ten
+    Value: {fileID: 1367619002952535313, guid: 664c64bbb000f5e428ca3b8f7e0ea923, type: 3}
   MinEffectDuration: 5
   MaxEffectDuration: 20
   MinCameraShakeMagnitude: 0.25

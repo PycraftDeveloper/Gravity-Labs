@@ -23,10 +23,16 @@ public static class Constants
 
     public static readonly string NO_OVERRIDE = "No Override";
 
-    public static readonly string SHOP_TRAIL_ONE = "trail one";
-    public static readonly string SHOP_TRAIL_TWO = "trail two";
-    public static readonly string SHOP_TRAIL_THREE = "trail three";
-    public static readonly string SHOP_TRAIL_FOUR = "trail four";
+    public static readonly string SHOP_TRAIL_ONE = "trail one"; // water
+    public static readonly string SHOP_TRAIL_TWO = "trail two"; // fire
+    public static readonly string SHOP_TRAIL_THREE = "trail three"; // dark
+    public static readonly string SHOP_TRAIL_FOUR = "trail four"; // earth
+    public static readonly string SHOP_TRAIL_FIVE = "trail five"; // electric
+    public static readonly string SHOP_TRAIL_SIX = "trail six"; // cosmos
+    public static readonly string SHOP_TRAIL_SEVEN = "trail seven"; // ice
+    public static readonly string SHOP_TRAIL_EIGHT = "trail eight"; // nature
+    public static readonly string SHOP_TRAIL_NINE = "trail nine"; // sound
+    public static readonly string SHOP_TRAIL_TEN = "trail ten"; // void
 
     public static readonly string SHOP_NO_TRAIL = "no trail";
 }
