@@ -12,7 +12,7 @@ public class SawSlide : MonoBehaviour
     private float Angle;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         int AngleDelta = Random.Range(0, 8);
         Angle = 22.28f + (45 * AngleDelta);
@@ -22,10 +22,18 @@ public class SawSlide : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         float Magnitude = Mathf.Sin(Time.time * OscillationSpeed) * DistanceToEdges;
-        Outer.localPosition = new Vector3(Magnitude * Mathf.Sin(Angle), Magnitude * Mathf.Cos(Angle), 3.699773f);
-        Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+
+        if (Outer != null)
+        {
+            Outer.localPosition = new Vector3(Magnitude * Mathf.Sin(Angle), Magnitude * Mathf.Cos(Angle), 3.699773f);
+        }
+
+        if (Inner != null)
+        {
+            Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+        }
     }
 }

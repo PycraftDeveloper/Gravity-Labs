@@ -118,7 +118,7 @@ public class AdManager : MonoBehaviour
 
     public void OnVideoFinished()
     {
-        AdCamera.cullingMask = 1; // render ad 0
+        AdCamera.cullingMask = 0; // render ad 0
         AdCamera.depth = -2; // render ad
         MainCamera.backgroundColor = Color.white;
         MainCamera.cullingMask = ~0; // render everything

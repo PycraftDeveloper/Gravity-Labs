@@ -1014,7 +1014,7 @@ Canvas:
   m_GameObject: {fileID: 3394390718108269811}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -1022,7 +1022,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -1188,8 +1188,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4000517226289777810}
   m_HandleRect: {fileID: 6914886190760192889}
   m_Direction: 2
-  m_Value: 1.0000001
-  m_Size: 0.3529635
+  m_Value: 1
+  m_Size: 0.35296348
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
