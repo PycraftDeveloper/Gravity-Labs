@@ -35,4 +35,8 @@ public static class Constants
     public static readonly string SHOP_TRAIL_TEN = "trail ten"; // void
 
     public static readonly string SHOP_NO_TRAIL = "no trail";
+
+    public static readonly string AD_REVIVE = "ad revive";
+    public static readonly string AD_BACK = "ad back";
+    public static readonly string AD_REPLAY = "ad replay";
 }

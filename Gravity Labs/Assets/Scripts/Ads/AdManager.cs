@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 public class AdManager : MonoBehaviour
@@ -25,6 +26,7 @@ public class AdManager : MonoBehaviour
     public Canvas MenuCanvas;
 
     private float VideoLength = 77; // Seconds
+    public string Mode;
 
     [HideInInspector] public Camera AdCamera;
     [HideInInspector] public Camera MainCamera;
@@ -54,12 +56,31 @@ public class AdManager : MonoBehaviour
 
         VideoLength = (float)VideoPlayerInstance.clip.length;
 
+        SkipButton.SetActive(false);
+    }
+
+    public void Setup()
+    {
         if (IsSkippable)
         {
             StartCoroutine(WaitToShowSkipButton());
         }
+    }
 
-        SkipButton.SetActive(false);
+    public void SetupForBack()
+    {
+        if (IsSkippable)
+        {
+            StartCoroutine(WaitToShowSkipButton());
+        }
+    }
+
+    public void SetupForReplay()
+    {
+        if (IsSkippable)
+        {
+            StartCoroutine(WaitToShowSkipButton());
+        }
     }
 
     private IEnumerator WaitToShowSkipButton()
@@ -91,16 +112,31 @@ public class AdManager : MonoBehaviour
         }
         else
         {
-            Application.OpenURL("https://play.google.com/store/apps/details?id=com.flattjadestudios.com.GourmetHeaven");
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.FlattJadeStudios.com.GourmetHeaven");
         }
     }
 
     public void OnVideoFinished()
     {
-        AdCamera.cullingMask = 0; // render ad
+        AdCamera.cullingMask = 1; // render ad 0
         AdCamera.depth = -2; // render ad
         MainCamera.backgroundColor = Color.white;
         MainCamera.cullingMask = ~0; // render everything
+
+        if (Mode == Constants.AD_REPLAY)
+        {
+            SceneManager.LoadScene("Game");
+        }
+        else if (Mode == Constants.AD_REVIVE)
+        {
+            // Revive here
+            RegistryInstance.PlayerManagerInstance.Respawn();
+        }
+        else
+        {
+            SceneManager.LoadScene("Menu");
+        }
+
         Destroy(gameObject);
     }
 }

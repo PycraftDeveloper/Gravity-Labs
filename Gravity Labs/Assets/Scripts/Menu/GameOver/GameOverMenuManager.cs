@@ -33,45 +33,11 @@ public class GameOverMenu : LocalizedTextApplier
         MenuCanvas.planeDistance = 1;
     }
 
-    private IEnumerator ReviveButtonCoroutine(AdManager AdManagerInstance)
-    {
-        yield return null;
-        yield return null;
-
-        yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
-
-        Destroy(gameObject);
-
-        // Revive here
-        RegistryInstance.PlayerManagerInstance.Respawn();
-    }
-
-    private IEnumerator BackButtonCoroutine(AdManager AdManagerInstance)
-    {
-        yield return null;
-        yield return null;
-
-        yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
-
-        SceneManager.LoadScene("Menu");
-    }
-
-    private IEnumerator ReplayButtonCoroutine(AdManager AdManagerInstance)
-    {
-        yield return null;
-        yield return null;
-
-        yield return new WaitForSeconds((float)AdManagerInstance.VideoPlayerInstance.clip.length);
-
-        SceneManager.LoadScene("Game");
-    }
-
     public void OnReviveButtonClicked()
     {
+        Destroy(gameObject);
         if (RegistryInstance.DidPayToRemoveAds)
         {
-            Destroy(gameObject);
-
             // More revival logic here...
             RegistryInstance.PlayerManagerInstance.Respawn();
         }
@@ -82,13 +48,15 @@ public class GameOverMenu : LocalizedTextApplier
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
             AdManagerInstance.IsSkippable = false;
+            AdManagerInstance.Mode = Constants.AD_REVIVE;
 
-            StartCoroutine(ReviveButtonCoroutine(AdManagerInstance));
+            AdManagerInstance.Setup();
         }
     }
 
     public void OnBackButtonClicked()
     {
+        Destroy(gameObject);
         if (RegistryInstance.DidPayToRemoveAds)
         {
             SceneManager.LoadScene("Menu");
@@ -99,13 +67,16 @@ public class GameOverMenu : LocalizedTextApplier
             AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
+            AdManagerInstance.IsSkippable = true;
+            AdManagerInstance.Mode = Constants.AD_BACK;
 
-            StartCoroutine(BackButtonCoroutine(AdManagerInstance));
+            AdManagerInstance.Setup();
         }
     }
 
     public void OnReplayButtonClicked()
     {
+        Destroy(gameObject);
         if (RegistryInstance.DidPayToRemoveAds)
         {
             SceneManager.LoadScene("Game");
@@ -116,8 +87,10 @@ public class GameOverMenu : LocalizedTextApplier
             AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
             AdManagerInstance.MainCamera = MainCamera;
+            AdManagerInstance.IsSkippable = true;
+            AdManagerInstance.Mode = Constants.AD_REPLAY;
 
-            StartCoroutine(ReplayButtonCoroutine(AdManagerInstance));
+            AdManagerInstance.Setup();
         }
     }
 

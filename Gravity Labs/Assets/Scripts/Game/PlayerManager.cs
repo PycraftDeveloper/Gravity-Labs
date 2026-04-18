@@ -234,9 +234,59 @@ public class PlayerManager : MonoBehaviour
         UpdateShieldColor();
     }
 
+    private void HandlePowerUps()
+    {
+        CurrentPowerUp = Constants.POWER_UP_LIST[Random.Range(0, Constants.POWER_UP_LIST.Length)];
+
+        if (CurrentPowerUp == Constants.POWER_UP_CAMERA_SHAKE)
+        {
+            float Magnitude = Random.Range(MinCameraShakeMagnitude, MaxCameraShakeMagnitude);
+            if (RegistryInstance.PhotosensitivityMode)
+            {
+                Magnitude *= 0.3333f;
+            }
+
+            float Duration = Random.Range(MinEffectDuration, MaxEffectDuration);
+            StartCoroutine(CameraShake(Duration * Magnitude, Magnitude));
+        }
+        else if (CurrentPowerUp == Constants.POWER_UP_SHIELD)
+        {
+            if (ShieldHealth > 0)
+            {
+                HandlePowerUps(); // Re-evaluate if player already is shielded
+                return;
+            }
+            MaxShieldHealth = Mathf.Min(3, MaxShieldHealth + 3);
+            ShieldHealth = Mathf.Min(3, ShieldHealth + 3);
+            UpdateShieldColor();
+        }
+        else if (CurrentPowerUp == Constants.POWER_UP_SPEED_CHANGE)
+        {
+            if (SpeedCoroutine != null)
+            {
+                StopCoroutine(SpeedCoroutine);
+            }
+
+            SpeedCoroutine = StartCoroutine(ChangeSpeed(
+                Random.Range(MinEffectDuration, MaxEffectDuration),
+                Random.Range(MinSpeedIncreaseModifier, MaxSpeedIncreaseModifier)));
+        }
+        else if (CurrentPowerUp == Constants.POWER_UP_FACE_CHANGE)
+        {
+            if (Random.Range(0, 2) == 0)
+            {
+                FaceAngleDelta += 360.0f / 8.0f;
+            }
+            else
+            {
+                FaceAngleDelta -= 360.0f / 8.0f;
+            }
+        }
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Obstacle"))
+        if (collision.gameObject.CompareTag("Obstacle") && !Dead)
         {
             if (ShieldHealth > 0)
             {
@@ -260,47 +310,7 @@ public class PlayerManager : MonoBehaviour
 
         if (collision.gameObject.CompareTag("PowerUp"))
         {
-            CurrentPowerUp = Constants.POWER_UP_LIST[Random.Range(0, Constants.POWER_UP_LIST.Length)];
-
-            if (CurrentPowerUp == Constants.POWER_UP_CAMERA_SHAKE)
-            {
-                float Magnitude = Random.Range(MinCameraShakeMagnitude, MaxCameraShakeMagnitude);
-                if (RegistryInstance.PhotosensitivityMode)
-                {
-                    Magnitude *= 0.3333f;
-                }
-
-                float Duration = Random.Range(MinEffectDuration, MaxEffectDuration);
-                StartCoroutine(CameraShake(Duration * Magnitude, Magnitude));
-            }
-            else if (CurrentPowerUp == Constants.POWER_UP_SHIELD)
-            {
-                MaxShieldHealth = Mathf.Min(3, MaxShieldHealth + 3);
-                ShieldHealth = Mathf.Min(3, ShieldHealth + 3);
-                UpdateShieldColor();
-            }
-            else if (CurrentPowerUp == Constants.POWER_UP_SPEED_CHANGE)
-            {
-                if (SpeedCoroutine != null)
-                {
-                    StopCoroutine(SpeedCoroutine);
-                }
-
-                SpeedCoroutine = StartCoroutine(ChangeSpeed(
-                    Random.Range(MinEffectDuration, MaxEffectDuration),
-                    Random.Range(MinSpeedIncreaseModifier, MaxSpeedIncreaseModifier)));
-            }
-            else if (CurrentPowerUp == Constants.POWER_UP_FACE_CHANGE)
-            {
-                if (Random.Range(0, 2) == 0)
-                {
-                    FaceAngleDelta += 360.0f / 8.0f;
-                }
-                else
-                {
-                    FaceAngleDelta -= 360.0f / 8.0f;
-                }
-            }
+            HandlePowerUps();
         }
     }
 

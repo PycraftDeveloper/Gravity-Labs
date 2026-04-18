@@ -124,6 +124,7 @@ public class RegistryEditor : Editor
             RegistryInstance.PlayerManagerInstance = null;
             RegistryInstance.NoticeShownToUsers = false;
             RegistryInstance.MaxDistance = 0;
+            RegistryInstance.ObstacleMode = Constants.NO_OVERRIDE;
             RegistryInstance.PurchasedItems = new List<string>();
             RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
         }
