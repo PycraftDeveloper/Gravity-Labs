@@ -22,4 +22,11 @@ public static class Constants
     public static readonly string OBSTACLE_SAWS = "saws";
 
     public static readonly string NO_OVERRIDE = "No Override";
+
+    public static readonly string SHOP_TRAIL_ONE = "trail one";
+    public static readonly string SHOP_TRAIL_TWO = "trail two";
+    public static readonly string SHOP_TRAIL_THREE = "trail three";
+    public static readonly string SHOP_TRAIL_FOUR = "trail four";
+
+    public static readonly string SHOP_NO_TRAIL = "no trail";
 }

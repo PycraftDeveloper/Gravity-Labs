@@ -124,6 +124,8 @@ public class RegistryEditor : Editor
             RegistryInstance.PlayerManagerInstance = null;
             RegistryInstance.NoticeShownToUsers = false;
             RegistryInstance.MaxDistance = 0;
+            RegistryInstance.PurchasedItems = new List<string>();
+            RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
         }
 
         serializedObject.ApplyModifiedProperties();

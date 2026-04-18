@@ -20,4 +20,6 @@ public class Registry : ScriptableObject
     public bool NoticeShownToUsers = false;
     [HideInInspector] public float MaxDistance = 0;
     [HideInInspector] public string ObstacleMode = Constants.NO_OVERRIDE;
+    public List<string> PurchasedItems = new List<string>();
+    public string SelectedTrail = Constants.SHOP_NO_TRAIL;
 }

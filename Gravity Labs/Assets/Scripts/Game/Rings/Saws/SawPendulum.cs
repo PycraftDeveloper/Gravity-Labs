@@ -11,7 +11,7 @@ public class SawPendulum : MonoBehaviour
     private float DistanceToEdges = 9.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         int AngleDelta = Random.Range(0, 8);
         float Angle = 22.28f + (45 * AngleDelta);
@@ -22,9 +22,16 @@ public class SawPendulum : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        Outer.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * RotationSpeed));
-        Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+        if (Outer != null)
+        {
+            Outer.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * RotationSpeed));
+        }
+
+        if (Inner != null)
+        {
+            Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+        }
     }
 }

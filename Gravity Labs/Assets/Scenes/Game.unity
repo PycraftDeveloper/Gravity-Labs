@@ -1875,6 +1875,15 @@ MonoBehaviour:
   AdCamera: {fileID: 1816046582}
   MainCamera: {fileID: 330585545}
   BallDissolve: {fileID: 8261295622074640963}
+  TrailShopItems:
+  - Key: trail one
+    Value: {fileID: 1826059589380599827, guid: 07a0367c119e4ca408ec23af0e377799, type: 3}
+  - Key: trail two
+    Value: {fileID: 2613462060424995206, guid: 101a8868c1adc5b40bdaf7526f47b7b5, type: 3}
+  - Key: trail three
+    Value: {fileID: 8597731318025692521, guid: ae6bdf3417a5d6047a559654858dac31, type: 3}
+  - Key: trail four
+    Value: {fileID: 8475491197590333196, guid: dc0d32e4741335241afdd5ebfb8bf32a, type: 3}
   MinEffectDuration: 5
   MaxEffectDuration: 20
   MinCameraShakeMagnitude: 0.25

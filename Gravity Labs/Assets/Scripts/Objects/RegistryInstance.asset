@@ -37,3 +37,7 @@ MonoBehaviour:
   NoticeShownToUsers: 1
   MaxDistance: 8904.274
   ObstacleMode: saws
+  PurchasedItems:
+  - trail three
+  - trail one
+  SelectedTrail: trail three

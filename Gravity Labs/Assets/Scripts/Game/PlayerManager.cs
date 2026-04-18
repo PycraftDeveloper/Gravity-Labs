@@ -1,5 +1,14 @@
-﻿using System.Collections;
+﻿using NUnit.Framework;
+using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
+
+[System.Serializable]
+public struct TrailsDictionaryElement
+{
+    public string Key;
+    public GameObject Value;
+}
 
 public class PlayerManager : MonoBehaviour
 {
@@ -24,6 +33,10 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Death Effect")]
     public Renderer BallDissolve;
+
+    [Header("Shop")]
+    [Header("Trails")]
+    public List<TrailsDictionaryElement> TrailShopItems;
 
     [Header("Power Ups")]
     private int CurrentPowerUp = Constants.POWER_UP_NONE;
@@ -56,6 +69,7 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Jump Limiter")]
     [HideInInspector] public int AvailableJumps = 10;
+
     private float GroundedTimer = 0;
 
     [Header("Misc")]
@@ -89,6 +103,17 @@ public class PlayerManager : MonoBehaviour
         BallDissolve.SetPropertyBlock(mpb);
 
         ShieldMaterial.color = new Color(0, 146 / 255, 1, 0); // Hide
+
+        if (RegistryInstance.SelectedTrail != Constants.SHOP_NO_TRAIL)
+        {
+            foreach (TrailsDictionaryElement Element in TrailShopItems)
+            {
+                if (Element.Key == RegistryInstance.SelectedTrail)
+                {
+                    Instantiate(Element.Value, transform);
+                }
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -270,7 +295,8 @@ public class PlayerManager : MonoBehaviour
                 if (Random.Range(0, 2) == 0)
                 {
                     FaceAngleDelta += 360.0f / 8.0f;
-                } else
+                }
+                else
                 {
                     FaceAngleDelta -= 360.0f / 8.0f;
                 }
@@ -343,7 +369,6 @@ public class PlayerManager : MonoBehaviour
             Grounded = false;
             PhysicsPlayerRadius = -PlayerRadius;
         }
-
     }
 
     public void OnMoveLeft()
