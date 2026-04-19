@@ -202,7 +202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Submit
+  m_text: "Prze\u015Blij"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -538,7 +538,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Leaderboard
+  m_text: "Tabela wynik\xF3w"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -644,7 +644,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -26.744995, y: -10.2439575}
+  m_AnchoredPosition: {x: -25.665, y: -10.2439575}
   m_SizeDelta: {x: 330.71, y: 49.26}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7215229319588340549
@@ -675,7 +675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 115,456
+  m_text: 115,750
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -906,7 +906,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1130351424689028487}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.00015090681}
+  m_LocalPosition: {x: 0, y: 0, z: -0.00017674225}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -916,7 +916,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -12.3, y: 108.99991}
+  m_AnchoredPosition: {x: -12.3, y: 185.00006}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7038937843332502299
@@ -1156,7 +1156,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Name
+  m_text: "Imi\u0119"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -1479,7 +1479,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Enter Username:'
+  m_text: "Wpisz nazw\u0119 u\u017Cytkownika:"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -1880,7 +1880,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Score
+  m_text: Wynik
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -2156,7 +2156,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3928667467603251570}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.00015090681}
+  m_LocalPosition: {x: 0, y: 0, z: -0.00017674225}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2166,7 +2166,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -12.3, y: 108.99991}
+  m_AnchoredPosition: {x: -12.3, y: 185.00006}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3527057312083720334
@@ -2525,7 +2525,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Watch AD to revive!
+  m_text: "Obejrzyj, jak AD o\u017Cywia!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -2621,7 +2621,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5768948221533397049}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.00015090681}
+  m_LocalPosition: {x: 0, y: 0, z: -0.00017674225}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2633,7 +2633,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 34.76}
+  m_AnchoredPosition: {x: 0, y: 110.76016}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5781473378670656595
@@ -2670,7 +2670,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -71.744995, y: -10.2439575}
+  m_AnchoredPosition: {x: -70.665, y: -10.2439575}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3283710943261482097
@@ -2735,7 +2735,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6447385331344791121}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.00032764906}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2747,7 +2747,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 23.8}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &6706525193713524492
@@ -3060,7 +3060,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rank
+  m_text: Ranking
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -3158,7 +3158,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7255869112211997392}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.00015090681}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0000271, y: 1.0000272, z: 1.0000272}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3166,7 +3166,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 197.99992}
+  m_AnchoredPosition: {x: 0, y: 273.07}
   m_SizeDelta: {x: 501.63, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &989584465932521521
@@ -3197,7 +3197,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Game Over!
+  m_text: Koniec gry!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}

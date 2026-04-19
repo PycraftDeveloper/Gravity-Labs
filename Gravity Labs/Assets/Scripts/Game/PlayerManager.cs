@@ -2,6 +2,7 @@
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEditor.ShaderKeywordFilter;
 
 [System.Serializable]
 public struct TrailsDictionaryElement
@@ -273,14 +274,11 @@ public class PlayerManager : MonoBehaviour
         }
         else if (CurrentPowerUp == Constants.POWER_UP_FACE_CHANGE)
         {
-            if (Random.Range(0, 2) == 0)
-            {
-                FaceAngleDelta += 360.0f / 8.0f;
-            }
-            else
-            {
-                FaceAngleDelta -= 360.0f / 8.0f;
-            }
+            FaceAngleDelta += (360.0f / 8.0f) * Random.Range(-8, 9);
+        }
+        else if (CurrentPowerUp == Constants.POWER_UP_FLIP_GRAVITY)
+        {
+            OnFlipGravity();
         }
     }
 
@@ -304,7 +302,7 @@ public class PlayerManager : MonoBehaviour
             RegistryInstance.MaxDistance = Mathf.Max(RegistryInstance.MaxDistance, rb.position.z);
 
 #if PLATFORM_ANDROID && !UNITY_EDITOR
-                    Handheld.Vibrate();
+            Handheld.Vibrate();
 #endif
         }
 
@@ -361,7 +359,7 @@ public class PlayerManager : MonoBehaviour
             yield return null;
         }
 
-        RegistryInstance.MoneyEarned = Mathf.Max(0, (int)transform.position.z - 640); // start making money as soon as tutorial finishes!
+        RegistryInstance.MoneyEarned = (int)((float)Mathf.Max(0, (int)transform.position.z - 640) / 8.0f); // start making money as soon as tutorial finishes!
         RegistryInstance.Money += RegistryInstance.MoneyEarned;
         RegistryInstance.HighScore = Mathf.Max((int)transform.position.z - 320, RegistryInstance.HighScore);
         GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
