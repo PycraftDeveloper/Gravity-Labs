@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -49,7 +50,7 @@ public class SettingsMenuManager : LocalizedTextApplier
 
 #if UNITY_EDITOR
         VersionDetails.text = "Version: EDITOR";
-#else
+#elif UNITY_ANDROID
         VersionDetails.text = "Version: " + Application.version;
 #endif
     }
@@ -96,6 +97,27 @@ public class SettingsMenuManager : LocalizedTextApplier
     public void OnBackButtonClicked()
     {
         Destroy(gameObject);
+    }
+
+    public void OnResetButtonClicked()
+    {
+        RegistryInstance.Language = Constants.LANGUAGE_ENGLISH;
+        RegistryInstance.PhotosensitivityMode = true;
+        RegistryInstance.Money = 0;
+        RegistryInstance.MoneyEarned = 0;
+        RegistryInstance.DidPayToRemoveAds = false;
+        RegistryInstance.LoadedSave = false;
+        RegistryInstance.Music_Volume = 0.75f;
+        RegistryInstance.SFX_Volume = 0.75f;
+        RegistryInstance.HighScore = 0;
+        RegistryInstance.CachedLeaderboardData = new List<LeaderboardElement>();
+        RegistryInstance.PlayerName = null;
+        RegistryInstance.PlayerManagerInstance = null;
+        RegistryInstance.NoticeShownToUsers = false;
+        RegistryInstance.MaxDistance = 0;
+        RegistryInstance.ObstacleMode = Constants.NO_OVERRIDE;
+        RegistryInstance.PurchasedItems = new List<string>();
+        RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
     }
 
     public void OnPhotosensitivitySwapButtonClicked()

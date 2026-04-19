@@ -113,7 +113,7 @@ public class RegistryEditor : Editor
             RegistryInstance.Language = Constants.LANGUAGE_ENGLISH;
             RegistryInstance.PhotosensitivityMode = true;
             RegistryInstance.Money = 0;
-            RegistryInstance.MoneyEarned = 0; ;
+            RegistryInstance.MoneyEarned = 0;
             RegistryInstance.DidPayToRemoveAds = false;
             RegistryInstance.LoadedSave = false;
             RegistryInstance.Music_Volume = 0.75f;

@@ -1,8 +1,6 @@
-﻿using NUnit.Framework;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor.ShaderKeywordFilter;
 
 [System.Serializable]
 public struct TrailsDictionaryElement
@@ -268,9 +266,17 @@ public class PlayerManager : MonoBehaviour
                 StopCoroutine(SpeedCoroutine);
             }
 
-            SpeedCoroutine = StartCoroutine(ChangeSpeed(
-                Random.Range(MinEffectDuration, MaxEffectDuration),
-                Random.Range(MinSpeedIncreaseModifier, MaxSpeedIncreaseModifier)));
+            float SpeedChange = Random.Range(MinSpeedIncreaseModifier, MaxSpeedIncreaseModifier);
+            if (SpeedChange > 0)
+            {
+                MaxSpeed *= SpeedChange;
+            }
+            else
+            {
+                SpeedCoroutine = StartCoroutine(ChangeSpeed(
+                    Random.Range(MinEffectDuration, MaxEffectDuration),
+                    SpeedChange));
+            }
         }
         else if (CurrentPowerUp == Constants.POWER_UP_FACE_CHANGE)
         {
@@ -359,7 +365,7 @@ public class PlayerManager : MonoBehaviour
             yield return null;
         }
 
-        RegistryInstance.MoneyEarned = (int)((float)Mathf.Max(0, (int)transform.position.z - 640) / 8.0f); // start making money as soon as tutorial finishes!
+        RegistryInstance.MoneyEarned = (int)((float)Mathf.Max(0, (int)transform.position.z - 640) / 5.0f); // start making money as soon as tutorial finishes!
         RegistryInstance.Money += RegistryInstance.MoneyEarned;
         RegistryInstance.HighScore = Mathf.Max((int)transform.position.z - 320, RegistryInstance.HighScore);
         GameOverMenu GameOverMenuInstance = Instantiate(GameOverMenuPrefab).GetComponent<GameOverMenu>();
