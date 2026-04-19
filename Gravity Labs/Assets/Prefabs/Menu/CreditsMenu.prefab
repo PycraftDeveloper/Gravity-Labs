@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -8}
-  m_SizeDelta: {x: 1495.7, y: 1405}
+  m_AnchoredPosition: {x: 0, y: 195.84}
+  m_SizeDelta: {x: 1495.7, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2621105330107890161
 CanvasRenderer:
@@ -124,8 +124,8 @@ MonoBehaviour:
     Clock
     Hand Models: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
-  m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
+  m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1189,7 +1189,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 6914886190760192889}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.35296348
+  m_Size: 0.33841288
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1591,8 +1591,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -61.1}
-  m_SizeDelta: {x: 1527.3, y: 519.62}
+  m_AnchoredPosition: {x: 0, y: -80.5}
+  m_SizeDelta: {x: 1527.3, y: 498.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3586307210152782982
 CanvasRenderer:

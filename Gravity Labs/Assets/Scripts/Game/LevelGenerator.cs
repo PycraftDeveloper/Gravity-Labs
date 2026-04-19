@@ -29,7 +29,7 @@ public class LevelGenerator : MonoBehaviour
     private int CurrentZoneLength = 0;
     private string CurrentZone;
 
-    private List<string> Zones = new List<string>() { 
+    private List<string> Zones = new List<string>() {
         Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS,
         Constants.OBSTACLE_CLOCKS, Constants.OBSTACLE_SAWS };
 
@@ -184,7 +184,7 @@ public class LevelGenerator : MonoBehaviour
             blue = Mathf.PerlinNoise1D((CurrentTunnelLength + 2000) / 500.0f);
         }
 
-        float ColorOffset = 1.0f - Mathf.Max(red, green, blue);
+        float ColorOffset = (1.0f - Mathf.Max(red, green, blue)) * 0.5f;
         red += ColorOffset;
         green += ColorOffset;
         blue += ColorOffset;

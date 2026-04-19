@@ -24,6 +24,9 @@ public class SettingsMenuManager : LocalizedTextApplier
 
     public Slider SFX_Slider;
 
+    [Header("Version Details")]
+    public TMP_Text VersionDetails;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -43,6 +46,12 @@ public class SettingsMenuManager : LocalizedTextApplier
 
         Music_Slider.value = RegistryInstance.Music_Volume;
         SFX_Slider.value = RegistryInstance.SFX_Volume;
+
+#if UNITY_EDITOR
+        VersionDetails.text = "Version: EDITOR";
+#else
+        VersionDetails.text = "Version: " + Application.version;
+#endif
     }
 
     private new void Update()

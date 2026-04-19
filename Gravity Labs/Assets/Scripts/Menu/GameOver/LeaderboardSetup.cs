@@ -158,7 +158,7 @@ public class LeaderboardManager : MonoBehaviour
                 TMP_Text Name = LeaderboardRow.transform.Find("Name").GetComponent<TMP_Text>();
                 Name.text = RegistryInstance.CachedLeaderboardData[i].Name;
                 TMP_Text Score = LeaderboardRow.transform.Find("Score").GetComponent<TMP_Text>();
-                Score.text = RegistryInstance.CachedLeaderboardData[i].Score.ToString();
+                Score.text = RegistryInstance.CachedLeaderboardData[i].Score.ToString("N0");
 
                 LeaderboardList.Add(LeaderboardRow);
             }
@@ -177,7 +177,7 @@ public class LeaderboardManager : MonoBehaviour
                 TMP_Text Name = LeaderboardRow.transform.Find("Name").GetComponent<TMP_Text>();
                 Name.text = RegistryInstance.CachedLeaderboardData[i].Name;
                 TMP_Text Score = LeaderboardRow.transform.Find("Score").GetComponent<TMP_Text>();
-                Score.text = RegistryInstance.CachedLeaderboardData[i].Score.ToString();
+                Score.text = RegistryInstance.CachedLeaderboardData[i].Score.ToString("N0");
 
                 if (RegistryInstance.CachedLeaderboardData[i].Name == RegistryInstance.PlayerName)
                 {
@@ -225,7 +225,7 @@ public class LeaderboardManager : MonoBehaviour
                 TMP_Text Name = LeaderboardRow.transform.Find("Name").GetComponent<TMP_Text>();
                 Name.text = RegistryInstance.CachedLeaderboardData[i].Name;
                 TMP_Text Score = LeaderboardRow.transform.Find("Score").GetComponent<TMP_Text>();
-                Score.text = RegistryInstance.CachedLeaderboardData[i].Score.ToString();
+                Score.text = RegistryInstance.CachedLeaderboardData[i].Score.ToString("N0");
 
                 if (i == index + 3 && !CurrentPlayerNameText)
                 {

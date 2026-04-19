@@ -68,7 +68,7 @@ public class PlayerManager : MonoBehaviour
     private float FaceAngleDelta = 0;
 
     [Header("Jump Limiter")]
-    [HideInInspector] public int AvailableJumps = 10;
+    [HideInInspector] public int AvailableJumps = 0;
 
     private float GroundedTimer = 0;
 
@@ -91,7 +91,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Start()
     {
-        AvailableJumps = 10;
+        AvailableJumps = 0;
 
         RegistryInstance.PlayerManagerInstance = this;
 
