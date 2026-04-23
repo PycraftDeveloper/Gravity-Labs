@@ -432,7 +432,11 @@ PrefabInstance:
     - target: {fileID: 9158154124059903149, guid: ebf0d6e92aa477d48979041ba45f0a6e, type: 3}
       propertyPath: LaserBase
       value: 
-      objectReference: {fileID: 2552012547280132560, guid: e8f5bcca9a0990e4b9543bce164ae12c, type: 3}
+      objectReference: {fileID: 4582308733567865232, guid: 13d152f684c8017469bc59aef43ffde4, type: 3}
+    - target: {fileID: 9158154124059903149, guid: ebf0d6e92aa477d48979041ba45f0a6e, type: 3}
+      propertyPath: StartAngle
+      value: 382.2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

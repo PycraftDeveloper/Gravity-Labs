@@ -13,10 +13,12 @@ public class Laser : MonoBehaviour
     [Header("tmp")]
     private float OneAngle, TwoAngle;
 
+    private Vector3 OnePoint, TwoPoint;
+    public float StartAngle = 22.28f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        float StartAngle = 22.28f;
         int LaserSourceOne = Random.Range(0, 8);
         int LaserSourceTwo = Random.Range(0, 8);
         while (LaserSourceTwo == LaserSourceOne)
@@ -30,38 +32,32 @@ public class Laser : MonoBehaviour
         Debug.Log("Laser angles: " + OneAngle + ", " + TwoAngle);
 
         Vector3 Origin = new Vector3(0, 0, 3.7f);
-        Vector3 OneTarget = Quaternion.Euler(OneAngle, 0, 0) * Vector3.forward * 10;
+        Vector3 OneTarget = Quaternion.Euler(0, 0, OneAngle) * Vector3.right * 10;
         OneTarget.z = 3.7f;
-        Vector3 TwoTarget = Quaternion.Euler(TwoAngle, 0, 0) * Vector3.forward * 10;
+        Vector3 TwoTarget = Quaternion.Euler(0, 0, TwoAngle) * Vector3.right * 10;
         TwoTarget.z = 3.7f;
 
         RaycastHit OneHit;
         gameObject.scene.GetPhysicsScene().Raycast(Origin, OneTarget, out OneHit, Mathf.Infinity);
+        OnePoint = OneHit.point;
+        OnePoint.z = 3.7f;
 
         RaycastHit TwoHit;
         gameObject.scene.GetPhysicsScene().Raycast(Origin, TwoTarget, out TwoHit, Mathf.Infinity);
+        TwoPoint = TwoHit.point;
+        TwoPoint.z = 3.7f;
 
         GameObject OneLaserBase = Instantiate(LaserBase, transform);
-        OneLaserBase.transform.position = OneHit.point;
+        OneLaserBase.transform.position = OnePoint;
         OneLaserBase.transform.rotation = Quaternion.LookRotation(OneHit.normal, Vector3.up);
 
         GameObject TwoLaserBase = Instantiate(LaserBase, transform);
-        TwoLaserBase.transform.position = TwoHit.point;
+        TwoLaserBase.transform.position = TwoPoint;
         TwoLaserBase.transform.rotation = Quaternion.LookRotation(TwoHit.normal, Vector3.up);
     }
 
     // Update is called once per frame
     private void Update()
     {
-    }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Vector3 Origin = new Vector3(0, 0, 3.7f);
-        Vector3 Target = Quaternion.Euler(OneAngle, 0, 0) * Vector3.forward * 10;
-        Target.z = 3.7f;
-        Gizmos.DrawLine(Origin, Target);
-        //Gizmos.DrawLine(Origin, Origin + Quaternion.Euler(TwoAngle, 0, 0) * Vector3.forward * 10);
     }
 }
