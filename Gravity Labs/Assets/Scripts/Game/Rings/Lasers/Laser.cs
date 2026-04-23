@@ -7,7 +7,6 @@ public class Laser : MonoBehaviour
     [Header("Laser Prefabs")]
     public GameObject LaserBase;
 
-    public GameObject SparkParticle;
     public GameObject LaserParticles;
 
     [Header("Collider")]
@@ -35,7 +34,7 @@ public class Laser : MonoBehaviour
             LaserSourceTwo = Random.Range(0, 8);
         }
 
-        float StartAngle = 382.2f;
+        float StartAngle = 382.2f + transform.rotation.eulerAngles.z;
 
         OneAngle = StartAngle + LaserSourceOne * (1.0f / 8.0f) * 360.0f;
         TwoAngle = StartAngle + LaserSourceTwo * (1.0f / 8.0f) * 360.0f;
@@ -95,6 +94,8 @@ public class Laser : MonoBehaviour
                 LaserParticleSystems.Add(ps);
             }
         }
+
+        RingCollider.transform.parent.rotation = new Quaternion(0, 0, 0.707106829f, 0.707106829f);
 
         RingCollider.transform.position = (OnePoint + TwoPoint) / 2.0f;
         RingCollider.transform.localRotation = Quaternion.LookRotation(OnePoint - TwoPoint, Vector3.up);

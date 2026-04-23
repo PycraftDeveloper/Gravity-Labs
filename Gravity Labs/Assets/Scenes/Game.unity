@@ -1045,12 +1045,16 @@ MonoBehaviour:
   LaserZoneRings:
   - RingPrefabs:
     - {fileID: 4965847958474249217, guid: ebf0d6e92aa477d48979041ba45f0a6e, type: 3}
-    MinProbability: 0.3
-    MaxProbability: 0.6
+    MinProbability: 0.1
+    MaxProbability: 0.4
+  - RingPrefabs:
+    - {fileID: 4965847958474249217, guid: 7c5a8b06c9d280d4ca1dbd3d09f119fb, type: 3}
+    MinProbability: 0.05
+    MaxProbability: 0.3
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
-    MinProbability: 0.7
-    MaxProbability: 0.4
+    MinProbability: 0.85
+    MaxProbability: 0.3
   TutorialZoneRings:
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}
   - {fileID: 6834784844884169555, guid: 6cd644d3ba38eb9448ac59e57abdc9f4, type: 3}

@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3091719085452094374
 Transform:
   m_ObjectHideFlags: 0
@@ -5007,7 +5007,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laser
   LaserBase: {fileID: 4582308733567865232, guid: 13d152f684c8017469bc59aef43ffde4, type: 3}
-  SparkParticle: {fileID: 0}
   LaserParticles: {fileID: 5444207848162013636, guid: f2eb31b6bf68a6d4088c7248929050b2, type: 3}
   RingCollider: {fileID: 702436420277504151}
   OneSparks: {fileID: 3696747998731700657}

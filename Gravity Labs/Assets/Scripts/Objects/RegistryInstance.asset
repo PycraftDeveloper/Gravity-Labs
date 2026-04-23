@@ -15,19 +15,19 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 115750
-  MoneyEarned: 294
+  Money: 0
+  MoneyEarned: 0
   DidPayToRemoveAds: 0
-  LoadedSave: 1
+  LoadedSave: 0
   Music_Volume: 0.75
   SFX_Volume: 0.75
-  HighScore: 8584
+  HighScore: 147
   CachedLeaderboardData:
   - Rank: 0
     Score: 17368
     Name: CurrentPlayer123
   - Rank: 1
-    Score: 8584
+    Score: 12645
     Name: CurrentPlayer123
   - Rank: 2
     Score: 8584
@@ -35,12 +35,10 @@ MonoBehaviour:
   - Rank: 3
     Score: 8584
     Name: CurrentPlayer123
-  PlayerName: CurrentPlayer123
+  PlayerName: 
   PlayerManagerInstance: {fileID: 0}
-  NoticeShownToUsers: 1
-  MaxDistance: 8904.274
-  ObstacleMode: saws
-  PurchasedItems:
-  - trail three
-  - trail one
-  SelectedTrail: trail three
+  NoticeShownToUsers: 0
+  MaxDistance: 467.16443
+  ObstacleMode: lasers
+  PurchasedItems: []
+  SelectedTrail: no trail

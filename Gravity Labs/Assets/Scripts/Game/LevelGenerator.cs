@@ -101,6 +101,7 @@ public class LevelGenerator : MonoBehaviour
                 print(CurrentZone);
 
                 float Difficulty = Mathf.Clamp(1.0f - (RegistryInstance.MaxDistance + 1000) / (Player.position.z), 0.0f, 1.0f);
+                print(Difficulty);
 
                 if (CurrentZone == Constants.OBSTACLE_SPIKES)
                 {

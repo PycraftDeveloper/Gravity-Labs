@@ -37,6 +37,9 @@ public class RegistryEditor : Editor
         // Draw custom language buttons
         var registry = (Registry)target;
 
+        EditorGUILayout.LabelField("Unmodifiable", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("MaxDistance: " + registry.MaxDistance);
+
         DrawUILine(Color.black);
 
         EditorGUILayout.LabelField("Language", EditorStyles.boldLabel);
