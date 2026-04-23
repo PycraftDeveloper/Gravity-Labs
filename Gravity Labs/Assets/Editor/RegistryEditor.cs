@@ -84,9 +84,18 @@ public class RegistryEditor : Editor
             EditorUtility.SetDirty(registry);
         }
 
+        EditorGUILayout.EndHorizontal();
+        EditorGUILayout.BeginHorizontal();
+
         if (GUILayout.Button("Saws"))
         {
             registry.ObstacleMode = Constants.OBSTACLE_SAWS;
+            EditorUtility.SetDirty(registry);
+        }
+
+        if (GUILayout.Button("Lasers"))
+        {
+            registry.ObstacleMode = Constants.OBSTACLE_LASERS;
             EditorUtility.SetDirty(registry);
         }
 

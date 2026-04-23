@@ -31,7 +31,8 @@ public class LevelGenerator : MonoBehaviour
 
     private List<string> Zones = new List<string>() {
         Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS,
-        Constants.OBSTACLE_CLOCKS, Constants.OBSTACLE_SAWS };
+        Constants.OBSTACLE_CLOCKS, Constants.OBSTACLE_SAWS,
+        Constants.OBSTACLE_LASERS};
 
     [Header("Spikes Zone")]
     public List<RingData> SpikeZoneRings; // Probs MUST total to 1
@@ -44,6 +45,9 @@ public class LevelGenerator : MonoBehaviour
 
     [Header("Saw Zone")]
     public List<RingData> SawZoneRings;
+
+    [Header("Lasers Zone")]
+    public List<RingData> LaserZoneRings; // Probs MUST total to 1
 
     [Header("Tutorial Zone")]
     public List<GameObject> TutorialZoneRings; // Probs MUST total to 1
@@ -148,6 +152,21 @@ public class LevelGenerator : MonoBehaviour
                     float Probability = Random.Range(0.0f, 1.0f);
                     float CumulativeProbability = 0;
                     foreach (RingData Zone in SawZoneRings)
+                    {
+                        float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
+                        if (CumulativeProbability + ZoneProbability > Probability)
+                        {
+                            TunnelInstance = Instantiate(Zone.RingPrefabs[Random.Range(0, Zone.RingPrefabs.Count)], transform);
+                            break;
+                        }
+                        CumulativeProbability += ZoneProbability;
+                    }
+                }
+                else if (CurrentZone == Constants.OBSTACLE_LASERS)
+                {
+                    float Probability = Random.Range(0.0f, 1.0f);
+                    float CumulativeProbability = 0;
+                    foreach (RingData Zone in LaserZoneRings)
                     {
                         float ZoneProbability = Mathf.Lerp(Zone.MinProbability, Zone.MaxProbability, Difficulty);
                         if (CumulativeProbability + ZoneProbability > Probability)

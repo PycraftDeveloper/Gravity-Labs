@@ -1,6 +1,6 @@
-using System.Linq.Expressions;
 using UnityEngine;
-using UnityEngine.UIElements;
+using System.Collections;
+using System.Collections.Generic;
 
 public class Laser : MonoBehaviour
 {
@@ -10,11 +10,20 @@ public class Laser : MonoBehaviour
     public GameObject SparkParticle;
     public GameObject LaserParticles;
 
-    [Header("tmp")]
+    [Header("Collider")]
+    public GameObject RingCollider;
+
+    [Header("Spark Particles")]
+    public ParticleSystem OneSparks;
+
+    public ParticleSystem TwoSparks;
+
+    [Header("Misc")]
     private float OneAngle, TwoAngle;
 
     private Vector3 OnePoint, TwoPoint;
-    public float StartAngle = 22.28f;
+
+    private List<ParticleSystem> LaserParticleSystems = new List<ParticleSystem>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -26,10 +35,10 @@ public class Laser : MonoBehaviour
             LaserSourceTwo = Random.Range(0, 8);
         }
 
+        float StartAngle = 382.2f;
+
         OneAngle = StartAngle + LaserSourceOne * (1.0f / 8.0f) * 360.0f;
         TwoAngle = StartAngle + LaserSourceTwo * (1.0f / 8.0f) * 360.0f;
-
-        Debug.Log("Laser angles: " + OneAngle + ", " + TwoAngle);
 
         Vector3 Origin = new Vector3(0, 0, 3.7f);
         Vector3 OneTarget = Quaternion.Euler(0, 0, OneAngle) * Vector3.right * 10;
@@ -40,30 +49,78 @@ public class Laser : MonoBehaviour
         RaycastHit OneHit;
         gameObject.scene.GetPhysicsScene().Raycast(Origin, OneTarget, out OneHit, Mathf.Infinity);
         OnePoint = OneHit.point;
-        OnePoint.z = 3.7f;
+        OnePoint.z = transform.position.z + 3.7f;
 
         RaycastHit TwoHit;
         gameObject.scene.GetPhysicsScene().Raycast(Origin, TwoTarget, out TwoHit, Mathf.Infinity);
         TwoPoint = TwoHit.point;
-        TwoPoint.z = 3.7f;
+        TwoPoint.z = transform.position.z + 3.7f;
 
         GameObject OneLaserBase = Instantiate(LaserBase, transform);
         OneLaserBase.transform.position = OnePoint;
         OneLaserBase.transform.rotation = Quaternion.LookRotation(OneHit.normal, Vector3.up);
+        OneSparks.transform.position = OnePoint;
+        OneSparks.transform.rotation = Quaternion.LookRotation(OneHit.normal, Vector3.up);
 
         GameObject TwoLaserBase = Instantiate(LaserBase, transform);
         TwoLaserBase.transform.position = TwoPoint;
         TwoLaserBase.transform.rotation = Quaternion.LookRotation(TwoHit.normal, Vector3.up);
+        TwoSparks.transform.position = TwoPoint;
+        TwoSparks.transform.rotation = Quaternion.LookRotation(TwoHit.normal, Vector3.up);
 
         GameObject OneLaserParticles = Instantiate(LaserParticles, transform);
         OneLaserParticles.transform.position = OnePoint;
         OneLaserParticles.transform.rotation = Quaternion.LookRotation(OneHit.normal, Vector3.up);
         OneLaserParticles.transform.position += OneLaserParticles.transform.forward * 0.5f;
+        OneLaserParticles.transform.LookAt(TwoPoint);
+        foreach (Transform child in OneLaserParticles.transform)
+        {
+            ParticleSystem ps = child.GetComponent<ParticleSystem>();
+            if (ps != null)
+            {
+                LaserParticleSystems.Add(ps);
+            }
+        }
 
         GameObject TwoLaserParticles = Instantiate(LaserParticles, transform);
         TwoLaserParticles.transform.position = TwoPoint;
         TwoLaserParticles.transform.rotation = Quaternion.LookRotation(TwoHit.normal, Vector3.up);
         TwoLaserParticles.transform.position += TwoLaserParticles.transform.forward * 0.5f;
+        TwoLaserParticles.transform.LookAt(OnePoint);
+        foreach (Transform child in TwoLaserParticles.transform)
+        {
+            ParticleSystem ps = child.GetComponent<ParticleSystem>();
+            if (ps != null)
+            {
+                LaserParticleSystems.Add(ps);
+            }
+        }
+
+        RingCollider.transform.position = (OnePoint + TwoPoint) / 2.0f;
+        RingCollider.transform.localRotation = Quaternion.LookRotation(OnePoint - TwoPoint, Vector3.up);
+
+        StartCoroutine(ManageBehaviour());
+    }
+
+    private IEnumerator ManageBehaviour()
+    {
+        OneSparks.Play();
+        TwoSparks.Play();
+        yield return new WaitForSeconds(Random.Range(1.0f, 2f));
+        OneSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        TwoSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        foreach (ParticleSystem ps in LaserParticleSystems)
+        {
+            ps.Play();
+        }
+        RingCollider.SetActive(true);
+        yield return new WaitForSeconds(Random.Range(0.5f, 2f));
+        foreach (ParticleSystem ps in LaserParticleSystems)
+        {
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+        RingCollider.SetActive(false);
+        StartCoroutine(ManageBehaviour());
     }
 
     // Update is called once per frame

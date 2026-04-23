@@ -22,6 +22,7 @@ public static class Constants
     public static readonly string OBSTACLE_BLOCKS = "blocks";
     public static readonly string OBSTACLE_CLOCKS = "clocks";
     public static readonly string OBSTACLE_SAWS = "saws";
+    public static readonly string OBSTACLE_LASERS = "lasers";
 
     public static readonly string NO_OVERRIDE = "No Override";
 
