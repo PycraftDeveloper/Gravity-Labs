@@ -430,6 +430,10 @@ PrefabInstance:
       value: TunnelRingEasy
       objectReference: {fileID: 0}
     - target: {fileID: 9158154124059903149, guid: ebf0d6e92aa477d48979041ba45f0a6e, type: 3}
+      propertyPath: z
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158154124059903149, guid: ebf0d6e92aa477d48979041ba45f0a6e, type: 3}
       propertyPath: LaserBase
       value: 
       objectReference: {fileID: 4582308733567865232, guid: 13d152f684c8017469bc59aef43ffde4, type: 3}
@@ -437,6 +441,10 @@ PrefabInstance:
       propertyPath: StartAngle
       value: 382.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9158154124059903149, guid: ebf0d6e92aa477d48979041ba45f0a6e, type: 3}
+      propertyPath: LaserParticles
+      value: 
+      objectReference: {fileID: 5444207848162013636, guid: f2eb31b6bf68a6d4088c7248929050b2, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

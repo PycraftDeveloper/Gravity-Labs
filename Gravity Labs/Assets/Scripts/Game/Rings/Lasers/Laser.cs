@@ -54,6 +54,16 @@ public class Laser : MonoBehaviour
         GameObject TwoLaserBase = Instantiate(LaserBase, transform);
         TwoLaserBase.transform.position = TwoPoint;
         TwoLaserBase.transform.rotation = Quaternion.LookRotation(TwoHit.normal, Vector3.up);
+
+        GameObject OneLaserParticles = Instantiate(LaserParticles, transform);
+        OneLaserParticles.transform.position = OnePoint;
+        OneLaserParticles.transform.rotation = Quaternion.LookRotation(OneHit.normal, Vector3.up);
+        OneLaserParticles.transform.position += OneLaserParticles.transform.forward * 0.5f;
+
+        GameObject TwoLaserParticles = Instantiate(LaserParticles, transform);
+        TwoLaserParticles.transform.position = TwoPoint;
+        TwoLaserParticles.transform.rotation = Quaternion.LookRotation(TwoHit.normal, Vector3.up);
+        TwoLaserParticles.transform.position += TwoLaserParticles.transform.forward * 0.5f;
     }
 
     // Update is called once per frame
