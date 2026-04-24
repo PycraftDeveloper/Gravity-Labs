@@ -162,6 +162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4372727b36012f84da2e77f4ebe61377, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SawPendulum
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   Outer: {fileID: 3446194942565549143}
   Inner: {fileID: 7478048105639280946}
 --- !u!114 &6113216808929675908

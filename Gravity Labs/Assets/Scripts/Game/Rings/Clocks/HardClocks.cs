@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class HardClocks : MonoBehaviour
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     public Transform HourHand;
     public Transform MinuteHand;
 
@@ -21,7 +24,10 @@ public class HardClocks : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        HourHand.Rotate(new Vector3(0, 0, Time.deltaTime * HourHandAngleDelta));
-        MinuteHand.Rotate(new Vector3(0, 0, Time.deltaTime * MinuteHandAngleDelta));
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
+        {
+            HourHand.Rotate(new Vector3(0, 0, Time.deltaTime * HourHandAngleDelta));
+            MinuteHand.Rotate(new Vector3(0, 0, Time.deltaTime * MinuteHandAngleDelta));
+        }
     }
 }

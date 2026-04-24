@@ -113,6 +113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd221108cbfa9954cac59268d6166fb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HardClocks
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   HourHand: {fileID: 1555403738997769117}
   MinuteHand: {fileID: 7251002497490138202}
 --- !u!114 &334539638499769106

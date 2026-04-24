@@ -15,30 +15,33 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 0
+  Money: 6796
   MoneyEarned: 0
   DidPayToRemoveAds: 0
   LoadedSave: 0
   Music_Volume: 0.75
   SFX_Volume: 0.75
-  HighScore: 147
+  HighScore: 19925
   CachedLeaderboardData:
   - Rank: 0
+    Score: 18023
+    Name: kyle
+  - Rank: 1
     Score: 17368
     Name: CurrentPlayer123
-  - Rank: 1
+  - Rank: 2
     Score: 12645
     Name: CurrentPlayer123
-  - Rank: 2
+  - Rank: 3
     Score: 8584
     Name: CurrentPlayer123
-  - Rank: 3
+  - Rank: 4
     Score: 8584
     Name: CurrentPlayer123
   PlayerName: 
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 0
-  MaxDistance: 467.16443
-  ObstacleMode: lasers
+  MaxDistance: 20245.33
+  ObstacleMode: saws
   PurchasedItems: []
   SelectedTrail: no trail

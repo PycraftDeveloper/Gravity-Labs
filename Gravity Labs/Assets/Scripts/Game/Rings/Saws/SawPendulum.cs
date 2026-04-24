@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class SawPendulum : MonoBehaviour
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     private float SpinSpeed;
     private float RotationSpeed;
 
@@ -24,14 +27,17 @@ public class SawPendulum : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (Outer != null)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
         {
-            Outer.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * RotationSpeed));
-        }
+            if (Outer != null)
+            {
+                Outer.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * RotationSpeed));
+            }
 
-        if (Inner != null)
-        {
-            Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+            if (Inner != null)
+            {
+                Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+            }
         }
     }
 }

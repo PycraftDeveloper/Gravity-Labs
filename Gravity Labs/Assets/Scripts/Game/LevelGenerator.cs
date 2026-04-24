@@ -101,7 +101,6 @@ public class LevelGenerator : MonoBehaviour
                 print(CurrentZone);
 
                 float Difficulty = Mathf.Clamp(1.0f - (RegistryInstance.MaxDistance + 1000) / (Player.position.z), 0.0f, 1.0f);
-                print(Difficulty);
 
                 if (CurrentZone == Constants.OBSTACLE_SPIKES)
                 {
@@ -272,10 +271,9 @@ public class LevelGenerator : MonoBehaviour
         PlayerOffset += (CurrentPLayerPosition.z - PreviousPlayerPosition.z);
         PreviousPlayerPosition = CurrentPLayerPosition;
 
-        if (PlayerOffset >= TunnelLength)
+        while (CurrentTunnelLength - Player.transform.position.z < 750)
         {
             AddTunnelSection();
-            PlayerOffset = 0;
         }
     }
 }

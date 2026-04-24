@@ -1949,8 +1949,8 @@ MonoBehaviour:
   GameOverMenuPrefab: {fileID: 9153516099102461221, guid: 81bc0d3100fe2ce49ae602200a6529ba, type: 3}
   GravityMultiplier: 10
   MaxHorizontalOffset: 10
-  MinSpeed: 30
-  MaxSpeed: 50
+  MinSpeed: 20
+  MaxSpeed: 5000
   AdCamera: {fileID: 1816046582}
   MainCamera: {fileID: 330585545}
   BallDissolve: {fileID: 8261295622074640963}

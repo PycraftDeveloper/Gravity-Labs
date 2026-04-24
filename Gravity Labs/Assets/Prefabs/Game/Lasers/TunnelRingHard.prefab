@@ -14526,6 +14526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 191aa0d498827da4f988cdaefa6f4e64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laser
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   LaserBase: {fileID: 4582308733567865232, guid: 13d152f684c8017469bc59aef43ffde4, type: 3}
   LaserParticles: {fileID: 5444207848162013636, guid: f2eb31b6bf68a6d4088c7248929050b2, type: 3}
   RingCollider: {fileID: 702436420277504151}
@@ -14543,6 +14544,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 191aa0d498827da4f988cdaefa6f4e64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laser
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   LaserBase: {fileID: 4582308733567865232, guid: 13d152f684c8017469bc59aef43ffde4, type: 3}
   LaserParticles: {fileID: 5444207848162013636, guid: f2eb31b6bf68a6d4088c7248929050b2, type: 3}
   RingCollider: {fileID: 8468403583070764430}

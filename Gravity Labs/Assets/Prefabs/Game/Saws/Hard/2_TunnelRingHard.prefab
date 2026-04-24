@@ -177,6 +177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f9aa8c9844cb7e43aab375eaf38b121, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SawSlide
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   Outer: {fileID: 3446194942565549143}
   Inner: {fileID: 7478048105639280946}
 --- !u!1 &8762748269237117466

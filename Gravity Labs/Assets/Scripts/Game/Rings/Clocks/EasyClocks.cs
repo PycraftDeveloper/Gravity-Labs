@@ -11,6 +11,9 @@ public struct ObjectModels
 
 public class EasyClocks : MonoBehaviour
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     public ObjectModels[] CogModels;
     private List<Transform> Parents = new List<Transform>();
     public Material ObjectMaterial;
@@ -19,7 +22,8 @@ public class EasyClocks : MonoBehaviour
 
     public void SpawnCogs()
     {
-        foreach (Transform parent in Parents) {
+        foreach (Transform parent in Parents)
+        {
             if (parent != null)
             {
                 DestroyImmediate(parent.gameObject);
@@ -112,11 +116,14 @@ public class EasyClocks : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        int i = 0;
-        foreach (Transform parent in Parents)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
         {
-            parent.Rotate(new Vector3(0, Time.deltaTime * ParentRotationMultiplier[i], 0));
-            i++;
+            int i = 0;
+            foreach (Transform parent in Parents)
+            {
+                parent.Rotate(new Vector3(0, Time.deltaTime * ParentRotationMultiplier[i], 0));
+                i++;
+            }
         }
     }
 }

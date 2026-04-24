@@ -290,27 +290,27 @@ public class PlayerManager : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Obstacle") && !Dead)
-        {
-            if (ShieldHealth > 0)
-            {
-                Destroy(collision.gameObject);
+        //        if (collision.gameObject.CompareTag("Obstacle") && !Dead)
+        //        {
+        //            if (ShieldHealth > 0)
+        //            {
+        //                Destroy(collision.gameObject);
 
-                ShieldHealth--;
-                UpdateShieldColor();
+        //                ShieldHealth--;
+        //                UpdateShieldColor();
 
-                StartCoroutine(ShieldFlash());
-                return;
-            }
+        //                StartCoroutine(ShieldFlash());
+        //                return;
+        //            }
 
-            Dead = true;
-            StartCoroutine(DeathEffect());
-            RegistryInstance.MaxDistance = Mathf.Max(RegistryInstance.MaxDistance, rb.position.z);
+        //            Dead = true;
+        //            StartCoroutine(DeathEffect());
+        //            RegistryInstance.MaxDistance = Mathf.Max(RegistryInstance.MaxDistance, rb.position.z);
 
-#if PLATFORM_ANDROID && !UNITY_EDITOR
-            Handheld.Vibrate();
-#endif
-        }
+        //#if PLATFORM_ANDROID && !UNITY_EDITOR
+        //                    Handheld.Vibrate();
+        //#endif
+        //        }
 
         if (collision.gameObject.CompareTag("PowerUp"))
         {

@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee15125fc2d9cb049aa56d3cd8b4c513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasyClocks
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   CogModels:
   - Model: {fileID: 919132149155446097, guid: 7b6416e6a2b8ce44e89c9a5bec95f106, type: 3}
     LocalScale: 30

@@ -1,9 +1,13 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class Laser : MonoBehaviour
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     [Header("Laser Prefabs")]
     public GameObject LaserBase;
 
@@ -105,27 +109,44 @@ public class Laser : MonoBehaviour
 
     private IEnumerator ManageBehaviour()
     {
-        OneSparks.Play();
-        TwoSparks.Play();
-        yield return new WaitForSeconds(Random.Range(1.0f, 2f));
-        OneSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        TwoSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        foreach (ParticleSystem ps in LaserParticleSystems)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
         {
-            ps.Play();
+            yield return null;
+            StartCoroutine(ManageBehaviour());
         }
-        RingCollider.SetActive(true);
-        yield return new WaitForSeconds(Random.Range(0.5f, 2f));
-        foreach (ParticleSystem ps in LaserParticleSystems)
+        else
         {
-            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        }
-        RingCollider.SetActive(false);
-        StartCoroutine(ManageBehaviour());
-    }
+            if (OneSparks != null)
+                OneSparks.Play();
+            if (TwoSparks != null)
+                TwoSparks.Play();
 
-    // Update is called once per frame
-    private void Update()
-    {
+            yield return new WaitForSeconds(Random.Range(1.0f, 2f));
+
+            if (OneSparks != null)
+                OneSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+
+            if (TwoSparks != null)
+                TwoSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+
+            foreach (ParticleSystem ps in LaserParticleSystems)
+            {
+                ps.Play();
+            }
+
+            if (RingCollider != null)
+                RingCollider.SetActive(true);
+
+            yield return new WaitForSeconds(Random.Range(0.5f, 2f));
+            foreach (ParticleSystem ps in LaserParticleSystems)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+
+            if (RingCollider != null)
+                RingCollider.SetActive(false);
+
+            StartCoroutine(ManageBehaviour());
+        }
     }
 }

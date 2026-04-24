@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class SawSlide : MonoBehaviour
 {
+    [Header("Setup")]
+    public Registry RegistryInstance;
+
     private float SpinSpeed;
     private float OscillationSpeed;
 
@@ -24,16 +27,19 @@ public class SawSlide : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        float Magnitude = Mathf.Sin(Time.time * OscillationSpeed) * DistanceToEdges;
-
-        if (Outer != null)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
         {
-            Outer.localPosition = new Vector3(Magnitude * Mathf.Sin(Angle), Magnitude * Mathf.Cos(Angle), 3.699773f);
-        }
+            float Magnitude = Mathf.Sin(Time.time * OscillationSpeed) * DistanceToEdges;
 
-        if (Inner != null)
-        {
-            Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+            if (Outer != null)
+            {
+                Outer.localPosition = new Vector3(Magnitude * Mathf.Sin(Angle), Magnitude * Mathf.Cos(Angle), 3.699773f);
+            }
+
+            if (Inner != null)
+            {
+                Inner.Rotate(new Vector3(0.0f, 0.0f, Time.deltaTime * SpinSpeed));
+            }
         }
     }
 }
