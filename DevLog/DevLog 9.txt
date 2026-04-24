@@ -1,0 +1,17 @@
+Power Ups
+---
+
+Gravity Labs features 5 unique game levels, each with their own mechanics and harder variants which add extra challenge. Navigating these obstacles however quickly becomes a trivial task once you learn how you need to avoid them. This is where power-ups are so valuable. They help change up the mechanics of the game and can be combined together with different game levels to create a huge amount of variance in the mechanics of the game.
+
+As a unique twist on the idea of a power-up, these are not optional and can spawn randomly as a part of the level generation once the tutorial is completed. The game currently includes the following power ups:
+* Camera Shake - This effect is fairly self-explanatory and will shake the camera immediately when collected with a random intensity and duration. Typically the more intense the shaking, the shorter the duration.
+* Shield - This effect gives the player a blue translucent outer-shell. You can get anywhere up to three layers to the shield and the transparency of the shield gives a rough indication on how damaged it is. When damage is taken to the shield, it will flash white and the obstacle you hit will be destroyed. The shield effect is also applied to a player when they re-spawn, but with a guaranteed three hits to ensure they don't respawn in a bad spot. In the initial development for the game, the shield effect could stack infinitely, however this ended up making the game too easy.
+* Speed Change - This effect simply changes the speed of the player for a random amount of time... Or does it? This effect can either raise or lower the speed of the player by a percentage of it's initial speed. In a cruel twist, when the speed is increased, the increase is permeant.
+* Face Change - This effect is designed to break your understanding of the game. Initially during the development of the game you could change which faces you moves along (as well as flipping gravity), however this was too complex to implement intuitive controls on mobile. Instead, this was reworked into this power up, so when you hit this power-up you switch to a random face.
+* Flip Gravity - This effect mimics the player input, causing the gravity in the game to be flipped without the player triggering it themselves. This one is the most unexpected and hard to prepare for.
+
+This is a list of all the power-ups in the game at the moment, but more power-ups may be added as development on the game continues. Similarly more game levels may be added in the near future!
+
+Thanks for reading!
+
+target: 2.5k characters (-64)
