@@ -8,7 +8,6 @@ public class UIManager : LocalizedTextApplier
     public TMP_Text DistanceText;
 
     public TMP_Text JumpLimiterText;
-    public GameObject BackgroundImage;
 
     [Header("UI")]
     public GameObject UI;
@@ -28,9 +27,7 @@ public class UIManager : LocalizedTextApplier
 
         if (RegistryInstance != null && RegistryInstance.PlayerManagerInstance != null)
         {
-            DistanceText.gameObject.SetActive(!RegistryInstance.PlayerManagerInstance.Dead);
-            JumpLimiterText.gameObject.SetActive(!RegistryInstance.PlayerManagerInstance.Dead);
-            BackgroundImage.SetActive(!RegistryInstance.PlayerManagerInstance.Dead);
+            UI.SetActive(!RegistryInstance.PlayerManagerInstance.Dead);
 
             DistanceText.text = "" + (Mathf.Round(RegistryInstance.PlayerManagerInstance.transform.position.z * 10) / 30.0f).ToString("N1") + " m";
 
@@ -42,6 +39,34 @@ public class UIManager : LocalizedTextApplier
             {
                 JumpLimiterText.text = "Dostępne Skoki: " + RegistryInstance.PlayerManagerInstance.AvailableJumps + "/10";
             }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape) && !RegistryInstance.PlayerManagerInstance.Dead)
+        {
+            if (Time.timeScale == 1)
+            {
+                OnPauseButtonClicked();
+            }
+            else
+            {
+                OnResumeButtonClicked();
+            }
+        }
+    }
+
+    private void OnApplicationFocus(bool focus)
+    {
+        if (!focus)
+        {
+            OnPauseButtonClicked();
+        }
+    }
+
+    private void OnApplicationPause(bool pause)
+    {
+        if (pause)
+        {
+            OnPauseButtonClicked();
         }
     }
 
