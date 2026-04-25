@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 [System.Serializable]
 public struct RingData
@@ -34,6 +35,11 @@ public class LevelGenerator : MonoBehaviour
         Constants.OBSTACLE_CLOCKS, Constants.OBSTACLE_SAWS,
         Constants.OBSTACLE_LASERS};
 
+    private List<string> TutorialZones = new List<string>() {
+        Constants.OBSTACLE_SPIKES, Constants.OBSTACLE_BLOCKS,
+        Constants.OBSTACLE_CLOCKS, Constants.OBSTACLE_SAWS,
+        Constants.OBSTACLE_LASERS};
+
     [Header("Spikes Zone")]
     public List<RingData> SpikeZoneRings; // Probs MUST total to 1
 
@@ -58,15 +64,13 @@ public class LevelGenerator : MonoBehaviour
     // Internal
     private List<GameObject> TunnelSections;
 
-    private Vector3 PreviousPlayerPosition;
-    private float PlayerOffset = 0;
-
     private float TunnelLength = 16.0f;
     private float CurrentTunnelLength;
 
     private float AngleOffset = -8.0f;
     private float CurrentAngleOffset = 22.5f;
     private int TutorialIndex = 0;
+    private string PreviousZone = "";
 
     private void AddTunnelSection(bool Prepare = false)
     {
@@ -87,8 +91,16 @@ public class LevelGenerator : MonoBehaviour
             {
                 if (CurrentZoneLength <= 0)
                 {
+                    if (TutorialZones.Count > 0)
+                    {
+                        CurrentZone = TutorialZones[0];
+                        TutorialZones.RemoveAt(0);
+                    }
+                    else
+                    {
+                        CurrentZone = Zones[Random.Range(0, Zones.Count)];
+                    }
                     CurrentZoneLength = Random.Range(MinZoneLength, MaxZoneLength);
-                    CurrentZone = Zones[Random.Range(0, Zones.Count)];
                 }
 
                 if (RegistryInstance.ObstacleMode != Constants.NO_OVERRIDE)
@@ -98,7 +110,12 @@ public class LevelGenerator : MonoBehaviour
 
                 CurrentZoneLength--;
 
-                print(CurrentZone);
+                if (CurrentZone != PreviousZone)
+                {
+                    PreviousZone = CurrentZone;
+
+                    print(CurrentZone);
+                }
 
                 float Difficulty = Mathf.Clamp(1.0f - (RegistryInstance.MaxDistance + 1000) / (Player.position.z), 0.0f, 1.0f);
 
@@ -233,15 +250,6 @@ public class LevelGenerator : MonoBehaviour
 
         CurrentTunnelLength += TunnelLength;
         CurrentAngleOffset += AngleOffset;
-
-        if (!Prepare)
-        {
-            if (TunnelSections.Count > 100)
-            {
-                Destroy(TunnelSections[0]);
-                TunnelSections.RemoveAt(0);
-            }
-        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -262,14 +270,33 @@ public class LevelGenerator : MonoBehaviour
                 AddTunnelSection(false);
             }
         }
+
+        StartCoroutine(CleanupTunnel());
+    }
+
+    private IEnumerator CleanupTunnel()
+    {
+        while (true)
+        {
+            for (int i = TunnelSections.Count - 1; i >= 0; i--)
+            {
+                GameObject section = TunnelSections[i];
+                if (section.transform.position.z < Player.transform.position.z - 100)
+                {
+                    Destroy(section);
+                    TunnelSections.RemoveAt(i);
+                    yield return null; // spread work over frames
+                }
+            }
+
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 
     // Update is called once per frame
     private void Update()
     {
         Vector3 CurrentPLayerPosition = Player.transform.position;
-        PlayerOffset += (CurrentPLayerPosition.z - PreviousPlayerPosition.z);
-        PreviousPlayerPosition = CurrentPLayerPosition;
 
         while (CurrentTunnelLength - Player.transform.position.z < 750)
         {

@@ -15,9 +15,17 @@ public class UIManager : LocalizedTextApplier
     [Header("Pause Menu")]
     public GameObject PauseMenu;
 
+    [Header("Ads")]
+    public GameObject AdsPanelInstance;
+
+    public Camera AdCamera;
+    public Camera MainCamera;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
+        Time.timeScale = 1;
+        PauseMenu.SetActive(false);
     }
 
     // Update is called once per frame
@@ -56,7 +64,7 @@ public class UIManager : LocalizedTextApplier
 
     private void OnApplicationFocus(bool focus)
     {
-        if (!focus)
+        if (!focus && !RegistryInstance.PlayerManagerInstance.Dead)
         {
             OnPauseButtonClicked();
         }
@@ -64,7 +72,7 @@ public class UIManager : LocalizedTextApplier
 
     private void OnApplicationPause(bool pause)
     {
-        if (pause)
+        if (pause && !RegistryInstance.PlayerManagerInstance.Dead)
         {
             OnPauseButtonClicked();
         }
@@ -87,6 +95,22 @@ public class UIManager : LocalizedTextApplier
     public void OnMainMenuButtonClicked()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene("Menu");
+
+        if (Random.Range(0, 3) == 0)
+        {
+            AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
+            AdManagerInstance.AdCamera = AdCamera;
+            AdManagerInstance.MainCamera = MainCamera;
+            AdManagerInstance.IsSkippable = true;
+            AdManagerInstance.Mode = Constants.AD_BACK;
+
+            AdManagerInstance.Setup();
+
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            SceneManager.LoadScene("Menu");
+        }
     }
 }

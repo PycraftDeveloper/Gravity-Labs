@@ -386,9 +386,11 @@ MonoBehaviour:
     TextObject: {fileID: 240296611}
   DistanceText: {fileID: 859088206}
   JumpLimiterText: {fileID: 43454757}
-  BackgroundImage: {fileID: 896609487}
   UI: {fileID: 1859583388}
   PauseMenu: {fileID: 1485913940}
+  AdsPanelInstance: {fileID: 5063316410609969439, guid: 267f0acda878159418437019991bd7fe, type: 3}
+  AdCamera: {fileID: 1816046582}
+  MainCamera: {fileID: 330585545}
 --- !u!1 &235013360
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,7 +624,7 @@ MonoBehaviour:
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
-  m_textAlignment: 514
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -1347,8 +1349,8 @@ MonoBehaviour:
   TunnelSectionPrefab: {fileID: 6834784844884169555, guid: e134e519329277041831fcba1f40ccd4, type: 3}
   PowerUpTunnelSectionPrefab: {fileID: 6834784844884169555, guid: 9d5938e04e19c1042bd51db390449952, type: 3}
   PowerUpChance: 0.05
-  MinZoneLength: 10
-  MaxZoneLength: 25
+  MinZoneLength: 15
+  MaxZoneLength: 50
   SpikeZoneRings:
   - RingPrefabs:
     - {fileID: 6834784844884169555, guid: b32ad87741db7914d9b16cd64cf1a17c, type: 3}
@@ -2682,7 +2684,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1859583389
 RectTransform:
   m_ObjectHideFlags: 0

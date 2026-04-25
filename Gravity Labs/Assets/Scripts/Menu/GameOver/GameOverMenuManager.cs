@@ -57,7 +57,7 @@ public class GameOverMenu : LocalizedTextApplier
     public void OnBackButtonClicked()
     {
         Destroy(gameObject);
-        if (RegistryInstance.DidPayToRemoveAds)
+        if (RegistryInstance.DidPayToRemoveAds || Random.Range(0, 2) == 0)
         {
             SceneManager.LoadScene("Menu");
         }
@@ -77,7 +77,7 @@ public class GameOverMenu : LocalizedTextApplier
     public void OnReplayButtonClicked()
     {
         Destroy(gameObject);
-        if (RegistryInstance.DidPayToRemoveAds)
+        if (RegistryInstance.DidPayToRemoveAds || Random.Range(0, 2) == 0)
         {
             SceneManager.LoadScene("Game");
         }
