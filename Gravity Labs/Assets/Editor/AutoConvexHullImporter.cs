@@ -40,56 +40,7 @@ public class AutoConvexColliderImporter : AssetPostprocessor
 
     private void OnPostprocessModel(GameObject g)
     {
-        if (g.name == "Saw")
-        {
-            // Remove MeshCollider if it exists
-            var meshCol = g.GetComponent<MeshCollider>();
-            if (meshCol != null)
-            {
-                meshCol.convex = true;
-            }
-        }
-        else if (g.name == "Gear_1")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_2")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_3")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_4")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_5")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_6")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_7")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_8")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_9")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_10")
-        {
-            Handle_UCX_Meshes(g);
-        }
-        else if (g.name == "Gear_11")
+        if (g.name == "Saw" || g.name == "Gear_1" || g.name == "Gear_2" || g.name == "Gear_3" || g.name == "Gear_4" || g.name == "Gear_5" || g.name == "Gear_6" || g.name == "Gear_7" || g.name == "Gear_8" || g.name == "Gear_9" || g.name == "Gear_10" || g.name == "Gear_11")
         {
             Handle_UCX_Meshes(g);
         }

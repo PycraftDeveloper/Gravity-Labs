@@ -42,6 +42,6 @@ MonoBehaviour:
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 0
   MaxDistance: 20245.33
-  ObstacleMode: clocks
+  ObstacleMode: saws
   PurchasedItems: []
   SelectedTrail: no trail

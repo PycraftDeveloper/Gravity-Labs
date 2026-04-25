@@ -24,7 +24,7 @@ public class HardClocks : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z < 100)
         {
             HourHand.Rotate(new Vector3(0, 0, Time.deltaTime * HourHandAngleDelta));
             MinuteHand.Rotate(new Vector3(0, 0, Time.deltaTime * MinuteHandAngleDelta));

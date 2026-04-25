@@ -27,7 +27,7 @@ public class SawPendulum : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z < 100)
         {
             if (Outer != null)
             {

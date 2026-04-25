@@ -1950,7 +1950,7 @@ MonoBehaviour:
   GravityMultiplier: 10
   MaxHorizontalOffset: 10
   MinSpeed: 20
-  MaxSpeed: 5000
+  MaxSpeed: 50
   AdCamera: {fileID: 1816046582}
   MainCamera: {fileID: 330585545}
   BallDissolve: {fileID: 8261295622074640963}

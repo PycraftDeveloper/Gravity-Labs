@@ -27,7 +27,7 @@ public class SawSlide : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)
+        if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z < 100)
         {
             float Magnitude = Mathf.Sin(Time.time * OscillationSpeed) * DistanceToEdges;
 
