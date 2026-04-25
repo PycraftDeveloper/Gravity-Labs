@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2e3ef098fe1d20d41ae86d75b54ebc96
+guid: d33a8fba051b9c945bade1cade2f9454
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,7 +7,12 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_Gear_4
+      name: M_Gear_3
+    second: {fileID: 2100000, guid: fd32d55070f151a4d81ca3eca5538157, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Gear_3.001
     second: {fileID: 2100000, guid: fd32d55070f151a4d81ca3eca5538157, type: 2}
   materials:
     materialImportMode: 2
@@ -44,7 +49,7 @@ ModelImporter:
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     importPhysicalCameras: 1
-    importVisibility: 1
+    importVisibility: 0
     importBlendShapes: 1
     importCameras: 0
     importLights: 0
@@ -99,7 +104,7 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
