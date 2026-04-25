@@ -17,7 +17,9 @@ public class BuildingImage
 
     public void CustomUpdate()
     {
-        image.rectTransform.position += new Vector3(xPerFrame * Time.deltaTime, 0, 0);
+        var pos = image.rectTransform.anchoredPosition;
+        pos.x += xPerFrame * Time.deltaTime;
+        image.rectTransform.anchoredPosition = pos;
 
         Vector3 screenPos = RectTransformUtility.WorldToScreenPoint(
             Camera.main,
@@ -26,12 +28,11 @@ public class BuildingImage
 
         if (screenPos.x > Screen.width + image.rectTransform.rect.width)
         {
-            var pos = image.rectTransform.anchoredPosition;
-            pos.x += xPerFrame * Time.deltaTime;
+            pos.x = -(image.rectTransform.rect.width + Screen.width * 0.5f);
             image.rectTransform.anchoredPosition = pos;
         }
     }
-}
+};
 
 public class MainMenuManager : LocalizedTextApplier
 {
@@ -129,7 +130,7 @@ public class MainMenuManager : LocalizedTextApplier
                 x_offset += (width / 2.0f) + (PreviousWidth / 2.0f) + Random.Range(MaxSpacing / 2.0f, MaxSpacing);
                 PreviousWidth = width;
 
-                buildingImages.Add(new BuildingImage(img, track_index == 0 ? 2f : 1.5f));
+                buildingImages.Add(new BuildingImage(img, track_index == 0 ? 6f : 4.5f));
             }
         }
 
@@ -139,9 +140,10 @@ public class MainMenuManager : LocalizedTextApplier
         }
     }
 
-    protected override void Update()
+    protected new void Update()
     {
         base.Update();
+
         for (int i = buildingImages.Count - 1; i >= 0; i--)
         {
             buildingImages[i].CustomUpdate();
