@@ -32,7 +32,7 @@ public class AutoConvexColliderImporter : AssetPostprocessor
         // Add MeshCollider to the main Saw object
         var collider = model.gameObject.AddComponent<MeshCollider>();
         collider.sharedMesh = collisionMesh;
-        collider.convex = true;
+        //collider.convex = true;
 
         // Remove the UCX mesh from rendering
         Object.DestroyImmediate(ucx.GetComponent<MeshRenderer>(), true);
