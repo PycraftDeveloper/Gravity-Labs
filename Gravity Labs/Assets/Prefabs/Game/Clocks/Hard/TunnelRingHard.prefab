@@ -30,8 +30,64 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3502360146876356112}
+  - {fileID: 8487316319075858066}
   m_Father: {fileID: 484865809874290238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4886924271086554891
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8487316319075858066}
+  - component: {fileID: 5418511282886197683}
+  m_Layer: 0
+  m_Name: Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8487316319075858066
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4886924271086554891}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.20637494, w: 0.97847295}
+  m_LocalPosition: {x: 1.72, y: -3.35, z: 3.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1555403738997769117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 23.82}
+--- !u!136 &5418511282886197683
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4886924271086554891}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.33
+  m_Height: 6.71
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6711534825057478191
 GameObject:
   m_ObjectHideFlags: 0
@@ -320,16 +376,48 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Obstacle
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3451118302482216456, guid: c78a2803005493945ad1d8799da00026, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c78a2803005493945ad1d8799da00026, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6306498707390579387}
   m_SourcePrefab: {fileID: 100100000, guid: c78a2803005493945ad1d8799da00026, type: 3}
 --- !u!23 &824236209934966945 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: c78a2803005493945ad1d8799da00026, type: 3}
   m_PrefabInstance: {fileID: 2067666622609538085}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1184651243350360436 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c78a2803005493945ad1d8799da00026, type: 3}
+  m_PrefabInstance: {fileID: 2067666622609538085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &6306498707390579387
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184651243350360436}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.01
+  m_Height: 0.1
+  m_Direction: 0
+  m_Center: {x: 0.0021122117, y: -0.000045512803, z: -0.000000031432137}
 --- !u!4 &1962279349150276558 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c78a2803005493945ad1d8799da00026, type: 3}
@@ -493,7 +581,8 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Obstacle
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3451118302482216456, guid: b29b45a8f14b4364daf405a643b79d32, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
