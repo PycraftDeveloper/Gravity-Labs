@@ -22,3 +22,7 @@ Clock Hands: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b7
 ***Lazer: https://sketchfab.com/3d-models/lazer-test-53c6ae3ed7e24139bf303986cd64df8e
 
 <a href="https://www.flaticon.com/free-icons/button" title="button icons">Button icons created by logisstudio - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/times-square" title="times square icons">Times square icons created by riajulislam - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/shield" title="shield icons">Shield icons created by afif fudin - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/moving" title="moving icons">Moving icons created by imaginationlol - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/earthquake" title="earthquake icons">Earthquake icons created by Freepik - Flaticon</a>
