@@ -121,7 +121,7 @@ public class Laser : MonoBehaviour
             if (TwoSparks != null)
                 TwoSparks.Play();
 
-            yield return new WaitForSeconds(Random.Range(1.0f, 2f));
+            yield return new WaitForSeconds(Random.Range(0.1f, 2f));
 
             if (OneSparks != null)
                 OneSparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);

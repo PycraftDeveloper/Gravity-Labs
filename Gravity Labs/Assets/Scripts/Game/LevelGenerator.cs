@@ -19,7 +19,9 @@ public class LevelGenerator : MonoBehaviour
     public GameObject TunnelSectionPrefab;
 
     [Header("PowerUp Tunnel Segment")]
-    public GameObject PowerUpTunnelSectionPrefab;
+    public GameObject PowerUpTunnelSectionPrefab_EN;
+
+    public GameObject PowerUpTunnelSectionPrefab_PL;
 
     [Range(0.0f, 1.0f)] public float PowerUpChance = 0.05f;
 
@@ -78,7 +80,14 @@ public class LevelGenerator : MonoBehaviour
 
         if (!Prepare && Random.Range(0.0f, 1.0f) <= PowerUpChance)
         {
-            TunnelInstance = Instantiate(PowerUpTunnelSectionPrefab, transform);
+            if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+            {
+                TunnelInstance = Instantiate(PowerUpTunnelSectionPrefab_EN, transform);
+            }
+            else
+            {
+                TunnelInstance = Instantiate(PowerUpTunnelSectionPrefab_PL, transform);
+            }
         }
         else
         {

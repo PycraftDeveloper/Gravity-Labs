@@ -85,6 +85,10 @@ public class PlayerManager : MonoBehaviour
     private float Gravity;
     private float HorizontalOffset = 0.0f;
     [HideInInspector] public bool Dead = false;
+    [HideInInspector] public bool DoShake = false;
+    [HideInInspector] public bool DoSlow = false;
+    [HideInInspector] public bool DoSpeed = false;
+    [HideInInspector] public float SpeedUpScale = 1.0f;
 
     public float PlayerObjectSize;
 
@@ -270,6 +274,8 @@ public class PlayerManager : MonoBehaviour
             if (SpeedChange > 0)
             {
                 MaxSpeed *= SpeedChange;
+                SpeedUpScale *= SpeedChange;
+                DoSpeed = true;
             }
             else
             {
@@ -320,6 +326,7 @@ public class PlayerManager : MonoBehaviour
 
     private IEnumerator ChangeSpeed(float Duration, float SpeedUpMultiplier)
     {
+        DoSlow = true;
         float Timer = Duration;
 
         while (Timer > 0)
@@ -329,10 +336,12 @@ public class PlayerManager : MonoBehaviour
         }
 
         PowerUpSpeedModifier = 1.0f;
+        DoSlow = false;
     }
 
     private IEnumerator CameraShake(float Duration, float ShakeStrength)
     {
+        DoShake = true;
         float Timer = Duration;
         Vector3 OriginalPosition;
 
@@ -346,6 +355,7 @@ public class PlayerManager : MonoBehaviour
 
         OriginalPosition = MainCamera.transform.position;
         MainCamera.transform.position = OriginalPosition;
+        DoShake = false;
     }
 
     private IEnumerator DeathEffect()
