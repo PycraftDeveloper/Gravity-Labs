@@ -40,7 +40,7 @@ public class AutoConvexColliderImporter : AssetPostprocessor
 
     private void OnPostprocessModel(GameObject g)
     {
-        if (g.name == "Saw" || g.name == "Gear_1" || g.name == "Gear_2" || g.name == "Gear_3" || g.name == "Gear_4" || g.name == "Gear_5" || g.name == "Gear_6" || g.name == "Gear_7" || g.name == "Gear_8" || g.name == "Gear_9" || g.name == "Gear_10" || g.name == "Gear_11")
+        if (g.name == "Saw" || g.name == "Gear_1" || g.name == "Gear_2" || g.name == "Gear_3" || g.name == "Gear_4" || g.name == "Gear_5" || g.name == "Gear_6" || g.name == "Gear_7" || g.name == "Gear_8" || g.name == "Gear_9" || g.name == "Gear_10" || g.name == "Gear_11" || g.name == "ClockHandHR" || g.name == "ClockHandMI")
         {
             Handle_UCX_Meshes(g);
         }

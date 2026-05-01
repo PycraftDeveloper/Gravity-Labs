@@ -1,6 +1,8 @@
-﻿using TMPro;
+﻿using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class UIManager : LocalizedTextApplier
 {
@@ -21,7 +23,19 @@ public class UIManager : LocalizedTextApplier
     public Camera AdCamera;
     public Camera MainCamera;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Power Up Display")]
+    public GameObject ShieldPowerUpIcon;
+
+    public TMP_Text ShieldUsesText;
+
+    public GameObject SpeedUpPowerUpIcon;
+    public TMP_Text SpeedUpUsesText;
+    public GameObject SpeedDownPowerUpIcon;
+    public GameObject ShakePowerUpIcon;
+
+    private List<int> Positions = new List<int>() { -751, -630, -509, -389 };
+    private List<GameObject> PowerUpOrder = new List<GameObject>();
+
     private void Start()
     {
         Time.timeScale = 1;
@@ -60,11 +74,81 @@ public class UIManager : LocalizedTextApplier
                 OnResumeButtonClicked();
             }
         }
+
+        if (RegistryInstance.PlayerManagerInstance != null)
+        {
+            if (RegistryInstance.PlayerManagerInstance.ShieldHealth > 0)
+            {
+                if (!PowerUpOrder.Contains(ShieldPowerUpIcon))
+                {
+                    PowerUpOrder.Add(ShieldPowerUpIcon);
+                    ShieldPowerUpIcon.SetActive(true);
+                }
+                ShieldUsesText.text = $"x{RegistryInstance.PlayerManagerInstance.ShieldHealth}";
+            }
+
+            if (RegistryInstance.PlayerManagerInstance.ShieldHealth <= 0 && PowerUpOrder.Contains(ShieldPowerUpIcon))
+            {
+                PowerUpOrder.Remove(ShieldPowerUpIcon);
+                ShieldPowerUpIcon.SetActive(false);
+            }
+
+            if (RegistryInstance.PlayerManagerInstance.DoShake && !PowerUpOrder.Contains(ShakePowerUpIcon))
+            {
+                PowerUpOrder.Add(ShakePowerUpIcon);
+                ShakePowerUpIcon.SetActive(true);
+            }
+
+            if (!RegistryInstance.PlayerManagerInstance.DoShake && PowerUpOrder.Contains(ShakePowerUpIcon))
+            {
+                PowerUpOrder.Remove(ShakePowerUpIcon);
+                ShakePowerUpIcon.SetActive(false);
+            }
+
+            if (RegistryInstance.PlayerManagerInstance.DoSlow && !PowerUpOrder.Contains(SpeedDownPowerUpIcon))
+            {
+                PowerUpOrder.Add(SpeedDownPowerUpIcon);
+                SpeedDownPowerUpIcon.SetActive(true);
+            }
+
+            if (!RegistryInstance.PlayerManagerInstance.DoSlow && PowerUpOrder.Contains(SpeedDownPowerUpIcon))
+            {
+                PowerUpOrder.Remove(SpeedDownPowerUpIcon);
+                SpeedDownPowerUpIcon.SetActive(false);
+            }
+
+            if (RegistryInstance.PlayerManagerInstance.DoSpeed)
+            {
+                if (!PowerUpOrder.Contains(SpeedUpPowerUpIcon))
+                {
+                    PowerUpOrder.Add(SpeedUpPowerUpIcon);
+                    SpeedUpPowerUpIcon.SetActive(true);
+                }
+                print("Y");
+                SpeedUpUsesText.text = $"x{RegistryInstance.PlayerManagerInstance.SpeedUpScale.ToString("N1")}";
+            }
+
+            if (!RegistryInstance.PlayerManagerInstance.DoSpeed && PowerUpOrder.Contains(SpeedUpPowerUpIcon))
+            {
+                PowerUpOrder.Remove(SpeedUpPowerUpIcon);
+                SpeedUpPowerUpIcon.SetActive(false);
+            }
+        }
+
+        int index = 0;
+        foreach (GameObject PowerUpIcon in PowerUpOrder)
+        {
+            if (PowerUpIcon != null)
+            {
+                PowerUpIcon.GetComponent<RectTransform>().anchoredPosition = new Vector2(Positions[index], 452);
+                index++;
+            }
+        }
     }
 
     private void OnApplicationFocus(bool focus)
     {
-        if (!focus && !RegistryInstance.PlayerManagerInstance.Dead)
+        if (!focus && RegistryInstance.PlayerManagerInstance != null && !RegistryInstance.PlayerManagerInstance.Dead)
         {
             OnPauseButtonClicked();
         }
@@ -72,7 +156,7 @@ public class UIManager : LocalizedTextApplier
 
     private void OnApplicationPause(bool pause)
     {
-        if (pause && !RegistryInstance.PlayerManagerInstance.Dead)
+        if (pause && RegistryInstance.PlayerManagerInstance != null && !RegistryInstance.PlayerManagerInstance.Dead)
         {
             OnPauseButtonClicked();
         }
