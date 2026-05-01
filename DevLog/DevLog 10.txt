@@ -1,0 +1,20 @@
+Shop & Inventory
+----------------
+
+In the game Gravity Labs, you are playing as a testificate who is testing a new form of transportation for a monopolistic company. Despite the company's questionable ethos you still earn money based on how far you travel in the game level. This has been the case for some time now, however up to this point this money making system had no purpose.
+
+Well, now you can access a shop from the main menu for the game, and use your hard earned money to customise your character! For the launch of the game, you will be able to use in-game currency to purchase different trail effects and customise the colors of your player! You can also use real-world money in the shop to buy more of these coins and also remove adverts from the game*.
+
+All of this already adds a unique level of customisability to the game, however the shop menu also hides a secret. Not only do you use the shop to purchase items to customise your character, it is also where you get to select or deselect items you wish to use from your inventory.
+
+To achieve this the game uses a 'Registry' component to keep track of the global state of the game. The idea for this component originates from the original Windows Registry which stores configuration settings for the operating system (these two registry concepts are completely seperated except in name). In the game's 'Registry' an array is used to store a collection of strings, which represent the different items in the shop you have purchased. The strings for each shop item are defined in the game's 'Constants' file, which stores all the values used to uniquely identify different objects in the game. Combined this allows the shop to be able to display which items you have purchased and prevent you from buying duplicates of an item.
+
+From this setup, the game's registry also stores a single string for each category of item you can buy in the shop, and this is used to define which item you currently have selected, which is used in the setup for the player in the game-level. Initially a solution using game-objects was explored instead of using strings to enable the game to load faster by pre-setting up the player configuration in advance, however the additional complexities of managing game-objects over just strings ended up making this idea too complex to scale.
+
+Please note that there are more items planned to come to the shop soon and the pricing for all items in the shop has yet to be balanced!
+
+Thanks for reading!
+
+* Please note that the initial release of the game will not charge you any real-world money in these purchases, they are for demonstrative purposes for now. This is also made clear in the game when it first starts up.
+
+target: 2.5k characters (-64)
