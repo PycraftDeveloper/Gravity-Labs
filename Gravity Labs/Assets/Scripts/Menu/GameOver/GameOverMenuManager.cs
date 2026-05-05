@@ -25,18 +25,72 @@ public class GameOverMenu : LocalizedTextApplier
     [HideInInspector] public Camera AdCamera;
     [HideInInspector] public Camera MainCamera;
 
+    private bool DontDisplayAds;
+
+    [Header("UI")]
+    public Button ReviveButton;
+    public TMP_Text ReviveButtonText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
+        DontDisplayAds = RegistryInstance.DidPayToRemoveAds;
+
         MenuCanvas.sortingOrder = 2; // Ensure the settings menu is rendered above the main menu
         MenuCanvas.worldCamera = Camera.main;
         MenuCanvas.planeDistance = 1;
+
+        RegistryInstance.PlayerManagerInstance.NumberOfRespawns--;
+        RegistryInstance.PlayerManagerInstance.AdFreeRespawns--;
+
+        if (RegistryInstance.PlayerManagerInstance.NumberOfRespawns < 0)
+        {
+            ReviveButton.interactable = false;
+        }
+
+        if (RegistryInstance.PlayerManagerInstance.AdFreeRespawns >= 0 && RegistryInstance.DidPayToRemoveAds)
+        {
+            if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+            {
+                ReviveButtonText.text = "Revive for free!";
+            }
+            else if (RegistryInstance.Language == Constants.LANGUAGE_POLISH)
+            {
+                ReviveButtonText.text = "Ożywiaj za darmo!";
+            }
+        }
+        else
+        {
+            if (RegistryInstance.PlayerManagerInstance.NumberOfRespawns >= 0)
+            {
+                DontDisplayAds = false;
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    ReviveButtonText.text = "Watch AD to revive!";
+                }
+                else if (RegistryInstance.Language == Constants.LANGUAGE_POLISH)
+                {
+                    ReviveButtonText.text = "Obejrzyj, jak AD ożywia!";
+                }
+            }
+            else
+            {
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    ReviveButtonText.text = "No more revives left!";
+                }
+                else if (RegistryInstance.Language == Constants.LANGUAGE_POLISH)
+                {
+                    ReviveButtonText.text = "Nie ma już więcej ożywień!";
+                }
+            }
+        }
     }
 
     public void OnReviveButtonClicked()
     {
         Destroy(gameObject);
-        if (RegistryInstance.DidPayToRemoveAds)
+        if (DontDisplayAds)
         {
             // More revival logic here...
             RegistryInstance.PlayerManagerInstance.Respawn();

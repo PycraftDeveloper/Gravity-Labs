@@ -72,6 +72,8 @@ public class PlayerManager : MonoBehaviour
     private float GroundedTimer = 0;
 
     [Header("Misc")]
+    public float NumberOfRespawns = 5;
+    public float AdFreeRespawns = 3;
     private Rigidbody rb;
 
     // +1 = one face, -1 = opposite face

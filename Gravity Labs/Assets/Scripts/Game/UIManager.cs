@@ -124,7 +124,7 @@ public class UIManager : LocalizedTextApplier
                     PowerUpOrder.Add(SpeedUpPowerUpIcon);
                     SpeedUpPowerUpIcon.SetActive(true);
                 }
-                print("Y");
+
                 SpeedUpUsesText.text = $"x{RegistryInstance.PlayerManagerInstance.SpeedUpScale.ToString("N1")}";
             }
 
