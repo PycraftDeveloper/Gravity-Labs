@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 195.84}
+  m_AnchoredPosition: {x: 0, y: 195.83997}
   m_SizeDelta: {x: 1495.7, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2621105330107890161
@@ -1189,7 +1189,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 6914886190760192889}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.33841288
+  m_Size: 0.3384129
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1645,7 +1645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
   m_Content: {fileID: 1058708360973883535}
-  m_Horizontal: 1
+  m_Horizontal: 0
   m_Vertical: 1
   m_MovementType: 1
   m_Elasticity: 0.1
