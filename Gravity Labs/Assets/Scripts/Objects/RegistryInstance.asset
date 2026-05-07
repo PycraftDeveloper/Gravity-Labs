@@ -15,11 +15,11 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 1326958
-  MoneyEarned: 0
+  Money: 1327351
+  MoneyEarned: 393
   DidPayToRemoveAds: 1
   LoadedSave: 1
-  Music_Volume: 0.75
+  Music_Volume: 0.5
   SFX_Volume: 0.75
   HighScore: 5462
   CachedLeaderboardData:
