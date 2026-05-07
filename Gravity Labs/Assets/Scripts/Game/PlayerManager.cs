@@ -71,6 +71,10 @@ public class PlayerManager : MonoBehaviour
 
     private float GroundedTimer = 0;
 
+    [Header("SFX")]
+    public OneShotSetup PowerUpCollectedSound;
+    public OneShotSetup DeathSound;
+
     [Header("Misc")]
     public float NumberOfRespawns = 5;
     public float AdFreeRespawns = 3;
@@ -241,6 +245,7 @@ public class PlayerManager : MonoBehaviour
 
     private void HandlePowerUps()
     {
+        RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(PowerUpCollectedSound);
         CurrentPowerUp = Constants.POWER_UP_LIST[Random.Range(0, Constants.POWER_UP_LIST.Length)];
 
         if (CurrentPowerUp == Constants.POWER_UP_CAMERA_SHAKE)
@@ -310,6 +315,8 @@ public class PlayerManager : MonoBehaviour
                 StartCoroutine(ShieldFlash());
                 return;
             }
+
+            RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(DeathSound);
 
             Dead = true;
             StartCoroutine(DeathEffect());

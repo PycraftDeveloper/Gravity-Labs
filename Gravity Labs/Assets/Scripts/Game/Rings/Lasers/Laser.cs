@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine.Rendering.UI;
 
 public class Laser : MonoBehaviour
 {
@@ -20,6 +21,10 @@ public class Laser : MonoBehaviour
     public ParticleSystem OneSparks;
 
     public ParticleSystem TwoSparks;
+
+    [Header("SFX")]
+    public AudioClip LaserSound;
+    public AudioSource LaserAudioSource;
 
     [Header("Misc")]
     private float OneAngle, TwoAngle;
@@ -104,6 +109,13 @@ public class Laser : MonoBehaviour
         RingCollider.transform.position = (OnePoint + TwoPoint) / 2.0f;
         RingCollider.transform.localRotation = Quaternion.LookRotation(OnePoint - TwoPoint, Vector3.up);
 
+        if (LaserAudioSource != null)
+        {
+            LaserAudioSource.clip = LaserSound;
+            LaserAudioSource.volume = RegistryInstance.SFX_Volume;
+            LaserAudioSource.loop = true;
+        }
+
         StartCoroutine(ManageBehaviour());
     }
 
@@ -134,6 +146,11 @@ public class Laser : MonoBehaviour
                 ps.Play();
             }
 
+            if (LaserAudioSource != null)
+            {
+                LaserAudioSource.Play();
+            }
+
             if (RingCollider != null)
                 RingCollider.SetActive(true);
 
@@ -141,6 +158,11 @@ public class Laser : MonoBehaviour
             foreach (ParticleSystem ps in LaserParticleSystems)
             {
                 ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+
+            if (LaserAudioSource != null)
+            {
+                LaserAudioSource.Stop();
             }
 
             if (RingCollider != null)

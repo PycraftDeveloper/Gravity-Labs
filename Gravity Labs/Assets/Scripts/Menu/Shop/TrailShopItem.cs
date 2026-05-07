@@ -12,6 +12,9 @@ public class TrailShopItem : MonoBehaviour
 
     public TMP_Text PriceDisplay;
 
+    [Header("SFX")]
+    public OneShotSetup MoneyJangleSound;
+
     public void Update()
     {
         if (RegistryInstance.PurchasedItems.Contains(TrailID))
@@ -49,6 +52,8 @@ public class TrailShopItem : MonoBehaviour
             RegistryInstance.Money -= 2500;
             RegistryInstance.SelectedTrail = TrailID;
             RegistryInstance.PurchasedItems.Add(TrailID);
+
+            RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(MoneyJangleSound);
         }
     }
 }

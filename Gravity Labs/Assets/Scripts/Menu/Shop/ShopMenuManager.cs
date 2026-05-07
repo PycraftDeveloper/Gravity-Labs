@@ -9,6 +9,10 @@ public class ShopMenuManager : LocalizedTextApplier
     [Header("Remove ADs Prompt")]
     public GameObject RemoveAds;
 
+    [Header("SFX")]
+    public OneShotSetup MoneyJangleSound;
+    public OneShotSetup CardPaymentSound;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -32,15 +36,19 @@ public class ShopMenuManager : LocalizedTextApplier
     public void OnBackButtonClicked()
     {
         Destroy(gameObject);
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void AddMoney(int MoneyAmountToAdd)
     {
         RegistryInstance.Money += MoneyAmountToAdd;
+        RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(MoneyJangleSound);
+        RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(CardPaymentSound);
     }
 
     public void PayToRemoveAds()
     {
         RegistryInstance.DidPayToRemoveAds = true;
+        RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(CardPaymentSound);
     }
 }

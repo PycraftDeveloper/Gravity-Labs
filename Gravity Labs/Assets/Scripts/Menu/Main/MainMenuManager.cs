@@ -56,6 +56,9 @@ public class MainMenuManager : LocalizedTextApplier
     [Header("Easter Egg")]
     public GameObject ButtonIcon;
 
+    [Header("SFX")]
+    public OneShotSetup PlayButtonClick;
+
     [Header("Misc")]
     public Canvas MenuCanvas;
 
@@ -155,26 +158,31 @@ public class MainMenuManager : LocalizedTextApplier
     {
         Notice.SetActive(false);
         RegistryInstance.NoticeShownToUsers = true;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnPlayButtonClick()
     {
         SceneManager.LoadScene("Game");
+        RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(PlayButtonClick);
     }
 
     public void OnSettingsButtonClick()
     {
-        GameObject NewMenuInstance = Instantiate(SettingsMenuPrefab);
+        Instantiate(SettingsMenuPrefab);
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnShopButtonClick()
     {
-        GameObject NewMenuInstance = Instantiate(ShopMenuPrefab);
+        Instantiate(ShopMenuPrefab);
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnCreditsButtonClick()
     {
-        GameObject NewMenuInstance = Instantiate(CreditsMenuPrefab);
+        Instantiate(CreditsMenuPrefab);
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnQuitButtonClick()

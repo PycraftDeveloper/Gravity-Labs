@@ -245,6 +245,11 @@ MonoBehaviour:
   MaxSpacing: 75
   Notice: {fileID: 5307165820105958153}
   ButtonIcon: {fileID: 2904406314905761771}
+  PlayButtonClick:
+    _AudioClip: {fileID: 8300000, guid: 3d8accea5ee4ff10aaaffaa1b5fec62a, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
   MenuCanvas: {fileID: 8841588298873830582}
   MenuRectTransform: {fileID: 2478421528723085253}
 --- !u!1 &1275155751848072377
@@ -798,7 +803,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2904406314905761771}
-  m_LocalRotation: {x: 0, y: 0, z: 0.9006658, w: -0.43451262}
+  m_LocalRotation: {x: 0, y: 0, z: 0.84439796, w: -0.5357165}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

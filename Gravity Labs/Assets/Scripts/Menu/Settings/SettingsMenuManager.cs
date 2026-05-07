@@ -97,6 +97,7 @@ public class SettingsMenuManager : LocalizedTextApplier
     public void OnBackButtonClicked()
     {
         Destroy(gameObject);
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnResetButtonClicked()
@@ -118,22 +119,26 @@ public class SettingsMenuManager : LocalizedTextApplier
         RegistryInstance.ObstacleMode = Constants.NO_OVERRIDE;
         RegistryInstance.PurchasedItems = new List<string>();
         RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnPhotosensitivitySwapButtonClicked()
     {
         RegistryInstance.PhotosensitivityMode = !RegistryInstance.PhotosensitivityMode;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void On_UK_LanguageButtonClicked()
     {
         SelectedLanguageButton.transform.localPosition = LanguageButtonPositions[0];
         RegistryInstance.Language = Constants.LANGUAGE_ENGLISH;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void On_PL_LanguageButtonClicked()
     {
         SelectedLanguageButton.transform.localPosition = LanguageButtonPositions[1];
         RegistryInstance.Language = Constants.LANGUAGE_POLISH;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 }

@@ -167,6 +167,7 @@ public class UIManager : LocalizedTextApplier
         UI.SetActive(false);
         PauseMenu.SetActive(true);
         Time.timeScale = 0;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnResumeButtonClicked()
@@ -174,6 +175,7 @@ public class UIManager : LocalizedTextApplier
         UI.SetActive(true);
         PauseMenu.SetActive(false);
         Time.timeScale = 1;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 
     public void OnMainMenuButtonClicked()
@@ -196,5 +198,6 @@ public class UIManager : LocalizedTextApplier
         {
             SceneManager.LoadScene("Menu");
         }
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 }

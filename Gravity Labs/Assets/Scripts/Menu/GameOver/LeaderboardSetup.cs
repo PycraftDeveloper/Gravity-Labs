@@ -369,6 +369,8 @@ public class LeaderboardManager : MonoBehaviour
         RegistryInstance.PlayerName = UserNameEntryText.text;
         RegistryInstance.HighScore += 1;
 
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
+
         await SubmitScore();
 
         await UpdateScores();

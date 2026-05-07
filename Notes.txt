@@ -30,8 +30,9 @@ Clock Hands: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b7
 https://freesound.org/people/ralph.whitehead/sounds/565700/ - money bag
 https://freesound.org/people/PostProdDog/sounds/504631/ - card payment
 https://freesound.org/people/SinusPi/sounds/545042/ - click
-https://freesound.org/people/Garuda1982/sounds/539502/ - player bounce
 https://freesound.org/people/VincentKurtAnderes/sounds/492207/ - power up 1
 https://freesound.org/people/andresix/sounds/347807/ - power up 2
 https://freesound.org/people/volivieri/sounds/37155/ - player death
 https://freesound.org/people/Bachsambora/sounds/752034/ - play sound
+
+https://freesound.org/people/ledhed2222/sounds/397280/ - laser sus

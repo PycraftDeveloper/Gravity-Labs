@@ -89,6 +89,8 @@ public class GameOverMenu : LocalizedTextApplier
 
     public void OnReviveButtonClicked()
     {
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
+
         Destroy(gameObject);
         if (DontDisplayAds)
         {
@@ -110,6 +112,8 @@ public class GameOverMenu : LocalizedTextApplier
 
     public void OnBackButtonClicked()
     {
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
+
         Destroy(gameObject);
         if (RegistryInstance.DidPayToRemoveAds || Random.Range(0, 2) == 0)
         {
@@ -130,6 +134,8 @@ public class GameOverMenu : LocalizedTextApplier
 
     public void OnReplayButtonClicked()
     {
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
+
         Destroy(gameObject);
         if (RegistryInstance.DidPayToRemoveAds || Random.Range(0, 2) == 0)
         {

@@ -19,5 +19,6 @@ public class CreditsMenuManager : LocalizedTextApplier
     public void OnBackButtonClick()
     {
         Destroy(gameObject);
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 }

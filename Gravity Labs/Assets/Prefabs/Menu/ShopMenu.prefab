@@ -328,7 +328,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -560,7 +560,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 3862388530084536517}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.26990423
+  m_Size: 0.2699043
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -966,7 +966,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 354.4}
+  m_AnchoredPosition: {x: 0, y: 354.40002}
   m_SizeDelta: {x: 1770, y: 830}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1501016933550072675
@@ -1062,6 +1062,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail eight
   PriceDisplay: {fileID: 1927135849014995998}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &1425464607254469033
 GameObject:
   m_ObjectHideFlags: 0
@@ -1238,7 +1243,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -1843,7 +1848,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -1980,7 +1985,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -2324,7 +2329,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -2464,7 +2469,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Purchased
+  m_text: 2500
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -2676,7 +2681,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Selected
+  m_text: 2500
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -2803,6 +2808,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail four
   PriceDisplay: {fileID: 1899948349472777918}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &2786911564341429644
 GameObject:
   m_ObjectHideFlags: 0
@@ -3053,7 +3063,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -80.45}
+  m_AnchoredPosition: {x: 0, y: -80.44995}
   m_SizeDelta: {x: 1770, y: 830}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &616812106328064028
@@ -4013,6 +4023,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail five
   PriceDisplay: {fileID: 8835788528670254922}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &3780731719918478226
 GameObject:
   m_ObjectHideFlags: 0
@@ -4153,7 +4168,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -5148,7 +5163,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 115,456
+  m_text: 5,366
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -5590,7 +5605,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -5727,7 +5742,7 @@ MonoBehaviour:
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
-  m_textAlignment: 258
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -5818,6 +5833,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail one
   PriceDisplay: {fileID: 6090958154181349900}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &5936517427798038001
 GameObject:
   m_ObjectHideFlags: 0
@@ -6005,6 +6025,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail nine
   PriceDisplay: {fileID: 4374320649552027645}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &6102031431995273621
 GameObject:
   m_ObjectHideFlags: 0
@@ -6060,6 +6085,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail seven
   PriceDisplay: {fileID: 2652260529732658927}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &6212287568645473420
 GameObject:
   m_ObjectHideFlags: 0
@@ -6746,6 +6776,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail six
   PriceDisplay: {fileID: 5183251926718155914}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &7163297974275624052
 GameObject:
   m_ObjectHideFlags: 0
@@ -7447,6 +7482,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail ten
   PriceDisplay: {fileID: 7720104136866434227}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &7801351544520441167
 GameObject:
   m_ObjectHideFlags: 0
@@ -7859,6 +7899,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail three
   PriceDisplay: {fileID: 2215457915424582384}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &8290515870132636569
 GameObject:
   m_ObjectHideFlags: 0
@@ -8473,6 +8518,11 @@ MonoBehaviour:
   RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
   TrailID: trail two
   PriceDisplay: {fileID: 3071929377855368881}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
 --- !u!1 &8704464285728565956
 GameObject:
   m_ObjectHideFlags: 0
@@ -9304,6 +9354,16 @@ MonoBehaviour:
     TextObject: {fileID: 8508352756064172605}
   Money: {fileID: 2639455333244861904}
   RemoveAds: {fileID: 75772001125748091}
+  MoneyJangleSound:
+    _AudioClip: {fileID: 8300000, guid: 63724f8dc5933fa1686d0b622558d600, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
+  CardPaymentSound:
+    _AudioClip: {fileID: 8300000, guid: c2f2c47e5ac60772d8118a80f16ef3f1, type: 3}
+    Volume: 1
+    StereoPan: 0
+    PitchRange: 0.15
   MenuCanvas: {fileID: 5523697897916344163}
 --- !u!1 &9214033896656284825
 GameObject:
