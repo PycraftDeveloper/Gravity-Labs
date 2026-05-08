@@ -1,0 +1,25 @@
+Sound Effects & Music
+---------------------
+
+Gravity Labs has been - up to this point, a game played in complete silence. This is because there was no audio at all in the game; to be honest this was the bit we were most worried about.
+
+Adding Sound Effects (SFX) and music to a game adds an extra level of immersion and so it is important that it matches the design of the game - getting this wrong can result in the game giving some very mixed outputs.
+
+To begin with, music was added to the game. To do this numerous tracks were auditioned from Pixabay, and slowly narrowed down until 11 tracks that matched the overall style of the game were identified. Once the game music was chosen, they were all ran through Audacity to ensure they were all the same volume (some were much louder than others). From there they were added to the game, with one of the 11 tracks being used as the main menu track.
+
+Whilst the main menu music was simply set up to loop repeatedly in the main menu (and sub-menus), the game music randomly selects a track different to the one that was previously playing when new music is needed. Initially the plan was to have each of the different obstacles have their own associated music. However the game design process leaned more towards having shorter groups of obstacles instead of larger distinct sections, which changed how music would end up being added to the game.
+
+Adding SFX to the game was a much more complex process. This process built upon previous SFX implementations in my other works. For this, each sound effect is set-up with a struct that groups together the `AudioClip`, with volume, stereo pan and pitch variance control.
+* The volume control here is not the volume the `AudioClip` will play at, it is an adjustment designed to individually mix that sound to balance it easily against other sounds in the game, instead of needing to go into Audacity and adjust the volume there.
+* The stereo pan control is used to change the panning of the sound, which can give the illusion of the sound coming from the left/right or center of the screen.
+* The pitch variance control is used to randomly adjust the pitch slightly within a controllable range to prevent sound effects played repeatedly from sounding flat.
+
+From there, the game has a 'play one shot' function that uses these structs to set-up a new game object to play that sound and destroy when it is finished. This is different to the built-in Unity `playOneShot` function which provides much less customisability.
+
+This is used for the majority of SFX, however some SFX in the game level for the individual objects use a more traditional `AudioSource` and `AudioClip` setup for 3D sound mapping.
+
+Combined, these three audio playback techniques make a significant contribution to the game and help make it feel more polished.
+
+Thanks for reading!
+
+target: 2.5k characters (-64)
