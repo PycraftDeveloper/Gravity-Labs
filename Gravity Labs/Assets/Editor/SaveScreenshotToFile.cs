@@ -1,18 +1,19 @@
 using UnityEngine;
 using UnityEditor;
+using System;
 
 public class SaveScreenshotToFile
 {
+    static private Camera SelectedCamera = null;
+
     [MenuItem("Unity +/Render Camera to file")]
     public static void RenderCameraToFile()
     {
-        Camera camera = Selection.activeGameObject.GetComponent<Camera>();
-
-        RenderTexture rt = new RenderTexture(2560, 1440, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-        RenderTexture oldRT = camera.targetTexture;
-        camera.targetTexture = rt;
-        camera.Render();
-        camera.targetTexture = oldRT;
+        RenderTexture rt = new RenderTexture(SelectedCamera.pixelWidth, SelectedCamera.pixelHeight, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        RenderTexture oldRT = SelectedCamera.targetTexture;
+        SelectedCamera.targetTexture = rt;
+        SelectedCamera.Render();
+        SelectedCamera.targetTexture = oldRT;
 
         RenderTexture.active = rt;
         Texture2D tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
@@ -20,7 +21,14 @@ public class SaveScreenshotToFile
         RenderTexture.active = null;
 
         byte[] bytes = tex.EncodeToPNG();
-        string path = "Assets/screenshot.png";
+        DateTime dt = DateTime.Now;
+        string name = "Screenshot " + dt.ToString("yyyy-MM-dd HHmmss") + ".png";
+        string path = EditorUtility.SaveFilePanelInProject("Save Screenshot", name, "png", "Please enter a file name to save the screenshot to");
+        if (string.IsNullOrEmpty(path))
+        {
+            Debug.Log("Save cancelled");
+            return;
+        }
         System.IO.File.WriteAllBytes(path, bytes);
         AssetDatabase.ImportAsset(path);
         Debug.Log("Saved to " + path);
@@ -29,6 +37,14 @@ public class SaveScreenshotToFile
     [MenuItem("Unity +/Render Camera to file", true)]
     public static bool RenderCameraToFileValidation()
     {
-        return Selection.activeGameObject != null && Selection.activeGameObject.GetComponent<Camera>() != null;
+        if (Selection.activeGameObject == null || Selection.activeGameObject.GetComponent<Camera>() == null)
+        {
+            SelectedCamera = Camera.main;
+        }
+        else
+        {
+            SelectedCamera = Selection.activeGameObject.GetComponent<Camera>();
+        }
+        return SelectedCamera != null;
     }
 }
