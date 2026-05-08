@@ -17,6 +17,10 @@ public class UIManager : LocalizedTextApplier
     [Header("Pause Menu")]
     public GameObject PauseMenu;
 
+    [Header("Settings Menu")]
+    public GameObject SettingsMenu;
+    private GameObject SettingsMenuInstance;
+
     [Header("Ads")]
     public GameObject AdsPanelInstance;
 
@@ -168,6 +172,10 @@ public class UIManager : LocalizedTextApplier
         PauseMenu.SetActive(true);
         Time.timeScale = 0;
         RegistryInstance.AudioManagerInstance.PlayClickSound();
+        if (SettingsMenuInstance != null)
+        {
+            Destroy(SettingsMenuInstance);
+        }
     }
 
     public void OnResumeButtonClicked()
@@ -175,6 +183,22 @@ public class UIManager : LocalizedTextApplier
         UI.SetActive(true);
         PauseMenu.SetActive(false);
         Time.timeScale = 1;
+        RegistryInstance.AudioManagerInstance.PlayClickSound();
+
+        if (SettingsMenuInstance != null)
+        {
+            Destroy(SettingsMenuInstance);
+        }
+    }
+
+    public void OnSettingsButtonClicked()
+    {
+        if (SettingsMenuInstance != null)
+        {
+            Destroy(SettingsMenuInstance);
+        }
+
+        SettingsMenuInstance = Instantiate(SettingsMenu);
         RegistryInstance.AudioManagerInstance.PlayClickSound();
     }
 

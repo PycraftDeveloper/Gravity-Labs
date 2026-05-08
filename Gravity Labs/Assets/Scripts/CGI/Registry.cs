@@ -24,4 +24,5 @@ public class Registry : ScriptableObject
     public string SelectedTrail = Constants.SHOP_NO_TRAIL;
 
     [HideInInspector] public AudioManager AudioManagerInstance;
+    public bool AdsDisplaying = false;
 }

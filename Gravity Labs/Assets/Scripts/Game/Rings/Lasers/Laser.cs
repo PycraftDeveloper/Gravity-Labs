@@ -119,6 +119,18 @@ public class Laser : MonoBehaviour
         StartCoroutine(ManageBehaviour());
     }
 
+    private void Update()
+    {
+        if (RegistryInstance.AdsDisplaying)
+        {
+            LaserAudioSource.volume = 0;
+        }
+        else
+        {
+            LaserAudioSource.volume = RegistryInstance.SFX_Volume;
+        }
+    }
+
     private IEnumerator ManageBehaviour()
     {
         if (transform.position.z - RegistryInstance.PlayerManagerInstance.transform.position.z > 100)

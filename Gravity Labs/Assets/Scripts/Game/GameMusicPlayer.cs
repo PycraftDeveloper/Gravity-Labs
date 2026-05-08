@@ -22,7 +22,14 @@ public class GameMusicPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        audioSource.volume = volume * RegistryInstance.Music_Volume;
+        if (RegistryInstance.AdsDisplaying)
+        {
+            audioSource.volume = volume * RegistryInstance.Music_Volume * 0.05f;
+        }
+        else
+        {
+            audioSource.volume = volume * RegistryInstance.Music_Volume;
+        }
 
         if (!audioSource.isPlaying)
         {

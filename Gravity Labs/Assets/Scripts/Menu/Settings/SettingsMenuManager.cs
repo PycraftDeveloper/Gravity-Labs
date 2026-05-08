@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingsMenuManager : LocalizedTextApplier
@@ -33,8 +34,16 @@ public class SettingsMenuManager : LocalizedTextApplier
 
     private void Start()
     {
-        MenuCanvas.sortingOrder = 2; // Ensure the settings menu is rendered above the main menu
-        MenuCanvas.worldCamera = Camera.main;
+        if (SceneManager.GetActiveScene().name == "Game")
+        {
+            MenuCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            MenuCanvas.sortingOrder = 32767;
+        }
+        else
+        {
+            MenuCanvas.sortingOrder = 2; // Ensure the settings menu is rendered above the main menu
+            MenuCanvas.worldCamera = Camera.main;
+        }
 
         if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
         {

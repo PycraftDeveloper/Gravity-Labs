@@ -54,9 +54,18 @@ public class AdManager : MonoBehaviour
             VideoPlayerInstance.clip = Polish_ADs[AdIndex];
         }
 
-        VideoLength = (float)VideoPlayerInstance.clip.length;
+        if (VideoPlayerInstance.clip != null)
+        {
+            VideoLength = (float)VideoPlayerInstance.clip.length;
+        }
+        else
+        {
+            VideoLength = 60.0f;
+        }
 
         SkipButton.SetActive(false);
+
+        RegistryInstance.AdsDisplaying = true;
     }
 
     public void Setup()
@@ -118,6 +127,8 @@ public class AdManager : MonoBehaviour
 
     public void OnVideoFinished()
     {
+        RegistryInstance.AdsDisplaying = false;
+
         AdCamera.cullingMask = 0; // render ad 0
         AdCamera.depth = -2; // render ad
         MainCamera.backgroundColor = Color.white;
