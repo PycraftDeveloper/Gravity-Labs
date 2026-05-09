@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 4.755001, y: -50.45}
+  m_AnchoredPosition: {x: 39.84, y: -50.45}
   m_SizeDelta: {x: 330.71, y: 49.26}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &1628514154699790129
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: + 52,104
+  m_text: + 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -644,7 +644,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -40.714996, y: -10.2439575}
+  m_AnchoredPosition: {x: -14.535, y: -10.2439575}
   m_SizeDelta: {x: 330.71, y: 49.26}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7215229319588340549
@@ -675,7 +675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1,292,635
+  m_text: 5,582
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -2591,7 +2591,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -85.715, y: -10.2439575}
+  m_AnchoredPosition: {x: -59.535, y: -10.2439575}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3283710943261482097
@@ -3540,7 +3540,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -16.244999, y: -48.8}
+  m_AnchoredPosition: {x: 18.84, y: -48.8}
   m_SizeDelta: {x: 37.5, y: 37.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9081510200810235667
@@ -3697,3 +3697,5 @@ MonoBehaviour:
     ju\u017C istnieje!"
   EnglishFail_NoNameSet: Please pick a username!
   PolishFail_NoNameSet: "Wybierz nazw\u0119 u\u017Cytkownika!"
+  EnglishFail_NoName: Failed - Please enter a name!
+  PolishFail_NoName: "Nie uda\u0142o si\u0119 - prosz\u0119 poda\u0107 nazw\u0119!"

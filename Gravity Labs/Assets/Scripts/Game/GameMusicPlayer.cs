@@ -33,7 +33,12 @@ public class GameMusicPlayer : MonoBehaviour
 
         if (!audioSource.isPlaying)
         {
-            audioSource.clip = audioClips[Random.Range(0, audioClips.Length)];
+            AudioClip NewAudioClip = audioClips[Random.Range(0, audioClips.Length)];
+            while (NewAudioClip == audioSource.clip)
+            {
+                NewAudioClip = audioClips[Random.Range(0, audioClips.Length)];
+            }
+            audioSource.clip = NewAudioClip;
             audioSource.Play();
         }
     }

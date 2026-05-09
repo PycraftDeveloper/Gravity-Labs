@@ -117,7 +117,7 @@ public class SettingsMenuManager : LocalizedTextApplier
         RegistryInstance.MoneyEarned = 0;
         RegistryInstance.DidPayToRemoveAds = false;
         RegistryInstance.LoadedSave = false;
-        RegistryInstance.Music_Volume = 0.75f;
+        RegistryInstance.Music_Volume = 0.5f;
         RegistryInstance.SFX_Volume = 0.75f;
         RegistryInstance.HighScore = 0;
         RegistryInstance.CachedLeaderboardData = new List<LeaderboardElement>();
@@ -129,6 +129,9 @@ public class SettingsMenuManager : LocalizedTextApplier
         RegistryInstance.PurchasedItems = new List<string>();
         RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
         RegistryInstance.AudioManagerInstance.PlayClickSound();
+
+        Music_Slider.value = RegistryInstance.Music_Volume;
+        SFX_Slider.value = RegistryInstance.SFX_Volume;
     }
 
     public void OnPhotosensitivitySwapButtonClicked()

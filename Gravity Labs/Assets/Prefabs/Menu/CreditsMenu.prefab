@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 195.83997}
-  m_SizeDelta: {x: 1495.7, y: 50}
+  m_AnchoredPosition: {x: 0, y: 174.61}
+  m_SizeDelta: {x: 1495.7, y: 2140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2621105330107890161
 CanvasRenderer:
@@ -65,64 +65,44 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Gravity Labs made by Thomas Jebson: https://jebbbo.itch.io/
-
-    Made
-    using Unity 6, Python Multi-Media API (PMMA), Visual Studio, GIMP, Davinci Resolve
-    Studio and Font Forge.
-
-
-
-    Skyscraper Pixel Art: https://oldninjacat.itch.io/skyscraper-buildings-asset
-
-    Question
-    Mark Icon: https://www.flaticon.com/free-icons/question-mark
-
-    Grandover Font:
-    https://www.1001fonts.com/grandover-personal-use-font.html (Extended using Font
-    Forge for additional Polish characters)
-
-    Play Icon: https://www.flaticon.com/free-icons/video
-
-    Settings
-    Icon: https://www.flaticon.com/free-icons/settings
-
-    Shop Icon: https://www.flaticon.com/free-icons/shop
-
-    Polish
-    Flag: https://www.flaticon.com/free-icons/flags
-
-    The UK Flag: https://www.flaticon.com/free-icons/united-kingdom
-
-    Coin
-    Icon: https://www.flaticon.com/free-icons/coin
-
-    Replay Icon: https://www.flaticon.com/free-icons/ui
-
-    Exit
-    Icon: https://www.flaticon.com/free-icons/logout
-
-    Revive Icon: https://www.flaticon.com/free-icons/revive
-
-    Small
-    Money: https://www.flaticon.com/free-icons/coin
-
-    Medium Money: https://www.flaticon.com/free-icons/coin
-
-    Large
-    Money: https://www.flaticon.com/free-icons/coin
-
-    Epic Money: https://www.flaticon.com/free-icons/coins
-
-    Ad
-    Close Icon: https://www.flaticon.com/free-icons/cross
-
-
-    Cogs 3D Models: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
-    and https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05
-
-    Clock
-    Hand Models: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7'
+  m_text: "Gravity Labs stworzone przez Thomasa Jebsona: https://jebbbo.itch.io/\nStworzone
+    przy u\u017Cyciu Unity 6, Python Multi-Media API (PMMA), Visual Studio, GIMP,
+    Davinci Resolve Studio i Font Forge.\n\nTekstury:\nSkyscraper Pixel Art: https://oldninjacat.itch.io/skyscraper-buildings-asset\nIkona
+    znaku zapytania: https://www.flaticon.com/free-icons/question-mark\nCzcionka
+    Grandover: https://www.1001fonts.com/grandover-personal-use-font.html (Rozszerzona
+    o dodatkowe polskie znaki przy u\u017Cyciu Font Forge)\nCzcionka Exo2: https://fonts.google.com/specimen/Exo+2?query=Exo\nIkona
+    Play: https://www.flaticon.com/free-icons/video\nIkona ustawie\u0144: https://www.flaticon.com/free-icons/settings\nIkona
+    sklepu: https://www.flaticon.com/free-icons/shop\nFlaga Polski: https://www.flaticon.com/free-icons/flags\nFlaga
+    Wielkiej Brytanii: https://www.flaticon.com/free-icons/united-kingdom\nIkona
+    monety: https://www.flaticon.com/free-icons/coin\nIkona powt\xF3rki: https://www.flaticon.com/free-icons/ui\nIkona
+    wyj\u015Bcia: https://www.flaticon.com/free-icons/logout\nIkona o\u017Cywienia:
+    https://www.flaticon.com/free-icons/revive\nMa\u0142e pieni\u0105dze: https://www.flaticon.com/free-icons/coin\n\u015Arednie
+    pieni\u0105dze: https://www.flaticon.com/free-icons/coin\nDu\u017Ce pieni\u0105dze:
+    https://www.flaticon.com/free-icons/coin\nEpickie pieni\u0105dze: https://www.flaticon.com/free-icons/coins\nIkona
+    zamkni\u0119cia reklamy: https://www.flaticon.com/free-icons/cross\nIkona wzmocnienia
+    tarczy: https://www.flaticon.com/free-icons/shield\nIkona w\u0142\u0105czenia
+    funkcji \u201EWstrz\u0105sanie kamer\u0105\u201D: https://www.flaticon.com/free-icons/earthquake\nIkona
+    w\u0142\u0105czenia funkcji \u201EPrzyspiesz\u201D: https://www.flaticon.com/free-icons/moving\nPrzycisk
+    pauzy: https://www.flaticon.com/free-icons/button\n\nModele 3D:\nModele 3D k\xF3\u0142
+    z\u0119batych: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
+    i https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05\nModele
+    wskaz\xF3wek zegara: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7\nModel
+    podstawy laserowej: https://sketchfab.com/3d-models/lazer-test-53c6ae3ed7e24139bf303986cd64df8e\n\nMuzyka:\nMenu
+    g\u0142\xF3wne: https://pixabay.com/music/beats-epic-fast-bitwise-edm-276879/\nGra:
+    https://pixabay.com/music/dance-lightning-pulse-267558/ i https://pixabay.com/music/dance-falling-into-you-after-the-drop-463854/
+    i https://pixabay.com/music/dubstep-dubstep-epic-151219/ i https://pixabay.com/music/edm-hybrid-edm-outro-deep-bass-clean-finish-456724/
+    i https://pixabay.com/music/build-up-scenes-epic-electronic-484740/ oraz https://pixabay.com/music/celtic-traditional-celtic-music-04-481024/
+    oraz https://pixabay.com/music/electronic-edm-celtic-music-05-482034/ \u200B\u200Boraz
+    https://pixabay.com/music/electronic-edm-celtic-music-10-482028/ oraz https://pixabay.com/music/classical-string-quartet-zydlex-kingdom-come-509243/\n\nEfekty
+    d\u017Awi\u0119kowe:\nBrzmienie pieni\u0119dzy: https://freesound.org/people/ralph.whitehead/sounds/565700/\nP\u0142atno\u015B\u0107
+    kart\u0105: https://freesound.org/people/PostProdDog/sounds/504631/\nKlikni\u0119cie
+    przycisku: https://freesound.org/people/SinusPi/sounds/545042/\nZbieranie mocy:
+    https://freesound.org/people/VincentKurtAnderes/sounds/492207/ i https://freesound.org/people/andresix/sounds/347807/\n\u015Amier\u0107
+    gracza: https://freesound.org/people/volivieri/sounds/37155/\nOdtwarzanie d\u017Awi\u0119ku:
+    https://freesound.org/people/Bachsambora/sounds/752034/\nEfekty laserowe: https://freesound.org/people/ledhed2222/sounds/397280/\nEfekty
+    specjalne pi\u0142y: https://freesound.org/people/acclivity/sounds/28098/\nEfekty
+    specjalne tryb\xF3w: https://freesound.org/people/johanwestling/sounds/460182/\nEfekty
+    specjalne zegara: https://freesound.org/people/nightcustard/sounds/675680/"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
   m_sharedMaterial: {fileID: -2495224098338920992, guid: 221dfab439ebabd47a191eb5deee8cc1, type: 2}
@@ -815,7 +795,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Back
+  m_text: "Powr\xF3t"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -851,7 +831,7 @@ MonoBehaviour:
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
-  m_textAlignment: 65535
+  m_textAlignment: 514
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
@@ -1188,8 +1168,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4000517226289777810}
   m_HandleRect: {fileID: 6914886190760192889}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.3384129
+  m_Value: 1.0000001
+  m_Size: 0.21007776
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1251,30 +1231,35 @@ MonoBehaviour:
       Resolve Studio and Font Forge.
 
 
+      Textures:
 
-      Skyscraper Pixel Art: https://oldninjacat.itch.io/skyscraper-buildings-asset
+      Skyscraper Pixel Art:
+      https://oldninjacat.itch.io/skyscraper-buildings-asset
 
-      Question
-      Mark Icon: https://www.flaticon.com/free-icons/question-mark
+      Question Mark
+      Icon: https://www.flaticon.com/free-icons/question-mark
 
-      Grandover
-      Font: https://www.1001fonts.com/grandover-personal-use-font.html (Extended
-      using Font Forge for additional Polish characters)
+      Grandover Font:
+      https://www.1001fonts.com/grandover-personal-use-font.html (Extended using
+      Font Forge for additional Polish characters)
 
-      Play Icon: https://www.flaticon.com/free-icons/video
+      Exo2 Font: https://fonts.google.com/specimen/Exo+2?query=Exo
 
-      Settings
-      Icon: https://www.flaticon.com/free-icons/settings
+      Play
+      Icon: https://www.flaticon.com/free-icons/video
 
-      Shop Icon: https://www.flaticon.com/free-icons/shop
+      Settings Icon: https://www.flaticon.com/free-icons/settings
 
-      Polish
-      Flag: https://www.flaticon.com/free-icons/flags
+      Shop
+      Icon: https://www.flaticon.com/free-icons/shop
 
-      The UK Flag: https://www.flaticon.com/free-icons/united-kingdom
+      Polish Flag: https://www.flaticon.com/free-icons/flags
 
-      Coin
-      Icon: https://www.flaticon.com/free-icons/coin
+      The
+      UK Flag: https://www.flaticon.com/free-icons/united-kingdom
+
+      Coin Icon:
+      https://www.flaticon.com/free-icons/coin
 
       Replay Icon: https://www.flaticon.com/free-icons/ui
 
@@ -1296,31 +1281,112 @@ MonoBehaviour:
       Ad
       Close Icon: https://www.flaticon.com/free-icons/cross
 
+      Shield Power Up
+      Icon: https://www.flaticon.com/free-icons/shield
 
-      Cogs 3D Models:
-      https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f and https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05
+      Camera Shake Power
+      Up Icon: https://www.flaticon.com/free-icons/earthquake
+
+      Speed Up Power
+      Up Icon: https://www.flaticon.com/free-icons/moving
+
+      Pause Button: https://www.flaticon.com/free-icons/button
+
+
+      3D
+      Models:
+
+      Cogs 3D Models: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
+      and https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05
 
       Clock
-      Hand Models: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7'
-    PolishText: "Gravity Labs autorstwa Thomasa Jebsona: https://jebbbo.itch.io/\r\nStworzone
+      Hand Models: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7
+
+      Laser
+      Base Model: https://sketchfab.com/3d-models/lazer-test-53c6ae3ed7e24139bf303986cd64df8e
+
+
+      Music:
+
+      Main
+      Menu: https://pixabay.com/music/beats-epic-fast-bitwise-edm-276879/
+
+      Game:
+      https://pixabay.com/music/dance-lightning-pulse-267558/ and https://pixabay.com/music/dance-falling-into-you-after-the-drop-463854/
+      and https://pixabay.com/music/dubstep-dubstep-epic-151219/ and https://pixabay.com/music/edm-hybrid-edm-outro-deep-bass-clean-finish-456724/
+      and https://pixabay.com/music/build-up-scenes-epic-electronic-484740/ and https://pixabay.com/music/celtic-traditional-celtic-music-04-481024/
+      and https://pixabay.com/music/electronic-edm-celtic-music-05-482034/ and https://pixabay.com/music/electronic-edm-celtic-music-10-482028/
+      and https://pixabay.com/music/classical-string-quartet-zydlex-kingdom-come-509243/
+
+
+      Sound
+      Effects:
+
+      Money Jingle: https://freesound.org/people/ralph.whitehead/sounds/565700/
+
+      Card
+      Payment: https://freesound.org/people/PostProdDog/sounds/504631/
+
+      Button
+      Click: https://freesound.org/people/SinusPi/sounds/545042/
+
+      Power Up
+      Collect: https://freesound.org/people/VincentKurtAnderes/sounds/492207/ and
+      https://freesound.org/people/andresix/sounds/347807/
+
+      Player Death: https://freesound.org/people/volivieri/sounds/37155/
+
+      Play
+      Sound: https://freesound.org/people/Bachsambora/sounds/752034/
+
+      Laser
+      SFX: https://freesound.org/people/ledhed2222/sounds/397280/
+
+      Saw SFX:
+      https://freesound.org/people/acclivity/sounds/28098/
+
+      Cogs SFX: https://freesound.org/people/johanwestling/sounds/460182/
+
+      Clock
+      SFX: https://freesound.org/people/nightcustard/sounds/675680/'
+    PolishText: "Gravity Labs stworzone przez Thomasa Jebsona: https://jebbbo.itch.io/\nStworzone
       przy u\u017Cyciu Unity 6, Python Multi-Media API (PMMA), Visual Studio, GIMP,
-      Davinci Resolve Studio oraz Font Forge.\r\n\r\nGrafika pikselowa wie\u017Cowca:
-      https://oldninjacat.itch.io/skyscraper-buildings-asset\r\nIkona znaku zapytania:
-      https://www.flaticon.com/free-icons/question-mark\r\nCzcionka Grandover: https://www.1001fonts.com/grandover-personal-use-font.html
-      (Rozszerzona przy u\u017Cyciu Font Forge o dodatkowe znaki polskie)\r\nIkona
-      odtwarzania: https://www.flaticon.com/free-icons/video\r\nIkona ustawie\u0144:
-      https://www.flaticon.com/free-icons/settings\r\nIkona sklepu: https://www.flaticon.com/free-icons/shop\r\nFlaga
-      Polski: https://www.flaticon.com/free-icons/flags\r\nFlaga Wielkiej Brytanii:
-      https://www.flaticon.com/free-icons/united-kingdom\r\nIkona monety: https://www.flaticon.com/free-icons/coin\r\nIkona
-      powt\xF3rki: https://www.flaticon.com/free-icons/ui\r\nIkona wyj\u015Bcia:
-      https://www.flaticon.com/free-icons/logout\r\nIkona o\u017Cywienia: https://www.flaticon.com/free-icons/revive\r\nMa\u0142a
-      kwota pieni\u0119dzy: https://www.flaticon.com/free-icons/coin\r\n\u015Arednia
-      kwota pieni\u0119dzy: https://www.flaticon.com/free-icons/coin\r\nDu\u017Ca
-      kwota: https://www.flaticon.com/free-icons/coin\r\nEpicka kwota: https://www.flaticon.com/free-icons/coins\r\nIkona
-      zamkni\u0119cia reklamy: https://www.flaticon.com/free-icons/cross\r\n\r\nModele
-      3D k\xF3\u0142 z\u0119batych: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
+      Davinci Resolve Studio i Font Forge.\n\nTekstury:\nSkyscraper Pixel Art: https://oldninjacat.itch.io/skyscraper-buildings-asset\nIkona
+      znaku zapytania: https://www.flaticon.com/free-icons/question-mark\nCzcionka
+      Grandover: https://www.1001fonts.com/grandover-personal-use-font.html (Rozszerzona
+      o dodatkowe polskie znaki przy u\u017Cyciu Font Forge)\nCzcionka Exo2: https://fonts.google.com/specimen/Exo+2?query=Exo\nIkona
+      Play: https://www.flaticon.com/free-icons/video\nIkona ustawie\u0144: https://www.flaticon.com/free-icons/settings\nIkona
+      sklepu: https://www.flaticon.com/free-icons/shop\nFlaga Polski: https://www.flaticon.com/free-icons/flags\nFlaga
+      Wielkiej Brytanii: https://www.flaticon.com/free-icons/united-kingdom\nIkona
+      monety: https://www.flaticon.com/free-icons/coin\nIkona powt\xF3rki: https://www.flaticon.com/free-icons/ui\nIkona
+      wyj\u015Bcia: https://www.flaticon.com/free-icons/logout\nIkona o\u017Cywienia:
+      https://www.flaticon.com/free-icons/revive\nMa\u0142e pieni\u0105dze: https://www.flaticon.com/free-icons/coin\n\u015Arednie
+      pieni\u0105dze: https://www.flaticon.com/free-icons/coin\nDu\u017Ce pieni\u0105dze:
+      https://www.flaticon.com/free-icons/coin\nEpickie pieni\u0105dze: https://www.flaticon.com/free-icons/coins\nIkona
+      zamkni\u0119cia reklamy: https://www.flaticon.com/free-icons/cross\nIkona wzmocnienia
+      tarczy: https://www.flaticon.com/free-icons/shield\nIkona w\u0142\u0105czenia
+      funkcji \u201EWstrz\u0105sanie kamer\u0105\u201D: https://www.flaticon.com/free-icons/earthquake\nIkona
+      w\u0142\u0105czenia funkcji \u201EPrzyspiesz\u201D: https://www.flaticon.com/free-icons/moving\nPrzycisk
+      pauzy: https://www.flaticon.com/free-icons/button\n\nModele 3D:\nModele 3D
+      k\xF3\u0142 z\u0119batych: https://www.fab.com/listings/20f1c85f-918a-4a87-8f95-0ab5a5e6218f
       i https://sketchfab.com/3d-models/gears-1fa1e31142714a11a2a77606c416aa05\nModele
-      wskaz\xF3wek zegara: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7"
+      wskaz\xF3wek zegara: https://sketchfab.com/3d-models/broken-steampunk-clock-c440d78639b74e77ba6ae375f9cbf5b7\nModel
+      podstawy laserowej: https://sketchfab.com/3d-models/lazer-test-53c6ae3ed7e24139bf303986cd64df8e\n\nMuzyka:\nMenu
+      g\u0142\xF3wne: https://pixabay.com/music/beats-epic-fast-bitwise-edm-276879/\nGra:
+      https://pixabay.com/music/dance-lightning-pulse-267558/ i https://pixabay.com/music/dance-falling-into-you-after-the-drop-463854/
+      i https://pixabay.com/music/dubstep-dubstep-epic-151219/ i https://pixabay.com/music/edm-hybrid-edm-outro-deep-bass-clean-finish-456724/
+      i https://pixabay.com/music/build-up-scenes-epic-electronic-484740/ oraz https://pixabay.com/music/celtic-traditional-celtic-music-04-481024/
+      oraz https://pixabay.com/music/electronic-edm-celtic-music-05-482034/ \u200B\u200Boraz
+      https://pixabay.com/music/electronic-edm-celtic-music-10-482028/ oraz https://pixabay.com/music/classical-string-quartet-zydlex-kingdom-come-509243/\n\nEfekty
+      d\u017Awi\u0119kowe:\nBrzmienie pieni\u0119dzy: https://freesound.org/people/ralph.whitehead/sounds/565700/\nP\u0142atno\u015B\u0107
+      kart\u0105: https://freesound.org/people/PostProdDog/sounds/504631/\nKlikni\u0119cie
+      przycisku: https://freesound.org/people/SinusPi/sounds/545042/\nZbieranie mocy:
+      https://freesound.org/people/VincentKurtAnderes/sounds/492207/ i https://freesound.org/people/andresix/sounds/347807/\n\u015Amier\u0107
+      gracza: https://freesound.org/people/volivieri/sounds/37155/\nOdtwarzanie d\u017Awi\u0119ku:
+      https://freesound.org/people/Bachsambora/sounds/752034/\nEfekty laserowe: https://freesound.org/people/ledhed2222/sounds/397280/\nEfekty
+      specjalne pi\u0142y: https://freesound.org/people/acclivity/sounds/28098/\nEfekty
+      specjalne tryb\xF3w: https://freesound.org/people/johanwestling/sounds/460182/\nEfekty
+      specjalne zegara: https://freesound.org/people/nightcustard/sounds/675680/"
     TextObject: {fileID: 5661842236564814318}
   - EnglishText: Back
     PolishText: "Powr\xF3t"
@@ -1450,7 +1516,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 256.97}
+  m_AnchoredPosition: {x: 0, y: 315.5}
   m_SizeDelta: {x: 501.63, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1032086230186276156
@@ -1481,7 +1547,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Credits
+  m_text: "Podzi\u0119kowania"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
   m_sharedMaterial: {fileID: 6634084959018736403, guid: b0ed2e159971c3749b28bc8a0cef5ef1, type: 2}
@@ -1591,8 +1657,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -80.5}
-  m_SizeDelta: {x: 1527.3, y: 498.9}
+  m_AnchoredPosition: {x: 0, y: -50}
+  m_SizeDelta: {x: 1527.3, y: 545.23}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3586307210152782982
 CanvasRenderer:
@@ -1695,6 +1761,6 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1424}
+  m_AnchoredPosition: {x: 0, y: -0.0002019788}
+  m_SizeDelta: {x: 0, y: 2514.43}
   m_Pivot: {x: 0, y: 1}

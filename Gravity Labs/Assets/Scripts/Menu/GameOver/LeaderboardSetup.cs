@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Leaderboards;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LeaderboardManager : MonoBehaviour
@@ -39,6 +41,9 @@ public class LeaderboardManager : MonoBehaviour
 
     public string EnglishFail_NoNameSet;
     public string PolishFail_NoNameSet;
+
+    public string EnglishFail_NoName;
+    public string PolishFail_NoName;
 
     [Header("Player Leaderboard")]
     private TMP_Text CurrentPlayerNameText;
@@ -264,7 +269,7 @@ public class LeaderboardManager : MonoBehaviour
 
     private void Update()
     {
-        float red = Mathf.PerlinNoise1D((Time.time * 0.75f));
+        float red = Mathf.PerlinNoise1D(Time.time * 0.75f);
         float green = Mathf.PerlinNoise1D((Time.time * 0.75f) + 100);
         float blue = Mathf.PerlinNoise1D((Time.time * 0.75f) + 200);
 
@@ -297,6 +302,25 @@ public class LeaderboardManager : MonoBehaviour
 
     public async void OnSubmitButtonClicked()
     {
+        UserNameEntryText.text = UserNameEntryText.text.Trim();
+        UserNameEntryText.text = Regex.Replace(UserNameEntryText.text, @"[^\u0000-\u007F]+", "");
+
+
+
+        if (string.IsNullOrWhiteSpace(UserNameEntryText.text))
+        {
+            if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+            {
+                PlayerFeedbackText.text = EnglishFail_NoName;
+            }
+            else
+            {
+                PlayerFeedbackText.text = PolishFail_NoName;
+            }
+
+            return;
+        }
+
         if (UserNameEntryText.text == RegistryInstance.PlayerName)
         {
             if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)

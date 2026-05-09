@@ -15,33 +15,21 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 5438
-  MoneyEarned: 71
+  Money: 6593
+  MoneyEarned: 654
   DidPayToRemoveAds: 0
   LoadedSave: 1
-  Music_Volume: 0.27898708
+  Music_Volume: 0.5
   SFX_Volume: 0.75
-  HighScore: 4774
+  HighScore: 4780
   CachedLeaderboardData:
   - Rank: 0
-    Score: 260842
-    Name: Jebbo
-  - Rank: 1
-    Score: 19926
+    Score: 4782
     Name: steve
-  - Rank: 2
-    Score: 19926
-    Name: jebbo
-  - Rank: 3
-    Score: 6591
-    Name: "\U0001F924\U0001F61A\U0001F619\U0001FAE0\U0001F972\U0001F61A\U0001F619\U0001F924\U0001F643\U0001F642\U0001F642\u200D\u2194\uFE0F"
-  - Rank: 4
-    Score: 5466
-    Name: Johnny silverhand
-  - Rank: 5
-    Score: 3304
-    Name: thomas
-  PlayerName: 
+  - Rank: 1
+    Score: 4780
+    Name: Jimmy
+  PlayerName: Jimmy
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 1
   MaxDistance: 5094.258
