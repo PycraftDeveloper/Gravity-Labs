@@ -20,8 +20,6 @@ public class PlayerManager : MonoBehaviour
     [Header("Movement")]
     public float GravityMultiplier = 10.0f;
 
-    public float MaxHorizontalOffset = 10.0f; // degrees
-
     public float MinSpeed = 30.0f;
     public float MaxSpeed = 60.0f;
 
@@ -89,7 +87,6 @@ public class PlayerManager : MonoBehaviour
     private float PhysicsPlayerRadius = 0.0f;
     private float PlayerRadiusLastFrame = 0.0f;
     private float Gravity;
-    private float HorizontalOffset = 0.0f;
     [HideInInspector] public bool Dead = false;
     [HideInInspector] public bool DoShake = false;
     [HideInInspector] public bool DoSlow = false;
@@ -97,6 +94,7 @@ public class PlayerManager : MonoBehaviour
     [HideInInspector] public float SpeedUpScale = 1.0f;
 
     public float PlayerObjectSize;
+    private bool FlippedGravity = false;
 
     private void Start()
     {
@@ -127,7 +125,12 @@ public class PlayerManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float NewDepth = rb.position.z + Mathf.Lerp(MinSpeed, MaxSpeed, rb.position.z / 600.0f) * PowerUpSpeedModifier * Time.fixedDeltaTime;
+        float NewDepth = rb.position.z;
+
+        if (!(rb.position.z > 97 && !FlippedGravity))
+        {
+            NewDepth = rb.position.z + Mathf.Lerp(MinSpeed, MaxSpeed, rb.position.z / 600.0f) * PowerUpSpeedModifier * Time.fixedDeltaTime;
+        }
 
         float PlatformAngle = NewDepth * 0.5f; // 4 degrees every unit
         float Offset = 0;
@@ -136,7 +139,7 @@ public class PlayerManager : MonoBehaviour
             Offset = 180.0f;
         }
 
-        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + (22.5f) + Offset + HorizontalOffset + FaceAngleDelta);
+        Quaternion PlatformRotation = Quaternion.Euler(0.0f, 0.0f, (-PlatformAngle) + 22.5f + Offset + FaceAngleDelta);
 
         float HelicoidalRadius = 0;
         int mask = ~LayerMask.GetMask("Ignore Raycast");
@@ -189,8 +192,6 @@ public class PlayerManager : MonoBehaviour
         {
             rb.MovePosition(NewPosition);
         }
-
-        //print(HorizontalOffset);
     }
 
     public void UpdateShieldColor()
@@ -396,23 +397,13 @@ public class PlayerManager : MonoBehaviour
     {
         if (AvailableJumps > 0)
         {
+            FlippedGravity = true;
+
             AvailableJumps--;
             dir *= -1;
             FallTime = 0;
             Grounded = false;
             PhysicsPlayerRadius = -PlayerRadius;
         }
-    }
-
-    public void OnMoveLeft()
-    {
-        HorizontalOffset += -MaxHorizontalOffset;
-        HorizontalOffset = Mathf.Clamp(HorizontalOffset, -MaxHorizontalOffset, MaxHorizontalOffset);
-    }
-
-    public void OnMoveRight()
-    {
-        HorizontalOffset += MaxHorizontalOffset;
-        HorizontalOffset = Mathf.Clamp(HorizontalOffset, -MaxHorizontalOffset, MaxHorizontalOffset);
     }
 }

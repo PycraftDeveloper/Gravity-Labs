@@ -28,5 +28,7 @@ public class MenuManager : MonoBehaviour
             SavedDataManagerInstance.Load();
             SavedDataManagerInstance = null;
         }
+
+        RegistryInstance.AdsDisplaying = false;
     }
 }

@@ -68,7 +68,7 @@ public class SettingsMenuManager : LocalizedTextApplier
     {
         base.Update();
 
-        float red = Mathf.PerlinNoise1D((Time.time * 0.75f));
+        float red = Mathf.PerlinNoise1D(Time.time * 0.75f);
         float green = Mathf.PerlinNoise1D((Time.time * 0.75f) + 100);
         float blue = Mathf.PerlinNoise1D((Time.time * 0.75f) + 200);
 

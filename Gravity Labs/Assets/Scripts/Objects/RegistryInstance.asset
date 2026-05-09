@@ -15,13 +15,13 @@ MonoBehaviour:
   MenuManagerInstance: {fileID: 0}
   Language: EN
   PhotosensitivityMode: 1
-  Money: 1327351
-  MoneyEarned: 393
-  DidPayToRemoveAds: 1
+  Money: 5438
+  MoneyEarned: 71
+  DidPayToRemoveAds: 0
   LoadedSave: 1
-  Music_Volume: 0.5
+  Music_Volume: 0.27898708
   SFX_Volume: 0.75
-  HighScore: 5462
+  HighScore: 4774
   CachedLeaderboardData:
   - Rank: 0
     Score: 260842
@@ -33,17 +33,20 @@ MonoBehaviour:
     Score: 19926
     Name: jebbo
   - Rank: 3
+    Score: 6591
+    Name: "\U0001F924\U0001F61A\U0001F619\U0001FAE0\U0001F972\U0001F61A\U0001F619\U0001F924\U0001F643\U0001F642\U0001F642\u200D\u2194\uFE0F"
+  - Rank: 4
+    Score: 5466
+    Name: Johnny silverhand
+  - Rank: 5
     Score: 3304
     Name: thomas
   PlayerName: 
   PlayerManagerInstance: {fileID: 0}
   NoticeShownToUsers: 1
-  MaxDistance: 5782.91
-  ObstacleMode: lasers
-  PurchasedItems:
-  - trail two
-  - trail three
-  - trail four
-  - trail one
+  MaxDistance: 5094.258
+  ObstacleMode: No Override
+  PurchasedItems: []
   SelectedTrail: no trail
   AudioManagerInstance: {fileID: 0}
+  AdsDisplaying: 0
