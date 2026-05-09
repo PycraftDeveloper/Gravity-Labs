@@ -265,6 +265,7 @@ public class LevelGenerator : MonoBehaviour
     private void Start()
     {
         RegistryInstance.AdsDisplaying = false;
+        Time.timeScale = 1.0f;
 
         CurrentTunnelLength = -TunnelLength * 3;
 

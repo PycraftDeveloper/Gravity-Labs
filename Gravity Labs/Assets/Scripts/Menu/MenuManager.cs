@@ -30,5 +30,6 @@ public class MenuManager : MonoBehaviour
         }
 
         RegistryInstance.AdsDisplaying = false;
+        Time.timeScale = 1.0f;
     }
 }
