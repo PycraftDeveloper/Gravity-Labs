@@ -922,8 +922,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 3694884548902273872}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -1341,8 +1341,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 8304733476505376145}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -2370,7 +2370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9890895, g: 0.17635047, b: 0.01976502, a: 1}
+  m_Color: {r: 0.48611075, g: 0.8337711, b: 0.4838646, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6056,8 +6056,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 6086946020494662653}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -7572,8 +7572,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 7272326477977525091}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -8641,8 +8641,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 805005075432362794}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -9793,8 +9793,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 3705299692820968756}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -10509,8 +10509,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 3836112266998244358}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -11309,8 +11309,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TrailShopItem, Assembly-CSharp
+      - m_Target: {fileID: 2532261501371225831}
+        m_TargetAssemblyTypeName: SkinShopItem, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:

@@ -38,14 +38,7 @@ public class SkinShopItem : MonoBehaviour
     {
         if (RegistryInstance.PurchasedItems.Contains(SkinID))
         {
-            if (RegistryInstance.SelectedSkin == SkinID)
-            {
-                RegistryInstance.SelectedSkin = Constants.SHOP_NO_TRAIL;
-            }
-            else
-            {
-                RegistryInstance.SelectedSkin = SkinID;
-            }
+            RegistryInstance.SelectedSkin = SkinID;
         }
         else
         {
