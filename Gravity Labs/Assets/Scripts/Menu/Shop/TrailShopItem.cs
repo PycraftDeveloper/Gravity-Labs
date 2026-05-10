@@ -49,11 +49,14 @@ public class TrailShopItem : MonoBehaviour
         }
         else
         {
-            RegistryInstance.Money -= 2500;
-            RegistryInstance.SelectedTrail = TrailID;
-            RegistryInstance.PurchasedItems.Add(TrailID);
+            if (RegistryInstance.Money >= 2500)
+            {
+                RegistryInstance.Money -= 2500;
+                RegistryInstance.SelectedTrail = TrailID;
+                RegistryInstance.PurchasedItems.Add(TrailID);
 
-            RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(MoneyJangleSound);
+                RegistryInstance.AudioManagerInstance.PlayExtendedOneShot(MoneyJangleSound);
+            }
         }
     }
 }
