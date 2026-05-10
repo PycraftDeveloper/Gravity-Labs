@@ -206,7 +206,7 @@ public class UIManager : LocalizedTextApplier
     {
         Time.timeScale = 1;
 
-        if (Random.Range(0, 3) == 0)
+        if (RegistryInstance.DidPayToRemoveAds && Random.Range(0, 3) == 0)
         {
             AdManager AdManagerInstance = Instantiate(AdsPanelInstance).GetComponent<AdManager>();
             AdManagerInstance.AdCamera = AdCamera;
