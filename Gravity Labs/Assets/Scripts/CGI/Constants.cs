@@ -39,6 +39,15 @@ public static class Constants
 
     public static readonly string SHOP_NO_TRAIL = "no trail";
 
+    public static readonly string SHOP_RED_SKIN = "red skin";
+    public static readonly string SHOP_ORANGE_SKIN = "orange skin";
+    public static readonly string SHOP_YELLOW_SKIN = "yellow skin";
+    public static readonly string SHOP_GREEN_SKIN = "green skin";
+    public static readonly string SHOP_BLUE_SKIN = "blue skin";
+    public static readonly string SHOP_INDIGO_SKIN = "indigo skin";
+    public static readonly string SHOP_VIOLET_SKIN = "violet skin";
+    public static readonly string SHOP_RAINBOW_SKIN = "rainbow skin";
+
     public static readonly string AD_REVIVE = "ad revive";
     public static readonly string AD_BACK = "ad back";
     public static readonly string AD_REPLAY = "ad replay";

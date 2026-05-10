@@ -22,6 +22,7 @@ public class Registry : ScriptableObject
     [HideInInspector] public string ObstacleMode = Constants.NO_OVERRIDE;
     public List<string> PurchasedItems = new List<string>();
     public string SelectedTrail = Constants.SHOP_NO_TRAIL;
+    public string SelectedSkin = Constants.SHOP_RED_SKIN;
 
     [HideInInspector] public AudioManager AudioManagerInstance;
     public bool AdsDisplaying = false;

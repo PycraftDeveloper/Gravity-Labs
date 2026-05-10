@@ -128,6 +128,7 @@ public class SettingsMenuManager : LocalizedTextApplier
         RegistryInstance.ObstacleMode = Constants.NO_OVERRIDE;
         RegistryInstance.PurchasedItems = new List<string>();
         RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
+        RegistryInstance.SelectedSkin = Constants.SHOP_RED_SKIN;
         RegistryInstance.AudioManagerInstance.PlayClickSound();
 
         Music_Slider.value = RegistryInstance.Music_Volume;
