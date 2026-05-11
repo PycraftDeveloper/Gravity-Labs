@@ -11,6 +11,7 @@ public class SkinShopItem : MonoBehaviour
     public string SkinID;
 
     public TMP_Text PriceDisplay;
+    public int Price = 2500;
 
     [Header("SFX")]
     public OneShotSetup MoneyJangleSound;
@@ -30,7 +31,16 @@ public class SkinShopItem : MonoBehaviour
         }
         else
         {
-            PriceDisplay.text = "2500";
+            PriceDisplay.text = Price.ToString("N0");
+
+            if (RegistryInstance.Money < Price)
+            {
+                PriceDisplay.color = Color.red;
+            }
+            else
+            {
+                PriceDisplay.color = Color.black;
+            }
         }
     }
 
@@ -42,9 +52,9 @@ public class SkinShopItem : MonoBehaviour
         }
         else
         {
-            if (RegistryInstance.Money >= 2500)
+            if (RegistryInstance.Money >= Price)
             {
-                RegistryInstance.Money -= 2500;
+                RegistryInstance.Money -= Price;
                 RegistryInstance.SelectedSkin = SkinID;
                 RegistryInstance.PurchasedItems.Add(SkinID);
 
