@@ -137,7 +137,7 @@ public class RegistryEditor : Editor
             RegistryInstance.NoticeShownToUsers = false;
             RegistryInstance.MaxDistance = 0;
             RegistryInstance.ObstacleMode = Constants.NO_OVERRIDE;
-            RegistryInstance.PurchasedItems = new List<string>();
+            RegistryInstance.PurchasedItems = new List<string>() { Constants.SHOP_RED_SKIN };
             RegistryInstance.SelectedTrail = Constants.SHOP_NO_TRAIL;
             RegistryInstance.SelectedSkin = Constants.SHOP_RED_SKIN;
         }
