@@ -9,6 +9,13 @@ public struct TrailsDictionaryElement
     public GameObject Value;
 }
 
+[System.Serializable]
+public struct TexturesDictionaryElement
+{
+    public string Key;
+    public Texture Value;
+}
+
 public class PlayerManager : MonoBehaviour
 {
     [Header("Setup")]
@@ -73,6 +80,9 @@ public class PlayerManager : MonoBehaviour
     public OneShotSetup PowerUpCollectedSound;
     public OneShotSetup DeathSound;
 
+    [Header("Shop")]
+    public List<TexturesDictionaryElement> ShopTextures;
+
     [Header("Misc")]
     public float NumberOfRespawns = 5;
     public float AdFreeRespawns = 3;
@@ -95,6 +105,7 @@ public class PlayerManager : MonoBehaviour
 
     public float PlayerObjectSize;
     private bool FlippedGravity = false;
+    private MaterialPropertyBlock mpb;
 
     private void Start()
     {
@@ -105,10 +116,10 @@ public class PlayerManager : MonoBehaviour
         Gravity = 9.81f * GravityMultiplier;
         rb = GetComponent<Rigidbody>();
 
-        var mpb = new MaterialPropertyBlock();
+        mpb = new MaterialPropertyBlock();
         mpb.SetFloat("_RunTimer", 1.6f);
 
-        Color PlayerSkinColor = Color.magenta;
+        Color PlayerSkinColor = Color.white;
         if (RegistryInstance.SelectedSkin == Constants.SHOP_RED_SKIN)
         {
             PlayerSkinColor = new Color(1.0f, 0.0f, 0.0f);
@@ -139,8 +150,17 @@ public class PlayerManager : MonoBehaviour
         }
         else if (RegistryInstance.SelectedSkin == Constants.SHOP_RAINBOW_SKIN)
         {
-
+            StartCoroutine(RandomChangeSkinColor());
         }
+        /*else if (RegistryInstance.SelectedSkin == Constants.SHOP_RAINBOW_SKIN)
+        {
+            Texture SelectedTexture;
+            foreach (TexturesDictionaryElement element in ShopTextures)
+            {
+                if (element.Key == Constants)
+            }
+            mpb.SetTexture("_Main_Texture", )
+        }*/
         mpb.SetColor("_Main_Color", PlayerSkinColor);
         BallDissolve.SetPropertyBlock(mpb);
 
@@ -155,6 +175,32 @@ public class PlayerManager : MonoBehaviour
                     Instantiate(Element.Value, transform);
                 }
             }
+        }
+    }
+
+    private IEnumerator RandomChangeSkinColor()
+    {
+        while (gameObject != null)
+        {
+            float red = Random.Range(0.0f, 1.0f);
+            float green = Random.Range(0.0f, 1.0f);
+            float blue = Random.Range(0.0f, 1.0f);
+
+            float ColorOffset = (1.0f - Mathf.Max(red, green, blue)) * 0.5f;
+            red += ColorOffset;
+            green += ColorOffset;
+            blue += ColorOffset;
+
+            Color NewSkinColor = new Color(
+                    red,
+                    green,
+                    blue,
+                    1.0f);
+
+            mpb.SetColor("_Main_Color", NewSkinColor);
+            BallDissolve.SetPropertyBlock(mpb);
+
+            yield return new WaitForSeconds(1.0f);
         }
     }
 
@@ -268,7 +314,6 @@ public class PlayerManager : MonoBehaviour
     public void Respawn()
     {
         float Timer = 1.6f;
-        var mpb = new MaterialPropertyBlock();
         mpb.SetFloat("_RunTimer", Timer);
         BallDissolve.SetPropertyBlock(mpb);
 
@@ -406,7 +451,6 @@ public class PlayerManager : MonoBehaviour
     private IEnumerator DeathEffect()
     {
         float Timer = 1.6f;
-        var mpb = new MaterialPropertyBlock();
         mpb.SetFloat("_RunTimer", Timer);
         BallDissolve.SetPropertyBlock(mpb);
 
