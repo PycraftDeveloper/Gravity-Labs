@@ -107,6 +107,41 @@ public class PlayerManager : MonoBehaviour
 
         var mpb = new MaterialPropertyBlock();
         mpb.SetFloat("_RunTimer", 1.6f);
+
+        Color PlayerSkinColor = Color.magenta;
+        if (RegistryInstance.SelectedSkin == Constants.SHOP_RED_SKIN)
+        {
+            PlayerSkinColor = new Color(1.0f, 0.0f, 0.0f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_ORANGE_SKIN)
+        {
+            PlayerSkinColor = new Color(1.0f, 0.3352098f, 0.0f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_YELLOW_SKIN)
+        {
+            PlayerSkinColor = new Color(1.0f, 0.8759048f, 0.0f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_GREEN_SKIN)
+        {
+            PlayerSkinColor = new Color(0.0f, 1.0f, 0.2533042f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_BLUE_SKIN)
+        {
+            PlayerSkinColor = new Color(0.0f, 0.7890248f, 1.0f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_INDIGO_SKIN)
+        {
+            PlayerSkinColor = new Color(0.7928543f, 0.0f, 1.0f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_VIOLET_SKIN)
+        {
+            PlayerSkinColor = new Color(1.0f, 0.0f, 0.8135681f);
+        }
+        else if (RegistryInstance.SelectedSkin == Constants.SHOP_RAINBOW_SKIN)
+        {
+
+        }
+        mpb.SetColor("_Main_Color", PlayerSkinColor);
         BallDissolve.SetPropertyBlock(mpb);
 
         ShieldMaterial.color = new Color(0, 146 / 255, 1, 0); // Hide
