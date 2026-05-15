@@ -16,6 +16,7 @@ public class GameOverMenu : LocalizedTextApplier
 
     public Image MoneyIcon;
     public Image MoneyAddedIcon;
+    public TMP_Text ScoreText;
 
     public float HorizontalOffset = 0;
 
@@ -42,6 +43,12 @@ public class GameOverMenu : LocalizedTextApplier
 
         RegistryInstance.PlayerManagerInstance.NumberOfRespawns--;
         RegistryInstance.PlayerManagerInstance.AdFreeRespawns--;
+
+        if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH) {
+            ScoreText.text = "Score: " + RegistryInstance.CurrentHighScore;
+        } else {
+            ScoreText.text = "Wynik: " + RegistryInstance.CurrentHighScore;
+        }
 
         if (RegistryInstance.PlayerManagerInstance.NumberOfRespawns < 0)
         {
@@ -112,6 +119,7 @@ public class GameOverMenu : LocalizedTextApplier
 
     public void OnBackButtonClicked()
     {
+        RegistryInstance.Money += RegistryInstance.MoneyEarned;
         RegistryInstance.AudioManagerInstance.PlayClickSound();
 
         Destroy(gameObject);
@@ -134,6 +142,7 @@ public class GameOverMenu : LocalizedTextApplier
 
     public void OnReplayButtonClicked()
     {
+        RegistryInstance.Money += RegistryInstance.MoneyEarned;
         RegistryInstance.AudioManagerInstance.PlayClickSound();
 
         Destroy(gameObject);

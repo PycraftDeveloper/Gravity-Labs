@@ -26,4 +26,5 @@ public class Registry : ScriptableObject
 
     [HideInInspector] public AudioManager AudioManagerInstance;
     public bool AdsDisplaying = false;
+    public int CurrentHighScore = 0;
 }

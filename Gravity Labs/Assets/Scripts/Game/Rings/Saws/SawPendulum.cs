@@ -20,8 +20,8 @@ public class SawPendulum : MonoBehaviour
         float Angle = 22.28f + (45 * AngleDelta);
         Outer.transform.localPosition = new Vector3(Mathf.Cos(Angle * Mathf.Deg2Rad) * DistanceToEdges, Mathf.Sin(Angle * Mathf.Deg2Rad) * DistanceToEdges, 3.699773f);
 
-        SpinSpeed = Random.Range(25.0f, 175.0f);
-        RotationSpeed = Random.Range(25.0f, 175.0f);
+        SpinSpeed = Random.Range(50.0f, 175.0f);
+        RotationSpeed = Random.Range(50.0f, 175.0f);
     }
 
     // Update is called once per frame
