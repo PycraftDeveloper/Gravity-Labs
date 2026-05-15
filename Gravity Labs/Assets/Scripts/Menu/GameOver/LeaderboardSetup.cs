@@ -132,7 +132,7 @@ public class LeaderboardManager : MonoBehaviour
                 }
             }
 
-            RegistryInstance.CachedLeaderboardData.Add(new LeaderboardElement(element.Rank, element.Score, playerName));
+            RegistryInstance.CachedLeaderboardData.Add(new LeaderboardElement(element.Rank + 1, element.Score, playerName));
         }
 
         RegistryInstance.CachedLeaderboardData.Sort((a, b) => a.Rank.CompareTo(b.Rank));
