@@ -14,19 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Registry
   MenuManagerInstance: {fileID: 0}
   Language: EN
-  PhotosensitivityMode: 1
+  PhotosensitivityMode: 0
   Money: 6593
-  MoneyEarned: 654
-  DidPayToRemoveAds: 0
+  MoneyEarned: 36
+  DidPayToRemoveAds: 1
   LoadedSave: 1
   Music_Volume: 0.5
   SFX_Volume: 0.75
   HighScore: 4780
   CachedLeaderboardData:
-  - Rank: 0
+  - Rank: 1
+    Score: 8200
+    Name: Jimmy
+  - Rank: 2
+    Score: 7430
+    Name: Jimmy
+  - Rank: 3
+    Score: 6114
+    Name: Jimmy
+  - Rank: 4
     Score: 4782
     Name: steve
-  - Rank: 1
+  - Rank: 5
     Score: 4780
     Name: Jimmy
   PlayerName: Jimmy
@@ -36,5 +45,7 @@ MonoBehaviour:
   ObstacleMode: No Override
   PurchasedItems: []
   SelectedTrail: no trail
+  SelectedSkin: red skin
   AudioManagerInstance: {fileID: 0}
   AdsDisplaying: 0
+  CurrentHighScore: 502

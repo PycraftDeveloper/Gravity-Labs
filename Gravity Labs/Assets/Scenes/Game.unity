@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 1, g: 1, b: 1, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.004
+  m_FogDensity: 0.0025
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5684,6 +5684,7 @@ MonoBehaviour:
     Volume: 0.66666
     StereoPan: 0
     PitchRange: 0.15
+  ShopTextures: []
   NumberOfRespawns: 5
   AdFreeRespawns: 3
   Dead: 0

@@ -26,7 +26,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Alpha: 0.00032866
+    - _Alpha: 1
     - _QueueControl: 0
     m_Colors: []
   m_BuildTextureStacks: []
