@@ -15,6 +15,11 @@ public class GameData
     public List<LeaderboardElement> CachedLeaderboardData;
     public bool NoticeShownToUsers;
     public float MaxDistance;
+
+    public string SelectedTrail;
+    public string SelectedSkin;
+    public List<string> PurchasedItems;
+    public string PlayerName = null;
 }
 
 public class SavedDataManager
@@ -58,6 +63,10 @@ public class SavedDataManager
             RegistryInstance.CachedLeaderboardData = LoadedData.CachedLeaderboardData;
             RegistryInstance.NoticeShownToUsers = LoadedData.NoticeShownToUsers;
             RegistryInstance.MaxDistance = LoadedData.MaxDistance;
+            RegistryInstance.SelectedTrail = LoadedData.SelectedTrail;
+            RegistryInstance.SelectedSkin = LoadedData.SelectedSkin;
+            RegistryInstance.PurchasedItems = LoadedData.PurchasedItems;
+            RegistryInstance.PlayerName = LoadedData.PlayerName;
         }
     }
 
@@ -78,6 +87,10 @@ public class SavedDataManager
         SavedData.CachedLeaderboardData = RegistryInstance.CachedLeaderboardData;
         SavedData.NoticeShownToUsers = RegistryInstance.NoticeShownToUsers;
         SavedData.MaxDistance = RegistryInstance.MaxDistance;
+        SavedData.SelectedSkin = RegistryInstance.SelectedSkin;
+        SavedData.SelectedTrail = RegistryInstance.SelectedTrail;
+        SavedData.PurchasedItems = RegistryInstance.PurchasedItems;
+        SavedData.PlayerName = RegistryInstance.PlayerName;
 
         string SerialisedGameData = JsonUtility.ToJson(SavedData, true);
 

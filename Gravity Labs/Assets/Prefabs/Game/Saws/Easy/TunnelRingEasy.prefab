@@ -62,6 +62,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1519423577930938843}
   - component: {fileID: 7222123741916033527}
+  - component: {fileID: 7568682011724343767}
   m_Layer: 0
   m_Name: SawAudio
   m_TagString: Untagged
@@ -181,6 +182,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7568682011724343767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8842805486973026566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcc4e751d06d0b845a36ae65914651e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXVolumeApplicator
+  RegistryInstance: {fileID: 11400000, guid: fd1440d8d3c00a34bbec7d0c65193be6, type: 2}
+  Volume: 1
 --- !u!1001 &2336042004267513802
 PrefabInstance:
   m_ObjectHideFlags: 0

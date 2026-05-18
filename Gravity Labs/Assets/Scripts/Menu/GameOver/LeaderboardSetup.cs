@@ -305,8 +305,6 @@ public class LeaderboardManager : MonoBehaviour
         UserNameEntryText.text = UserNameEntryText.text.Trim();
         UserNameEntryText.text = Regex.Replace(UserNameEntryText.text, @"[^\u0000-\u007F]+", "");
 
-
-
         if (string.IsNullOrWhiteSpace(UserNameEntryText.text))
         {
             if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
@@ -374,19 +372,16 @@ public class LeaderboardManager : MonoBehaviour
         {
             if (element.Name.ToLower() == LowercaseUserName)
             {
-                if (!FreshLeaderboardData)
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
                 {
-                    if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
-                    {
-                        PlayerFeedbackText.text = EnglishFail_Unavailable;
-                    }
-                    else
-                    {
-                        PlayerFeedbackText.text = PolishFail_Unavailable;
-                    }
-
-                    return;
+                    PlayerFeedbackText.text = EnglishFail_Unavailable;
                 }
+                else
+                {
+                    PlayerFeedbackText.text = PolishFail_Unavailable;
+                }
+
+                return;
             }
         }
 

@@ -30,6 +30,7 @@ public class GameOverMenu : LocalizedTextApplier
 
     [Header("UI")]
     public Button ReviveButton;
+
     public TMP_Text ReviveButtonText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -44,10 +45,13 @@ public class GameOverMenu : LocalizedTextApplier
         RegistryInstance.PlayerManagerInstance.NumberOfRespawns--;
         RegistryInstance.PlayerManagerInstance.AdFreeRespawns--;
 
-        if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH) {
-            ScoreText.text = "Score: " + RegistryInstance.CurrentHighScore;
-        } else {
-            ScoreText.text = "Wynik: " + RegistryInstance.CurrentHighScore;
+        if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+        {
+            ScoreText.text = "Score: " + RegistryInstance.CurrentHighScore.ToString("N0");
+        }
+        else
+        {
+            ScoreText.text = "Wynik: " + RegistryInstance.CurrentHighScore.ToString("N0");
         }
 
         if (RegistryInstance.PlayerManagerInstance.NumberOfRespawns < 0)

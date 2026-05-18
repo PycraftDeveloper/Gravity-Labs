@@ -59,7 +59,7 @@ public class SettingsMenuManager : LocalizedTextApplier
 
 #if UNITY_EDITOR
         VersionDetails.text = "Version: EDITOR";
-#elif UNITY_ANDROID
+#else
         VersionDetails.text = "Version: " + Application.version;
 #endif
     }
