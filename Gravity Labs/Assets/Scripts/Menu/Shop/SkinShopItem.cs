@@ -20,13 +20,28 @@ public class SkinShopItem : MonoBehaviour
     {
         if (RegistryInstance.PurchasedItems.Contains(SkinID))
         {
+            PriceDisplay.color = Color.black;
             if (RegistryInstance.SelectedSkin == SkinID)
             {
-                PriceDisplay.text = "Selected";
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    PriceDisplay.text = "Selected";
+                }
+                else
+                {
+                    PriceDisplay.text = "Wybrany";
+                }
             }
             else
             {
-                PriceDisplay.text = "Purchased";
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    PriceDisplay.text = "Purchased";
+                }
+                else
+                {
+                    PriceDisplay.text = "Kupiony";
+                }
             }
         }
         else

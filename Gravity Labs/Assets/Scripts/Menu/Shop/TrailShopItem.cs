@@ -20,13 +20,28 @@ public class TrailShopItem : MonoBehaviour
     {
         if (RegistryInstance.PurchasedItems.Contains(TrailID))
         {
+            PriceDisplay.color = Color.black;
             if (RegistryInstance.SelectedTrail == TrailID)
             {
-                PriceDisplay.text = "Selected";
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    PriceDisplay.text = "Selected";
+                }
+                else
+                {
+                    PriceDisplay.text = "Wybrany";
+                }
             }
             else
             {
-                PriceDisplay.text = "Purchased";
+                if (RegistryInstance.Language == Constants.LANGUAGE_ENGLISH)
+                {
+                    PriceDisplay.text = "Purchased";
+                }
+                else
+                {
+                    PriceDisplay.text = "Kupiony";
+                }
             }
         }
         else
