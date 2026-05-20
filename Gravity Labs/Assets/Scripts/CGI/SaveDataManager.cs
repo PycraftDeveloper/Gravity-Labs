@@ -20,6 +20,7 @@ public class GameData
     public string SelectedSkin;
     public List<string> PurchasedItems;
     public string PlayerName = null;
+    public string ObstacleMode;
 }
 
 public class SavedDataManager
@@ -67,6 +68,7 @@ public class SavedDataManager
             RegistryInstance.SelectedSkin = LoadedData.SelectedSkin;
             RegistryInstance.PurchasedItems = LoadedData.PurchasedItems;
             RegistryInstance.PlayerName = LoadedData.PlayerName;
+            RegistryInstance.ObstacleMode = LoadedData.ObstacleMode;
         }
     }
 
@@ -91,6 +93,7 @@ public class SavedDataManager
         SavedData.SelectedTrail = RegistryInstance.SelectedTrail;
         SavedData.PurchasedItems = RegistryInstance.PurchasedItems;
         SavedData.PlayerName = RegistryInstance.PlayerName;
+        SavedData.ObstacleMode = RegistryInstance.ObstacleMode;
 
         string SerialisedGameData = JsonUtility.ToJson(SavedData, true);
 

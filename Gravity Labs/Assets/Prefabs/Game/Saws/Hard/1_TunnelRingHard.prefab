@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8579514379363071590}
   - component: {fileID: 8266859571572647823}
   - component: {fileID: 8661889186325223092}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Saw(Clone)
   m_TagString: Obstacle
   m_Icon: {fileID: 0}
@@ -334,7 +334,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3446194942565549143}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Parent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
